@@ -177,7 +177,7 @@ export function checkEntryChanges(req, res, next) {
   if (Object.keys(body).length === 0) {
     return res.status(400).json({ error: "Send at least one field to change" });
   }
-  req.changes = body;
+  req.entryChanges = body;
   next();
 }
 

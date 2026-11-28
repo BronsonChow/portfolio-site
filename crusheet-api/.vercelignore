@@ -6,3 +6,6 @@
 
 # Local notes
 login.json
+
+# Supabase CLI cache
+supabase/

@@ -4,3 +4,6 @@
 # Local notes
 login.json
 new-unit.json
+
+# Supabase CLI cache
+supabase/.temp
