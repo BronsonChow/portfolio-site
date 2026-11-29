@@ -11,6 +11,70 @@ export function checkId(req, res, next) {
   next();
 }
 
+// ---------------------------------------------------------------------------
+// GET /api/units?name=gun&sort=wounds&order=desc&limit=5&offset=0
+// Every query value arrives as text, so each one is checked and turned into
+// the right type here. Anything wrong is a 400, never silently ignored.
+
+export const SORTABLE = ["id", "name", "movement", "toughness", "save", "wounds"];
+export const MAX_LIMIT = 100;
+const QUERY_KEYS = ["name", "sort", "order", "limit", "offset"];
+
+// "5" -> 5. "5.5", "-1", "five", "" -> null.
+function parseWhole(text, min) {
+  if (!/^\d+$/.test(text)) return null;
+  const number = Number(text);
+  return Number.isSafeInteger(number) && number >= min ? number : null;
+}
+
+export function validateListQuery(req, res, next) {
+  const query = req.query ?? {};
+
+  const unknown = Object.keys(query).filter((key) => !QUERY_KEYS.includes(key));
+  if (unknown.length > 0) {
+    return res.status(400).json({
+      error: `Unknown query parameter(s): ${unknown.join(", ")}. Allowed: ${QUERY_KEYS.join(", ")}`,
+    });
+  }
+  // ?limit=1&limit=2 or ?name[x]=1 arrive as a list/object, not text.
+  for (const [key, value] of Object.entries(query)) {
+    if (typeof value !== "string") {
+      return res.status(400).json({ error: `${key} can only be given once, as plain text` });
+    }
+  }
+
+  const { name, sort = "id", order = "asc", limit, offset = "0" } = query;
+  const options = { sort, order, offset: 0 };
+
+  if (name !== undefined) {
+    if (name.trim() === "") return res.status(400).json({ error: "name cannot be empty" });
+    if (name.length > 100) return res.status(400).json({ error: "name must be 100 characters or fewer" });
+    options.name = name.trim();
+  }
+  if (!SORTABLE.includes(sort)) {
+    return res.status(400).json({ error: `sort must be one of: ${SORTABLE.join(", ")}` });
+  }
+  if (order !== "asc" && order !== "desc") {
+    return res.status(400).json({ error: 'order must be "asc" or "desc"' });
+  }
+  if (limit !== undefined) {
+    const parsed = parseWhole(limit, 1);
+    if (parsed === null || parsed > MAX_LIMIT) {
+      return res.status(400).json({ error: `limit must be a whole number from 1 to ${MAX_LIMIT}` });
+    }
+    options.limit = parsed;
+  }
+  const parsedOffset = parseWhole(offset, 0);
+  if (parsedOffset === null) {
+    return res.status(400).json({ error: "offset must be a whole number, 0 or more" });
+  }
+  options.offset = parsedOffset;
+
+  // Express 5 makes req.query read-only, so the clean version goes here.
+  req.listOptions = options;
+  next();
+}
+
 const isText = (value) => typeof value === "string" && value.trim() !== "";
 const isWhole = (value, min) => Number.isInteger(value) && value >= min;
 // A, AP and D can be a number (2) or dice/text ("2d6", "-3").

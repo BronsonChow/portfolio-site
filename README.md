@@ -3,6 +3,10 @@ Link : [bchow.vercel.app](https://bchow.vercel.app/)\
 This is the repository for my 2nd version of my portfolio website.\
 The first version can be found at [bronsonchow.github.io](https://bronsonchow.github.io/)
 
+# Crusheet API
+Link : [crusheet-api.vercel.app](https://crusheet-api.vercel.app)\
+Endpoints, query parameters and request/response examples: [crusheet-api/api-info.md](crusheet-api/api-info.md)
+
 # Commits and versions guide
 Basic syntax: x.y.z.a*
 | Category | Coverage |

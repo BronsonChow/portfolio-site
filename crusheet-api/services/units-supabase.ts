@@ -4,6 +4,7 @@
 
 import { supabase } from "../data/supabase.js";
 import type { TablesInsert, TablesUpdate } from "../types/database.types.js";
+import type { ListOptions } from "../types/express.js";
 
 // The Unit fields from data/crusade.js. user_id and created_at stay in the database.
 // `as const` keeps the exact string, so supabase-js can work out the row type from it.
@@ -19,8 +20,21 @@ function db() {
   return supabase;
 }
 
-export async function listUnits() {
-  const { data, error } = await db().from("units").select(COLUMNS).order("id");
+export async function listUnits(options: ListOptions = { sort: "id", order: "asc", offset: 0 }) {
+  const { name, sort, order, limit, offset } = options;
+  let query = db().from("units").select(COLUMNS);
+
+  // Case-insensitive "contains". Escape % and _ so they are searched for literally.
+  if (name) query = query.ilike("name", `%${name.replace(/[\\%_]/g, "\\$&")}%`);
+
+  query = query.order(sort, { ascending: order === "asc" });
+  // id as a tie-breaker, so paging through equal values is stable.
+  if (sort !== "id") query = query.order("id");
+
+  // No limit means "everything from offset on" (Supabase still caps a reply at 1000 rows).
+  query = query.range(offset, offset + (limit ?? 1000) - 1);
+
+  const { data, error } = await query;
   if (error) throw error;
   return data;
 }

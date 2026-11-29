@@ -14,8 +14,21 @@ let nextId = Math.max(0, ...units.map((unit) => unit.id)) + 1;
 // Drop user_id on the way out, like the Supabase version does.
 const strip = ({ user_id, ...unit }) => unit;
 
-export async function listUnits() {
-  return units.map(strip);
+// Same filter / sort / paging as the Supabase version.
+export async function listUnits({ name, sort = "id", order = "asc", limit, offset = 0 } = {}) {
+  const needle = name?.toLowerCase();
+  const found = needle ? units.filter((u) => u.name.toLowerCase().includes(needle)) : [...units];
+
+  const direction = order === "desc" ? -1 : 1;
+  found.sort((a, b) => {
+    const x = a[sort];
+    const y = b[sort];
+    const diff = typeof x === "string" ? x.localeCompare(y) : x - y;
+    return diff * direction || a.id - b.id;
+  });
+
+  const end = limit === undefined ? undefined : offset + limit;
+  return found.slice(offset, end).map(strip);
 }
 
 export async function getUnit(id) {

@@ -11,6 +11,7 @@ import {
   checkId,
   checkIndex,
   checkEntryChanges,
+  validateListQuery,
   validateUnit,
   validateUnitPatch,
   mergeWargearEntry,
@@ -23,8 +24,9 @@ import type { Json } from "../types/database.types.js";
 const router = Router();
 
 // GET /api/units   (anyone can read)
-router.get("/", async (req, res) => {
-  res.json(await listUnits());
+// Optional query: ?name=gun&sort=wounds&order=desc&limit=5&offset=0
+router.get("/", validateListQuery, async (req, res) => {
+  res.json(await listUnits(req.listOptions!));
 });
 
 // GET /api/units/3   (anyone can read)
