@@ -1,10 +1,6 @@
 /* Global */
-* {
-    font-family: "Noto Sans", sans-serif;
-}
 :root {
     --main-color-1: #b8810b;
-    --main-color-1-2: #e9ae30;
     --main-color-2: #a4d1e3;
     --main-color-2-2: #000c1a;
     --main-color-3: #f1fcff;
@@ -18,28 +14,20 @@ body {
     background-attachment: fixed;
     background-blend-mode: normal, hard-light;
     background-color: var(--main-color-3);
-    
+
     background-image:
         linear-gradient(rgb(from var(--bg-overlay) r g b / var(--bg-fade)), rgb(from var(--bg-overlay) r g b / var(--bg-fade))),
         url("/backgrounds/wh40k-gamewatcher-Filip-Galekovic.jpg");
     background-position: 50% 45%;
     background-size: cover;
-    transition: 0.2s;
+    font-family: "Noto Sans", sans-serif;
+    transition: background-color 0.2s, color 0.2s;
 
     --bg-fade: 50%;
     --bg-overlay: var(--main-color-2);
-    --bs-tertiary-bg: var(--main-color-2);
 }
 
 /* Elements */
-a {
-    color: var(--main-color-1);
-    font-size: 1rem;
-}
-div.footer {
-    background-color: rgb(from var(--main-color-2) r g b / var(--panel-opacity));
-    box-shadow: 0 0 1rem var(--secondary-color-2);
-}
 h1 {
     color: var(--secondary-color-1);
     font-size: 1.5rem;
@@ -47,92 +35,47 @@ h1 {
     font-weight: 300;
     text-shadow: 0.1rem 0.1rem 0.3rem var(--secondary-color-2);
 }
-h1.credit {
-    padding-bottom: 1rem;
-    text-shadow: none;
-}
-i.credit {
-    color: var(--main-color-1);
-    font-size: 3rem;
-    margin-top: 1rem;
-}
 p {
     font-size: 1.25rem;
 }
-p.credit {
-    color: var(--secondary-color-2);
-    display: inline;
-    font-size: 1.1rem;
-}
-ul.credit {
-    padding-left: 0;
-}
-ul.navbar-nav {
-    font-size: 1.1rem;
-}
 
 /* Classes */
-.btn-voca {
-    --bs-btn-active-bg: var(--main-color-1);
-    --bs-btn-active-border-color: transparent;
-    --bs-btn-active-color: var(--main-color-3);
-}
-.btn-voca:hover {
-    background-color: var(--main-color-1-2);
-    color: var(--main-color-3);
-}
-.dropdown-menu {
-    --bs-dropdown-bg: var(--main-color-3);
-}
 .fa {
     font-size: 1.5rem;
-    width: 1.5rem;
-}
-.navbar {
-    background-color: var(--main-color-3);
-    border-bottom: 2px solid var(--main-color-2);
-    min-height: 3rem;
-    padding: 0;
-
-    --bs-navbar-active-color: var(--main-color-1);
-    --bs-navbar-hover-color: var(--main-color-1);
-}
-.navbar-brand {
-    font-size: 1rem;
-    margin-right: 0.5rem;
-    padding: 0;
-    transition: 0.2s;
 }
 
 /* Hero Section */
-div.hero-div {
+.hero-div {
     background-color: rgb(from var(--main-color-2) r g b / var(--panel-opacity));
     margin: 1rem 0;
     padding: 1rem 0;
 }
-h1.hero-head {
+.hero-head {
     font-size: 2rem;
     font-weight: 400;
     text-align: center;
 }
-p.hero-paragraph {
+.hero-subtitle {
+    color: var(--secondary-color-1);
+    font-size: 1.5rem;
+    font-weight: 400;
+    text-align: center;
+}
+.hero-paragraph {
     background-color: rgb(from var(--main-color-2-2) r g b / 20%);
-    margin: auto;
+    margin: 0;
     text-align: center;
 }
 
 /* Card Container Section */
 cardContainer {
     background-color: var(--main-color-3);
-    align-items: center;
     border: 0.15rem solid var(--main-color-2);
-    display: grid;
-    grid-template-columns: minmax(min-content, 1fr);
+    display: block;
     margin: 0 auto;
-    max-width: 600px;
-    width: 95%;
+    width: min(600px, 95%);
 }
-cardIndex > h1 {
+.card-index > h1 {
     font-weight: 600;
     padding: 0.25rem;
     text-shadow: none;
@@ -144,7 +87,7 @@ unitCard {
     display: flex;
 }
 unitCard > h1 {
-    flex: 0 0 20rem;
+    flex: 1 1 20rem;
     font-size: 1.25rem;
     margin: 0;
     min-width: 0;
@@ -160,6 +103,7 @@ unitCard > i.unit-toggle {
     cursor: pointer;
 }
 unitCard > i.unit-toggle:hover,
+unitCard > i.unit-toggle:focus-visible,
 unitCard > i.unit-toggle[aria-expanded="true"] {
     color: var(--main-color-1);
 }
@@ -184,8 +128,6 @@ unitDetails {
     transition: grid-template-rows 0.2s ease;
 }
 unitDetails.open {
-    border: 1px solid var(--main-color-2);
-    border-top: 0;
     grid-template-rows: 1fr;
 }
 unitDetails > div {
@@ -198,7 +140,7 @@ unitDetails > div > p {
 }
 
 /* Dark Theme */
-[data-bs-theme="bc-dark"] {
+@media (prefers-color-scheme: dark) {
     /* Global */
     body {
         background-blend-mode: normal, multiply;
@@ -206,43 +148,12 @@ unitDetails > div > p {
         color: var(--main-color-2);
 
         --bg-overlay: var(--main-color-3-2);
-        --bs-tertiary-bg: var(--main-color-2-2);
     }
 
     /* Elements */
-    a.credit {
-        color: var(--main-color-3);
-    }
-    div.footer {
-        background-color: rgb(from var(--main-color-2-2) r g b / var(--panel-opacity));
-        box-shadow: 0 0 1rem var(--secondary-color-1);
-    }
-    h1 {
+    h1,
+    .hero-subtitle {
         color: var(--main-color-2);
-    }
-    p.credit {
-        color: var(--main-color-2);
-    }
-
-    /* Classes */
-    .dropdown-item {
-        color: var(--main-color-2);
-    }
-    .dropdown-menu {
-        --bs-dropdown-bg: var(--main-color-3-2);
-    }
-    .navbar {
-        background-color: var(--main-color-3-2);
-        border-bottom: 2px solid var(--main-color-2-2);
-
-        --bs-navbar-active-color: var(--main-color-3);
-        --bs-navbar-color: var(--main-color-2);
-    }
-    .navbar-toggler {
-        border-color: var(--main-color-2);
-    }
-    .navbar-toggler-icon {
-        background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255, 255, 255, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 8h24M4 16h24M4 24h24'/%3E%3C/svg%3E");
     }
 
     /* Card Container Section */
@@ -256,11 +167,10 @@ unitDetails > div > p {
     }
 
     /* Hero Section */
-    div.hero-div {
+    .hero-div {
         background-color: rgb(from var(--main-color-2-2) r g b / var(--panel-opacity));
-        padding: 1rem;
     }
-    p.hero-paragraph {
+    .hero-paragraph {
         background-color: rgb(from var(--main-color-2-2) r g b / 50%);
     }
 }

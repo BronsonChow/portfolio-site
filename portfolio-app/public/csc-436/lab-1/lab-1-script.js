@@ -43,8 +43,6 @@ async function getSecureData()
 function displayArmy()
 {
     const matchedArmy = JSON.parse(localStorage.getItem("cachedUnits")) || [];
-    
-    document.querySelector('cardContainer').appendChild(document.createElement('br'));
 
     matchedArmy.forEach((row, index) => {
         const unitCard = document.createElement('unitCard');
