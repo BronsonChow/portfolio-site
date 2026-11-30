@@ -6,8 +6,8 @@ export const metadata: Metadata = {
 
 export default function Lab1Page() {
   return (
-    <main className="flex flex-1 items-center justify-center">
-      <h1 className="text-lab-1-title leading-tight font-semibold tracking-tight">Lab 1</h1>
+    <main className="flex flex-1 flex-col">
+      <iframe src="/csc-436/lab-1/lab-1.html" className="w-full flex-1 border-0" title="Lab 1" />
     </main>
   );
 }

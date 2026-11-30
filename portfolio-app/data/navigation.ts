@@ -22,7 +22,7 @@ export const csc_436: NavItem[] = [
     href: "/csc-436/lab-1",
     description: "Static Foundations",
     icon: "",
-    disabled: true,
+    disabled: false,
   },
   {
     title: "Lab 2",
