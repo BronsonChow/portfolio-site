@@ -1,5 +1,7 @@
 /* Global */
 :root {
+    color-scheme: light dark;
+
     --main-color-1: #b8810b;
     --main-color-2: #a4d1e3;
     --main-color-2-2: #000c1a;
@@ -9,31 +11,41 @@
     --secondary-color-2: #393E41;
 
     --panel-opacity: 75%;
+    --background-opacity: 50%;
+
+    --background-blend: normal, hard-light;
+
+    --color-background: var(--main-color-3);
+    --color-background-tint: rgb(from var(--main-color-2) r g b / var(--background-opacity));
+    --color-border: var(--main-color-2);
+    --color-text: var(--secondary-color-1);
+    --color-text-shadow: var(--secondary-color-2);
+    --color-hero-background: rgb(from var(--main-color-2) r g b / var(--panel-opacity));
+    --color-hero-paragraph: rgb(from var(--main-color-2-2) r g b / 20%);
+    --color-table-index-background: rgb(from var(--main-color-2) r g b / 50%);
+    --color-unitcard-detail-button: var(--main-color-1);
 }
 body {
     background-attachment: fixed;
-    background-blend-mode: normal, hard-light;
-    background-color: var(--main-color-3);
+    background-blend-mode: var(--background-blend);
+    background-color: var(--color-background);
 
     background-image:
-        linear-gradient(rgb(from var(--bg-overlay) r g b / var(--bg-fade)), rgb(from var(--bg-overlay) r g b / var(--bg-fade))),
+        linear-gradient(var(--color-background-tint), var(--color-background-tint)),
         url("/backgrounds/wh40k-gamewatcher-Filip-Galekovic.jpg");
     background-position: 50% 45%;
     background-size: cover;
+    color: var(--color-text);
     font-family: "Noto Sans", sans-serif;
     transition: background-color 0.2s, color 0.2s;
-
-    --bg-fade: 50%;
-    --bg-overlay: var(--main-color-2);
 }
 
 /* Elements */
 h1 {
-    color: var(--secondary-color-1);
+    color: var(--color-text);
     font-size: 1.5rem;
     font-stretch: 95%;
     font-weight: 300;
-    text-shadow: 0.1rem 0.1rem 0.3rem var(--secondary-color-2);
 }
 p {
     font-size: 1.25rem;
@@ -46,31 +58,32 @@ p {
 
 /* Hero Section */
 .hero-div {
-    background-color: rgb(from var(--main-color-2) r g b / var(--panel-opacity));
+    background-color: var(--color-hero-background);
     margin: 1rem 0;
     padding: 1rem 0;
 }
+.hero-head, .hero-subtitle {
+    font-weight: 400;
+    text-align: center;
+}
 .hero-head {
     font-size: 2rem;
-    font-weight: 400;
-    text-align: center;
+    text-shadow: 0.1rem 0.1rem 0.3rem var(--color-text-shadow);
 }
 .hero-subtitle {
-    color: var(--secondary-color-1);
+    color: var(--color-text);
     font-size: 1.5rem;
-    font-weight: 400;
-    text-align: center;
 }
 .hero-paragraph {
-    background-color: rgb(from var(--main-color-2-2) r g b / 20%);
+    background-color: var(--color-hero-paragraph);
     margin: 0;
     text-align: center;
 }
 
 /* Card Container Section */
 cardContainer {
-    background-color: var(--main-color-3);
-    border: 0.15rem solid var(--main-color-2);
+    background-color: var(--color-background);
+    border: 0.15rem solid var(--color-border);
     display: block;
     margin: 0 auto;
     width: min(600px, 95%);
@@ -78,12 +91,11 @@ cardContainer {
 .card-index > h1 {
     font-weight: 600;
     padding: 0.25rem;
-    text-shadow: none;
 }
 
 /* Unit Card Section */
 unitCard {
-    border: 1px solid var(--main-color-2);
+    border: 1px solid var(--color-border);
     display: flex;
 }
 unitCard > h1 {
@@ -93,7 +105,6 @@ unitCard > h1 {
     min-width: 0;
     overflow-wrap: anywhere;
     padding: 0.25rem;
-    text-shadow: none;
 }
 unitCard > i {
     flex: 0 0 2rem;
@@ -105,10 +116,10 @@ unitCard > i.unit-toggle {
 unitCard > i.unit-toggle:hover,
 unitCard > i.unit-toggle:focus-visible,
 unitCard > i.unit-toggle[aria-expanded="true"] {
-    color: var(--main-color-1);
+    color: var(--color-unitcard-detail-button);
 }
 unitCard > p {
-    border: 1px solid var(--main-color-2);
+    border: 1px solid var(--color-border);
     flex: 1 1 0;
     margin: 0;
     min-width: 3rem;
@@ -116,7 +127,7 @@ unitCard > p {
     text-align: center;
 }
 unitCard.index-row > * {
-    background-color: rgb(from var(--main-color-2) r g b / 50%);
+    background-color: var(--color-table-index-background);
     border: 0;
     font-weight: 600;
 }
@@ -142,35 +153,16 @@ unitDetails > div > p {
 /* Dark Theme */
 @media (prefers-color-scheme: dark) {
     /* Global */
-    body {
-        background-blend-mode: normal, multiply;
-        background-color: var(--main-color-3-2);
-        color: var(--main-color-2);
+    :root {
+        --background-opacity: 25%;
 
-        --bg-overlay: var(--main-color-3-2);
-    }
+        --background-blend: normal, multiply;
 
-    /* Elements */
-    h1,
-    .hero-subtitle {
-        color: var(--main-color-2);
-    }
-
-    /* Card Container Section */
-    cardContainer {
-        background-color: var(--main-color-3-2);
-    }
-
-    /* Unit Card Section */
-    unitCard.index-row > * {
-        background-color: var(--main-color-2-2);
-    }
-
-    /* Hero Section */
-    .hero-div {
-        background-color: rgb(from var(--main-color-2-2) r g b / var(--panel-opacity));
-    }
-    .hero-paragraph {
-        background-color: rgb(from var(--main-color-2-2) r g b / 50%);
+        --color-text: var(--main-color-2);
+        --color-background: var(--main-color-3-2);
+        --color-background-tint: rgb(from var(--main-color-3-2) r g b / var(--background-opacity));
+        --color-hero-background: rgb(from var(--main-color-2-2) r g b / var(--panel-opacity));
+        --color-hero-paragraph: rgb(from var(--secondary-color-1) r g b / 50%);
+        --color-table-index-background: var(--secondary-color-1);
     }
 }
