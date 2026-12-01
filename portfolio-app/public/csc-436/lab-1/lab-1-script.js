@@ -1,3 +1,5 @@
+const cardContainer = document.querySelector('.card-container');
+
 const customArmy =
 [
     1558,
@@ -45,47 +47,46 @@ function displayArmy()
     const matchedArmy = JSON.parse(localStorage.getItem("cachedUnits")) || [];
 
     matchedArmy.forEach((row, index) => {
-        const unitCard = document.createElement('unitCard');
+        const unitCard = document.createElement('article');
+        unitCard.className = 'unit-card';
         // console.log(`Displaying data for row ${index}:`, row);
 
         unitCard.innerHTML =
         `
-        <h1>${row[2] || "N/A"}</h1><i class="fa fa-book unit-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="Show unit details"></i>
-        <p>${row[3] || "N/A"}</p>
-        <p>${row[4] || "N/A"}</p>
-        <p>${row[5] || "N/A"}</p>
-        <p>${row[6] || "N/A"}</p>
-        <p>${row[8] || "N/A"}</p>
-        `;
-
-        const unitDetails = document.createElement('unitDetails');
-        unitDetails.innerHTML =
-        `
-        <div>
-            <p>Details for ${row[2] || "N/A"}</p>
+        <div class="unit-row">
+            <h3 class="unit-name">${row[2] || "N/A"}</h3><i class="fa fa-book unit-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="Show unit details"></i>
+            <p>${row[3] || "N/A"}</p>
+            <p>${row[4] || "N/A"}</p>
+            <p>${row[5] || "N/A"}</p>
+            <p>${row[6] || "N/A"}</p>
+            <p>${row[8] || "N/A"}</p>
+        </div>
+        <div class="unit-details">
+            <div>
+                <p>Details for ${row[2] || "N/A"}</p>
+            </div>
         </div>
         `;
 
-        document.querySelector('cardContainer').appendChild(unitCard);
-        document.querySelector('cardContainer').appendChild(unitDetails);
+        cardContainer.appendChild(unitCard);
     });
 }
 
 function toggleUnitDetails(icon)
 {
-    const details = icon.closest('unitCard').nextElementSibling;
-    if (!details || details.tagName !== 'UNITDETAILS') return;
+    const details = icon.closest('.unit-card').querySelector('.unit-details');
+    if (!details) return;
 
     const isOpen = details.classList.toggle('open');
     icon.setAttribute('aria-expanded', isOpen);
 }
 
 // One delegated listener handles every card, including ones added later
-document.querySelector('cardContainer').addEventListener('click', (event) => {
+cardContainer.addEventListener('click', (event) => {
     const icon = event.target.closest('.unit-toggle');
     if (icon) toggleUnitDetails(icon);
 });
-document.querySelector('cardContainer').addEventListener('keydown', (event) => {
+cardContainer.addEventListener('keydown', (event) => {
     const icon = event.target.closest('.unit-toggle');
     if (icon && (event.key === 'Enter' || event.key === ' '))
     {

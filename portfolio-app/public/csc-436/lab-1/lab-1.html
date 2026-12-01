@@ -1,10 +1,8 @@
 <!DOCTYPE html>
-<html xmlns="fn" lang="en">
+<html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,43 +17,42 @@
     <body>
 
         <header>
-            <h1 class="header">Warhammer 40,000 Crusade Sheet</h1>
-            <h2 class="header">10th Edition</h2>
-            <p class="header">The purpose of this site is to <em>hopefully</em> reduce the billions of open tabs of Wahapedia.</p>
+            <h1>Warhammer 40,000 Crusade Sheet</h1>
+            <h2>10th Edition</h2>
+            <p>The purpose of this site is to <em>hopefully</em> reduce the billions of open tabs of Wahapedia.</p>
         </header>
 
-        <cardContainer>
-            <div class="card-index">
-                <h1>Local Army Datasheet</h1>
-                <unitCard class="index-row">
-                    <h1>Name</h1><i aria-hidden="true"></i>
-                    <p>M</p>
-                    <p>T</p>
-                    <p>Sv</p>
-                    <p>SvI</p>
-                    <p>W</p>
-                </unitCard>
-            </div>
-        </cardContainer>
+        <main>
+            <section class="card-container">
+                <div class="card-index">
+                    <h2>Local Army Datasheet</h2>
+                    <div class="unit-row index-row">
+                        <span class="unit-name">Name</span><i aria-hidden="true"></i>
+                        <p>M</p>
+                        <p>T</p>
+                        <p>Sv</p>
+                        <p>SvI</p>
+                        <p>W</p>
+                    </div>
+                </div>
+            </section>
+        </main>
 
         <footer>
             <section class="footer-column footer-column-side">
                 <h2>General</h2>
-                <hr>
                 <p>A Warhammer 40k crusade unit tracker template, built for CSC 436.</p>
                 <br>
                 <p>&copy; 2026 Bronson Chow</p>
             </section>
             <section class="footer-column footer-column-main">
                 <h2>Credit</h2>
-                <hr>
                 <p>Data sourced from : <a href="https://wahapedia.ru/" target="_blank" rel="noopener">Wahapedia</a></p>
                 <p>Background art by Filip Galekovic</p>
                 <p>Warhammer 40,000 is a trademark of <a href="https://www.warhammer.com/en-US/home/" target="_blank" rel="noopener">Games Workshop</a>. This is an unofficial fan project.</p>
             </section>
             <section class="footer-column footer-column-side">
                 <h2>Contact</h2>
-                <hr>
                 <ul>
                     <li><a href="https://github.com/bronsonchow" target="_blank" rel="noopener"><i class="fa fa-github" aria-hidden="true"></i> GitHub</a></li>
                     <li>Discord : chow39</li>
