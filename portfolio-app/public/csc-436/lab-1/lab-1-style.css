@@ -20,8 +20,8 @@
     --color-border: var(--main-color-2);
     --color-text: var(--secondary-color-1);
     --color-text-shadow: var(--secondary-color-2);
-    --color-hero-background: rgb(from var(--main-color-2) r g b / var(--panel-opacity));
-    --color-hero-paragraph: rgb(from var(--main-color-2-2) r g b / 20%);
+    --color-panel-background: rgb(from var(--main-color-2) r g b / var(--panel-opacity));
+    --color-header-paragraph: rgb(from var(--main-color-2-2) r g b / 20%);
     --color-table-index-background: rgb(from var(--main-color-2) r g b / 50%);
     --color-unitcard-detail-button: var(--main-color-1);
 }
@@ -56,30 +56,29 @@ p {
     font-size: 1.5rem;
 }
 
-/* Hero Section */
-.hero-div {
-    background-color: var(--color-hero-background);
+/* Header & Footer Section */
+header, footer {
+    background-color: var(--color-panel-background);
     margin: 1rem 0;
     padding: 1rem 0;
 }
-.hero-head, .hero-subtitle {
+header > h1, header > h2 {
     font-weight: 400;
     text-align: center;
 }
-.hero-head {
+header > h1 {
     font-size: 2rem;
     text-shadow: 0.1rem 0.1rem 0.3rem var(--color-text-shadow);
 }
-.hero-subtitle {
+header > h2 {
     color: var(--color-text);
     font-size: 1.5rem;
 }
-.hero-paragraph {
-    background-color: var(--color-hero-paragraph);
+header > p {
+    background-color: var(--color-header-paragraph);
     margin: 0;
     text-align: center;
 }
-
 /* Card Container Section */
 cardContainer {
     background-color: var(--color-background);
@@ -150,6 +149,39 @@ unitDetails > div > p {
     padding: 0.5rem;
 }
 
+/* Footer */
+footer {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding: 1.5rem 1rem;
+}
+.footer-column > h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding-bottom: 0.25rem;
+}
+.footer-column p, li {
+    font-size: 1rem;
+    margin: 0 0 0.5rem;
+}
+.footer-column ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.footer-column a {
+    color: inherit;
+}
+.footer-column a:hover, a:focus-visible {
+    color: var(--main-color-1);
+}
+@media (min-width: 768px) {
+    footer {
+        grid-template-columns: 1fr 2fr 1fr;
+    }
+}
+
 /* Dark Theme */
 @media (prefers-color-scheme: dark) {
     /* Global */
@@ -161,8 +193,8 @@ unitDetails > div > p {
         --color-text: var(--main-color-2);
         --color-background: var(--main-color-3-2);
         --color-background-tint: rgb(from var(--main-color-3-2) r g b / var(--background-opacity));
-        --color-hero-background: rgb(from var(--main-color-2-2) r g b / var(--panel-opacity));
-        --color-hero-paragraph: rgb(from var(--secondary-color-1) r g b / 50%);
+        --color-panel-background: rgb(from var(--main-color-2-2) r g b / var(--panel-opacity));
+        --color-header-paragraph: rgb(from var(--secondary-color-1) r g b / 50%);
         --color-table-index-background: var(--secondary-color-1);
     }
 }
