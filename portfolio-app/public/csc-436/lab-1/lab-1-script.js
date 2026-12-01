@@ -1,21 +1,38 @@
 const cardContainer = document.querySelector('.card-container');
+const wahapediaURL = "https://wahapedia.ru/wh40k10ed/factions/";
 
 const customArmy =
 [
-    1558,
-    704,
-    1174,
-    94
+    {id: 94, url: "space-marines/Chaplain-On-Bike"},
+    {id: 704, url: "astra-militarum/Banesword"},
+    {id: 1174, url: "space-marines/Chaplain"},
+    {id: 1558, url: "adeptus-custodes/Aquilon-Custodians"},
+    {id: 1396, url: "astra-militarum/Tech-Priest-Enginseer" },
+    {id: 3944, url: "astra-militarum/Rogal-Dorn-Commander" },
+    {id: 2617, url: "astra-militarum/Rogal-Dorn-Battle-Tank" },
+    {id: 3989, url: "astra-militarum/Shadowsword" },
 ];
+
+function getArmyKey()
+{
+    return customArmy.map((unit) => unit.id).sort((a, b) => a - b).join(",");
+}
+
+function isCacheValid()
+{
+    return localStorage.getItem("cachedUnits") !== null
+        && localStorage.getItem("cachedArmyKey") === getArmyKey();
+}
 
 async function getSecureData()
 {
-    if (localStorage.getItem("cachedUnits"))
+    if (isCacheValid())
     {
         console.log("Loading units from localstorage.");
         displayArmy();
         return;
     }
+    console.log("Cached units missing or out of date, fetching from API.");
     try
     {
         const response = await fetch('/api/csc-436/lab-1/units');
@@ -28,10 +45,11 @@ async function getSecureData()
         console.log("Successfully fetched data:", data);
         try
         {
-            const matchLocalArmy = data.values.filter((row) => customArmy.includes(parseInt(row[0])));
+            const matchLocalArmy = data.values.filter((row) => customArmy.some((unit) => unit.id === parseInt(row[0])));
             
             console.log("Storing data in localstorage.");
             localStorage.setItem("cachedUnits", JSON.stringify(matchLocalArmy));
+            localStorage.setItem("cachedArmyKey", getArmyKey());
             console.log(`Successfully stored ${matchLocalArmy.length} local units in localstorage.`);
         } catch (error) {
             console.error("Error storing data in localStorage:", error);
@@ -51,6 +69,11 @@ function displayArmy()
         unitCard.className = 'unit-card';
         // console.log(`Displaying data for row ${index}:`, row);
 
+        const armyEntry = customArmy.find((unit) => unit.id === parseInt(row[0]));
+        const unitLink = armyEntry
+            ? `<a href="${wahapediaURL}${armyEntry.url}" target="_blank" rel="noopener">View ${row[2] || "unit"} on Wahapedia</a>`
+            : "No Wahapedia link available.";
+
         unitCard.innerHTML =
         `
         <div class="unit-row">
@@ -63,7 +86,7 @@ function displayArmy()
         </div>
         <div class="unit-details">
             <div>
-                <p>Details for ${row[2] || "N/A"}</p>
+                <p>${unitLink}</p>
             </div>
         </div>
         `;
