@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import logo from "@/app/icon.svg";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import { useTheme } from "next-themes";
 import { config } from "@fortawesome/fontawesome-svg-core";
@@ -23,8 +24,8 @@ const styles = {
   header_scrolled:
     "bg-navbar/95 backdrop-blur-lg supports-[backdrop-filter]:bg-navbar/80",
   nav: "flex h-navbar-height w-full items-center justify-between px-navbar-padding",
-  brand:
-    "rounded-nav-button px-brand-padding-x py-brand-padding-y text-brand font-semibold tracking-tight whitespace-nowrap transition-colors hover:bg-accent",
+  brand: "group flex h-nav-button items-center rounded-nav-button px-brand-padding-x transition-colors hover:bg-accent",
+  brand_logo: "block h-brand-logo bg-brand-logo transition-colors group-hover:bg-brand-logo-hover mask-contain mask-center mask-no-repeat",
 
   // desktop dropdown menus
   menu_root: "relative z-10 hidden max-w-max flex-1 items-center justify-center md:flex",
@@ -95,8 +96,12 @@ export default function Navbar() {
     >
       <nav className={styles.nav}>
         <div className="flex items-center gap-nav-gap">
-          <Link href="/" className={styles.brand}>
-            bChow
+          <Link href="/" className={styles.brand} aria-label="bChow home">
+            <span
+              className={styles.brand_logo}
+              style={{ maskImage: `url(${logo.src})`, aspectRatio: `${logo.width} / ${logo.height}` }}
+              aria-hidden="true"
+            />
           </Link>
 
           <NavigationMenu.Root className={styles.menu_root}>
@@ -214,10 +219,6 @@ function MobileMenu({
 function ListItem({ title, description, icon, href, disabled }: NavItem) {
   const content = (
     <>
-      {/* TODO : icon images */}
-      {/* <div className={styles.menu_item_icon}>
-        <NavIcon src={icon} size={20} />
-      </div> */}
       <div className="flex flex-col items-start justify-center">
         <span className={styles.menu_item_title}>{title}</span>
         {description && (
@@ -245,20 +246,6 @@ function ListItem({ title, description, icon, href, disabled }: NavItem) {
   );
 }
 
-// TODO : icon images
-// function NavIcon({ src, size }: { src: string; size: number }) {
-//   return (
-//     <Image
-//       src={src}
-//       alt=""
-//       width={size}
-//       height={size}
-//       className="dark:invert"
-//       style={{ width: size, height: size }}
-//     />
-//   );
-// }
-
 function ThemeToggle() {
   const { resolvedTheme: resolved_theme, setTheme: set_theme } = useTheme();
 
@@ -269,7 +256,6 @@ function ThemeToggle() {
       className={styles.icon_button}
       aria-label="Toggle dark mode"
     >
-      {/* Both icons render; CSS shows the right one, so there's no flash on page load */}
       <FontAwesomeIcon icon={faSun} className="size-icon dark:hidden" />
       <FontAwesomeIcon icon={faMoon} className="hidden size-icon dark:block" />
     </button>

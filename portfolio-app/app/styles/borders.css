@@ -38,7 +38,6 @@
   --radius-icon-box: 0.4rem;
 }
 
-/* the classes used in Navbar.tsx */
 @utility border-navbar {
   border-bottom: var(--navbar-border-width) solid var(--navbar-border-color);
 }
@@ -59,7 +58,6 @@
   border-bottom: var(--mobile-menu-border-width) solid var(--mobile-menu-border-color);
 }
 
-/* the classes used in CrusadeSheet.tsx */
 @utility border-sheet {
   border: var(--sheet-border-width) solid var(--sheet-border-color);
 }
@@ -70,8 +68,6 @@
   border-left: var(--cell-border-width) solid var(--cell-border-color);
 }
 
-/* details panel: the divider shows as soon as it opens,
-   but on close it waits for the slide to finish before disappearing */
 @utility details-panel-open {
   grid-template-rows: 1fr;
   border-top: var(--cell-border-width) solid var(--cell-border-color);
@@ -84,7 +80,7 @@
     grid-template-rows var(--sheet-expand-duration) ease-in-out,
     border-top-width 0s var(--sheet-expand-duration);
 }
-/* default */
+
 @layer base {
   * {
     border-color: var(--default-border);

@@ -4,10 +4,11 @@
   --spacing-navbar-padding: 1rem;
   --spacing-nav-gap: 0;
   --spacing-brand-padding-x: 1rem;
-  --spacing-brand-padding-y: 0.2rem;
+  --spacing-brand-logo: 2rem;
 
   /* navbar buttons */
-  --spacing-nav-button: 2.6rem;
+  --spacing-nav-button-inset: 0.2rem;
+  --spacing-nav-button: calc(var(--spacing-navbar-height) - 2 * var(--spacing-nav-button-inset));
   --spacing-nav-button-padding-x: 1rem;
   --spacing-nav-button-padding-y: 0rem;
   --spacing-nav-button-gap: 0;
@@ -40,8 +41,7 @@
   --spacing-toggle-book: 1.4rem;
   --spacing-stat-column: 3.2rem;
 
-  /* crusade sheet weapons table (details panel)
-     the Weapon name column takes whatever width is left over */
+  /* crusade sheet weapons table (details panel) */
   --spacing-weapon-table-min: 26rem;
   --spacing-weapon-range-column: 4rem;
   --spacing-weapon-a-column: 3.2rem;

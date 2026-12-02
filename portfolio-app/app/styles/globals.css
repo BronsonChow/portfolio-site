@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fortawesome/fontawesome-svg-core/styles.css" layer(base); /* icon base styles; layer(base) lets Tailwind classes resize icons */
+@import "@fortawesome/fontawesome-svg-core/styles.css" layer(base);
 @import "tw-animate-css";
 @import "./typography.css";
 @import "./layout.css";
@@ -8,6 +8,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  --brand-logo: #0954AE;
+  --brand-logo-hover: #8BBCF9;
+
   --background: #DAEBFF;
   --navbar: #FFFFFF;
   --foreground: #021327;
@@ -23,7 +26,6 @@
   --icon-button-hover: #FBC1B1;
   --icon-button-hover-foreground: #021327;
 
-  /* crusade sheet unit details panel */
   --details-background: #c5c5c5;
   --details-foreground: #021327;
   --details-muted-foreground: #0954AE;
@@ -50,6 +52,9 @@
 }
 
 @theme inline {
+  --color-brand-logo: var(--brand-logo);
+  --color-brand-logo-hover: var(--brand-logo-hover);
+
   --color-background: var(--background);
   --color-navbar: var(--navbar);
   --color-foreground: var(--foreground);
@@ -64,6 +69,7 @@
   --color-icon-button-foreground: var(--icon-button-foreground);
   --color-icon-button-hover: var(--icon-button-hover);
   --color-icon-button-hover-foreground: var(--icon-button-hover-foreground);
+  
   --color-details-background: var(--details-background);
   --color-details-foreground: var(--details-foreground);
   --color-details-muted-foreground: var(--details-muted-foreground);
