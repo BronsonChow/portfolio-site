@@ -1,4 +1,8 @@
 @theme {
+  /* page content column */
+  --spacing-content-width: 90rem;
+  --spacing-content-inset: max(0px, (100% - var(--spacing-content-width)) / 2);
+
   /* navbar */
   --spacing-navbar-height: 3rem;
   --spacing-navbar-padding: 1rem;
@@ -33,7 +37,6 @@
   --spacing-sheet-width-mobile: 95%;
   --spacing-sheet-gutter: 1rem;
   --spacing-hero-paragraph-gap: 1rem;
-  --spacing-hero-paragraph-padding: 0;
   --spacing-details-padding: 0.2rem;
   --spacing-cell-padding: 0.2rem;
   --spacing-name-column: 10rem;

@@ -15,6 +15,9 @@
 
     --background-blend: normal, hard-light;
 
+    --content-width: 90rem;
+    --content-inset: max(0px, (100% - var(--content-width)) / 2);
+
     --color-background: var(--main-color-3);
     --color-background-tint: rgb(from var(--main-color-2) r g b / var(--background-opacity));
     --color-border: var(--main-color-2);
@@ -76,11 +79,15 @@ header,
 footer {
     background-color: var(--color-panel-background);
     margin: 1rem 0;
-    padding: 1rem 0;
+    padding: 1rem var(--content-inset);
+}
+header {
+    padding-inline: 0;
 }
 header > h1,
 header > h2 {
     font-weight: 400;
+    padding-inline: var(--content-inset);
     text-align: center;
 }
 header > h1 {
@@ -175,7 +182,7 @@ footer {
     display: grid;
     gap: 1rem;
     margin-top: 2rem;
-    padding: 1.5rem 1rem;
+    padding: 1.5rem max(1rem, var(--content-inset));
 }
 .footer-column > h2 {
     border-bottom: 0.15rem solid var(--color-text);

@@ -23,7 +23,7 @@ const styles = {
   header: "sticky top-0 z-50 w-full border-navbar bg-navbar transition-colors",
   header_scrolled:
     "bg-navbar/95 backdrop-blur-lg supports-[backdrop-filter]:bg-navbar/80",
-  nav: "flex h-navbar-height w-full items-center justify-between px-navbar-padding",
+  nav: "mx-auto flex h-navbar-height w-full max-w-content-width items-center justify-between px-navbar-padding",
   brand: "group flex h-nav-button items-center rounded-nav-button px-brand-padding-x transition-colors hover:bg-accent",
   brand_logo: "block h-brand-logo bg-brand-logo transition-colors group-hover:bg-brand-logo-hover mask-contain mask-center mask-no-repeat",
 

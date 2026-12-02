@@ -8,10 +8,10 @@ import { is_weapon, type Note, type Unit, type Weapon } from "@/data/crusade";
 const styles = {
   // hero
   hero: "my-sheet-gutter w-full bg-background/(--hero-opacity) py-sheet-gutter text-center",
-  hero_title: "font-hero-title text-hero-title leading-tight font-normal tracking-tight",
-  hero_subtitle: "font-hero-subtitle text-hero-subtitle leading-tight font-normal tracking-tight",
+  hero_title: "px-content-inset font-hero-title text-hero-title leading-tight font-normal tracking-tight",
+  hero_subtitle: "px-content-inset font-hero-subtitle text-hero-subtitle leading-tight font-normal tracking-tight",
   hero_paragraph:
-    "mt-hero-paragraph-gap w-full bg-accent/(--hero-paragraph-opacity) px-hero-paragraph-padding font-hero-paragraph text-hero-paragraph",
+    "mt-hero-paragraph-gap w-full bg-accent/(--hero-paragraph-opacity) px-content-inset font-hero-paragraph text-hero-paragraph",
 
   // card container
   sheet: "mx-auto mb-sheet-gutter w-sheet-width-mobile max-w-sheet-width border-sheet bg-navbar",
@@ -225,7 +225,6 @@ function UnitDetails({ unit }: { unit: Unit }) {
       ))}
 
       {abilities.length > 0 && (
-        // divider only when wargear sits above it
         <div className={wargear.length > 0 ? styles.abilities : undefined}>
           <h4 className={styles.details_heading}>Abilities</h4>
           <ul className={styles.details_list}>
