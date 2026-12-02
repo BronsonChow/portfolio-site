@@ -1,13 +1,25 @@
 # Personal Portfolio Website
 Link : [bchow.vercel.app](https://bchow.vercel.app/)\
 This is the repository for my 2nd version of my portfolio website.\
-The first version can be found at [bronsonchow.github.io](https://bronsonchow.github.io/)
+The first version can be found at [bronsonchow.github.io](https://bronsonchow.github.io/)\
+\
+These are a list of projects I have on the site :
 
-# Crusheet API
+---
+
+## CSC 436 - Labs (WH40k Crusade Sheets)
+
+### Warhammer 40k Crusade Sheet
+Path to file : [Lab 1 - Pure-ish HTML/CSS/JavaScript](portfolio-app/public/csc-436/lab-1)
+> The navbar and API [fetch](portfolio-app/app/api/csc-436/lab-1/units/route.ts) use TypeScript.
+
+### Crusheet API
 Link : [crusheet-api.vercel.app](https://crusheet-api.vercel.app)\
 Endpoints, query parameters and request/response examples: [crusheet-api/api-info.md](crusheet-api/api-info.md)
 
-# Commits and versions guide
+---
+
+## Commits and versions guide
 Basic syntax: x.y.z.a*
 | Category | Coverage |
 | :--- | :--- |

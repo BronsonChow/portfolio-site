@@ -1,0 +1,64 @@
+# Warhammer 40k Crusade Sheet
+Link : https://bchow.vercel.app/csc-436/lab-1
+
+## Overview
+
+This project was created because whenever I play tabletop 40k, I have many tabs open of all of the units in my army.
+Unfortunately I do not have all of their stats 100% loaded into my head.
+At first, I created a large spreadsheet in Google Sheets that held all of my unit data.
+But as I built it, I found more limitations and constraints.
+I figured that a website that I can edit to my exact preferences is what I needed, so this project idea was born.
+
+## Running locally
+
+<details>
+<summary>Minimum Dependencies/installs Required</summary>
+
+> If you already have these installed or set up, you can skip this step.
+
+- **[Git](https://git-scm.com/downloads)** : to clone the repository
+- **[Node.js](https://nodejs.org/) 20.9 or newer** : npm comes with it
+  - Check your version with `node -v`
+- **A Google Sheets API key** : This lab loads unit data from Google Sheets using [Wahapedia's provided xlsx files](https://wahapedia.ru/wh40k10ed/the-rules/data-export/)
+  1. Create a project in the [Google Cloud Console](https://console.cloud.google.com/)
+  2. Enable the **Google Sheets API** for that project
+  3. Go to **APIs & Services -> Credentials -> Create credentials -> API key**
+  4. Create a new Google Sheets
+  5. The SPREADSHEET_ID is the value between /d/ and /edit/ in the URL
+  6. The RANGE syntax will be "SHEET_NAME!RANGE". [More Info](https://support.google.com/docs/answer/75943?hl=en&co=GENIE.Platform%3DDesktop)
+
+</details>
+
+<details>
+<summary>Setup</summary>
+
+1. Clone the repository and move into the app folder
+
+   ```bash
+   git clone https://github.com/BronsonChow/portfolio-site.git
+   cd portfolio-site/portfolio-app
+   ```
+
+2. Install the project's packages
+
+   ```bash
+   npm install
+   ```
+
+3. Create a file named `.env` in `portfolio-app/` and add your API key; see dropdown above for Google Sheets API key
+
+   ```
+   generalGoogleSheet=YOUR_API_KEY
+   ```
+
+4. Start the development server
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open http://localhost:3000/csc-436/lab-1
+
+> Restart `npm run dev` if any changes are made to the .env file.
+
+</details>
