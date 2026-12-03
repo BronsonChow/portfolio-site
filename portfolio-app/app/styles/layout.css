@@ -52,9 +52,18 @@
   --spacing-weapon-s-column: 3.2rem;
   --spacing-weapon-ap-column: 3.2rem;
   --spacing-weapon-d-column: 3.2rem;
+
+  /* sidebar */
+  --spacing-sidebar-top: calc(var(--spacing-navbar-height) + var(--navbar-border-width));
+  --spacing-sidebar-height: calc(100dvh - var(--spacing-sidebar-top));
+  --spacing-sidebar-width: 16rem;
+  --spacing-sidebar-padding: 0.4rem;
+  --spacing-sidebar-icon-box: 2.4rem;
+  --spacing-sidebar-collapsed: calc(var(--spacing-sidebar-icon-box) + 2 * var(--spacing-sidebar-padding) + var(--sidebar-border-width));
+  --spacing-sidebar-icon: 1.2rem;
 }
 
 :root {
-  /* crusade sheet details panel open/close speed */
   --sheet-expand-duration: 100ms;
+  --sidebar-duration: 200ms;
 }

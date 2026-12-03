@@ -24,6 +24,9 @@
 
   --cell-border-width: 0.2rem;
   --cell-border-color: var(--default-border);
+
+  --sidebar-border-width: 0.2rem;
+  --sidebar-border-color: var(--default-border);
 }
 
 .dark {
@@ -36,6 +39,7 @@
   --radius-dropdown: 1rem;
   --radius-menu-item: 0.4rem;
   --radius-icon-box: 0.4rem;
+  --radius-sidebar-item: 0.4rem;
 }
 
 @utility border-navbar {
@@ -66,6 +70,10 @@
 }
 @utility border-cell-l {
   border-left: var(--cell-border-width) solid var(--cell-border-color);
+}
+
+@utility border-sidebar {
+  border-right: var(--sidebar-border-width) solid var(--sidebar-border-color);
 }
 
 @utility details-panel-open {
