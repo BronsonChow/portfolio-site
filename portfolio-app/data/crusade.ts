@@ -1,16 +1,16 @@
 export type Weapon = {
-  Name: string;
-  Abilities: string[] | null;
-  Range: number | "Melee";
-  A: number | string;
-  BS: number;
-  S: number;
-  AP: number | string;
-  D: number | string;
+  name: string;
+  abilities: string[] | null;
+  range: number | "Melee";
+  attacks: number | string;
+  skill: number;
+  strength: number;
+  armor_pen: number;
+  damage: number | string;
 };
 
 // free-text entry (placeholder wargear / ability descriptions)
-export type Note = { Desc: string };
+export type Note = { desc: string };
 
 export type Unit = {
   id: number;
@@ -18,14 +18,14 @@ export type Unit = {
   movement: number;
   toughness: number;
   save: number;
-  invuln_save: number | null;
+  save_invul: number | null;
   wounds: number;
   wargear?: (Weapon | Note)[];
   abilities?: Note[];
 };
 
 export function is_weapon(entry: Weapon | Note): entry is Weapon {
-  return "Name" in entry;
+  return "name" in entry;
 }
 
 export const sample_units: Unit[] = [
@@ -35,33 +35,33 @@ export const sample_units: Unit[] = [
     movement: 4,
     toughness: 16,
     save: 3,
-    invuln_save: 4,
+    save_invul: 4,
     wounds: 20,
     wargear: [
       {
-        Name: "OP Lasers",
-        Abilities: ["Ability 1", "Ability 2"],
-        Range: 12,
-        A: 20,
-        BS: 2,
-        S: 50,
-        AP: "-3",
-        D: "2d6",
+        name: "OP Lasers",
+        abilities: ["Ability 1", "Ability 2"],
+        range: 12,
+        attacks: 20,
+        skill: 2,
+        strength: 50,
+        armor_pen: -3,
+        damage: "2d6",
       },
       {
-        Name: "Punch",
-        Abilities: null,
-        Range: "Melee",
-        A: 1,
-        BS: 5,
-        S: 10,
-        AP: 0,
-        D: 1,
+        name: "Punch",
+        abilities: null,
+        range: "Melee",
+        attacks: 1,
+        skill: 5,
+        strength: 10,
+        armor_pen: 0,
+        damage: 1,
       },
     ],
     abilities: [
-      { Desc: "Ability 1" },
-      { Desc: "Ability 2" },
+      { desc: "Ability 1" },
+      { desc: "Ability 2" },
     ],
   },
   {
@@ -70,10 +70,10 @@ export const sample_units: Unit[] = [
     movement: 8,
     toughness: 20,
     save: 2,
-    invuln_save: 3,
+    save_invul: 3,
     wounds: 10,
     wargear: [
-      { Desc: "Weapon stats & abilities go here." },
+      { desc: "Weapon stats & abilities go here." },
     ],
   },
   {
@@ -82,10 +82,10 @@ export const sample_units: Unit[] = [
     movement: 2,
     toughness: 1,
     save: 6,
-    invuln_save: null,
+    save_invul: null,
     wounds: 1,
     wargear: [
-      { Desc: "He's just an average guy." },
+      { desc: "He's just an average guy." },
     ],
   },
 ];

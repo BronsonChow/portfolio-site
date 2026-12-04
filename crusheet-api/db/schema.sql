@@ -4,7 +4,7 @@
 --
 -- Shape matches the Unit type in data/crusade.js.
 -- wargear and abilities are jsonb so the nested entries keep their exact keys
--- (Name, BS, AP...) and mixed values ("Melee", "2d6", 12) without extra tables.
+-- (name, skill, armor_pen...) and mixed values ("Melee", "2d6", 12) without extra tables.
 
 create table if not exists public.units (
   id          bigint generated always as identity primary key,
@@ -14,7 +14,7 @@ create table if not exists public.units (
   movement    integer not null check (movement >= 0),
   toughness   integer not null check (toughness > 0),
   save        integer not null check (save > 0),
-  invuln_save integer          check (invuln_save > 0), -- null means no invulnerable save
+  save_invul  integer          check (save_invul > 0), -- null means no invulnerable save
   wounds      integer not null check (wounds > 0),
   wargear     jsonb   not null default '[]'::jsonb check (jsonb_typeof(wargear) = 'array'),
   abilities   jsonb   not null default '[]'::jsonb check (jsonb_typeof(abilities) = 'array'),

@@ -77,7 +77,6 @@ export function validateListQuery(req, res, next) {
 
 const isText = (value) => typeof value === "string" && value.trim() !== "";
 const isWhole = (value, min) => Number.isInteger(value) && value >= min;
-// A, AP and D can be a number (2) or dice/text ("2d6", "-3").
 const isStat = (value) => (typeof value === "number" && Number.isFinite(value)) || isText(value);
 
 // Returns a clean Note or Weapon, or an error message string.
@@ -86,36 +85,38 @@ function checkWargear(entry, i) {
     return `wargear[${i}] must be an object`;
   }
 
-  // Note: { Desc }
-  if (!("Name" in entry)) {
-    if (!isText(entry.Desc)) return `wargear[${i}] needs a Name (weapon) or a Desc (note)`;
-    return { Desc: entry.Desc.trim() };
+  // Note: { desc }
+  if (!("name" in entry)) {
+    if (!isText(entry.desc)) return `wargear[${i}] needs a name (weapon) or a desc (note)`;
+    return { desc: entry.desc.trim() };
   }
 
-  // Weapon: { Name, Abilities, Range, A, BS, S, AP, D }
-  const { Name, Abilities = null, Range, A, BS, S, AP, D } = entry;
-  if (!isText(Name)) return `wargear[${i}].Name is required`;
-  if (Abilities !== null && !(Array.isArray(Abilities) && Abilities.every(isText))) {
-    return `wargear[${i}].Abilities must be a list of words or null`;
+  // Weapon: { name, abilities, range, attacks, skill, strength, armor_pen, damage }
+  const { name, abilities = null, range, attacks, skill, strength, armor_pen, damage } = entry;
+  if (!isText(name)) return `wargear[${i}].name is required`;
+  if (abilities !== null && !(Array.isArray(abilities) && abilities.every(isText))) {
+    return `wargear[${i}].abilities must be a list of words or null`;
   }
-  if (!(Range === "Melee" || isWhole(Range, 1))) {
-    return `wargear[${i}].Range must be a whole number greater than 0 or "Melee"`;
+  if (!(range === "Melee" || isWhole(range, 1))) {
+    return `wargear[${i}].range must be a whole number greater than 0 or "Melee"`;
   }
-  if (!isWhole(BS, 1)) return `wargear[${i}].BS must be a whole number greater than 0`;
-  if (!isWhole(S, 1)) return `wargear[${i}].S must be a whole number greater than 0`;
-  for (const [key, value] of Object.entries({ A, AP, D })) {
+  if (!isWhole(skill, 1)) return `wargear[${i}].skill must be a whole number greater than 0`;
+  if (!isWhole(strength, 1)) return `wargear[${i}].strength must be a whole number greater than 0`;
+  // Numbers only. 3 and -3 both mean -3, so the stored value is always 0 or less.
+  if (!Number.isInteger(armor_pen)) return `wargear[${i}].armor_pen must be a whole number, like -3`;
+  for (const [key, value] of Object.entries({ attacks, damage })) {
     if (!isStat(value)) return `wargear[${i}].${key} must be a number or text like "2d6"`;
   }
 
   return {
-    Name: Name.trim(),
-    Abilities: Abilities === null ? null : Abilities.map((a) => a.trim()),
-    Range,
-    A: typeof A === "string" ? A.trim() : A,
-    BS,
-    S,
-    AP: typeof AP === "string" ? AP.trim() : AP,
-    D: typeof D === "string" ? D.trim() : D,
+    name: name.trim(),
+    abilities: abilities === null ? null : abilities.map((a) => a.trim()),
+    range,
+    attacks: typeof attacks === "string" ? attacks.trim() : attacks,
+    skill,
+    strength,
+    armor_pen: -Math.abs(armor_pen) || 0, // `|| 0` turns -0 into 0
+    damage: typeof damage === "string" ? damage.trim() : damage,
   };
 }
 
@@ -133,9 +134,9 @@ const fieldChecks = {
   toughness: (value) => wholeAboveZero("toughness", value),
   save: (value) => wholeAboveZero("save", value),
   wounds: (value) => wholeAboveZero("wounds", value),
-  invuln_save(value) {
+  save_invul(value) {
     if (value !== null && !isWhole(value, 1)) {
-      return { error: "invuln_save must be a whole number greater than 0, or null" };
+      return { error: "save_invul must be a whole number greater than 0, or null" };
     }
     return { value };
   },
@@ -150,10 +151,10 @@ const fieldChecks = {
     return { value: clean };
   },
   abilities(value) {
-    if (!Array.isArray(value) || !value.every((a) => a && isText(a.Desc))) {
-      return { error: 'abilities must be a list like [{ "Desc": "..." }]' };
+    if (!Array.isArray(value) || !value.every((a) => a && isText(a.desc))) {
+      return { error: 'abilities must be a list like [{ "desc": "..." }]' };
     }
-    return { value: value.map((a) => ({ Desc: a.Desc.trim() })) };
+    return { value: value.map((a) => ({ desc: a.desc.trim() })) };
   },
 };
 
@@ -180,13 +181,13 @@ export function validateUnit(req, res, next) {
     movement,
     toughness,
     save,
-    invuln_save = null,
+    save_invul = null,
     wounds,
     wargear = [],
     abilities = [],
   } = req.body ?? {};
 
-  const result = checkFields({ name, movement, toughness, save, invuln_save, wounds, wargear, abilities });
+  const result = checkFields({ name, movement, toughness, save, save_invul, wounds, wargear, abilities });
   if (result.error) return res.status(400).json({ error: result.error });
 
   req.unit = result.value;
@@ -231,7 +232,7 @@ export function checkIndex(req, res, next) {
   next();
 }
 
-// The body has to be a non-empty object, e.g. { "Range": 13 }.
+// The body has to be a non-empty object, e.g. { "range": 13 }.
 // What each field is allowed to be is checked once it is merged with the entry.
 export function checkEntryChanges(req, res, next) {
   const body = req.body ?? {};
@@ -245,7 +246,7 @@ export function checkEntryChanges(req, res, next) {
   next();
 }
 
-const WEAPON_KEYS = ["Name", "Abilities", "Range", "A", "BS", "S", "AP", "D"];
+const WEAPON_KEYS = ["name", "abilities", "range", "attacks", "skill", "strength", "armor_pen", "damage"];
 
 function refuseUnknown(changes, allowed) {
   const unknown = Object.keys(changes).filter((key) => !allowed.includes(key));
@@ -256,23 +257,23 @@ function refuseUnknown(changes, allowed) {
 // A weapon keeps being a weapon and a note keeps being a note.
 // Returns { value } (the cleaned entry) or { error }.
 export function mergeWargearEntry(entry, changes, i) {
-  const isWeapon = "Name" in entry;
-  const unknown = refuseUnknown(changes, isWeapon ? WEAPON_KEYS : ["Desc"]);
+  const isWeapon = "name" in entry;
+  const unknown = refuseUnknown(changes, isWeapon ? WEAPON_KEYS : ["desc"]);
   if (unknown) {
     return {
       error: isWeapon
         ? `wargear[${i}] is a weapon. These fields cannot be changed: ${unknown.join(", ")}`
-        : `wargear[${i}] is a note, so only Desc can be changed. To turn it into a weapon, PATCH the whole wargear list.`,
+        : `wargear[${i}] is a note, so only desc can be changed. To turn it into a weapon, PATCH the whole wargear list.`,
     };
   }
   const result = checkWargear({ ...entry, ...changes }, i);
   return typeof result === "string" ? { error: result } : { value: result };
 }
 
-// Abilities are notes, so Desc is the only field.
+// Abilities are notes, so desc is the only field.
 export function mergeAbilityEntry(entry, changes, i) {
-  const unknown = refuseUnknown(changes, ["Desc"]);
-  if (unknown) return { error: `abilities[${i}] only has Desc. These fields cannot be changed: ${unknown.join(", ")}` };
-  if (!isText(changes.Desc)) return { error: `abilities[${i}].Desc must be text` };
-  return { value: { Desc: changes.Desc.trim() } };
+  const unknown = refuseUnknown(changes, ["desc"]);
+  if (unknown) return { error: `abilities[${i}] only has desc. These fields cannot be changed: ${unknown.join(", ")}` };
+  if (!isText(changes.desc)) return { error: `abilities[${i}].desc must be text` };
+  return { value: { desc: changes.desc.trim() } };
 }

@@ -66,12 +66,12 @@ const weapon_columns = [
 
 function format_weapon(w: Weapon) {
   return [
-    w.Range === "Melee" ? "Melee" : `${w.Range}"`,
-    `${w.A}`,
-    `${w.BS}+`,
-    `${w.S}`,
-    `${w.AP}`,
-    `${w.D}`,
+    w.range === "Melee" ? "Melee" : `${w.range}"`,
+    `${w.attacks}`,
+    `${w.skill}+`,
+    `${w.strength}`,
+    `${-Math.abs(w.armor_pen)}`,
+    `${w.damage}`,
   ];
 }
 
@@ -88,7 +88,7 @@ function format_stats(unit: Unit) {
     `${unit.movement}"`,
     `${unit.toughness}`,
     `${unit.save}+`,
-    unit.invuln_save === null ? "-" : `${unit.invuln_save}+`,
+    unit.save_invul === null ? "-" : `${unit.save_invul}+`,
     `${unit.wounds}`,
   ];
 }
@@ -203,11 +203,11 @@ function UnitDetails({ unit }: { unit: Unit }) {
             </thead>
             <tbody>
               {weapons.map((w) => (
-                <tr key={w.Name}>
+                <tr key={w.name}>
                   <th scope="row" className={styles.td_name}>
-                    {w.Name}
-                    {w.Abilities && w.Abilities.length > 0 && (
-                      <span className={styles.weapon_abilities}>[{w.Abilities.join(", ")}]</span>
+                    {w.name}
+                    {w.abilities && w.abilities.length > 0 && (
+                      <span className={styles.weapon_abilities}>[{w.abilities.join(", ")}]</span>
                     )}
                   </th>
                   {format_weapon(w).map((value, i) => (
@@ -221,7 +221,7 @@ function UnitDetails({ unit }: { unit: Unit }) {
       )}
 
       {notes.map((note, i) => (
-        <p key={i} className={styles.details_text}>{note.Desc}</p>
+        <p key={i} className={styles.details_text}>{note.desc}</p>
       ))}
 
       {abilities.length > 0 && (
@@ -229,7 +229,7 @@ function UnitDetails({ unit }: { unit: Unit }) {
           <h4 className={styles.details_heading}>Abilities</h4>
           <ul className={styles.details_list}>
             {abilities.map((a, i) => (
-              <li key={i}>{a.Desc}</li>
+              <li key={i}>{a.desc}</li>
             ))}
           </ul>
         </div>

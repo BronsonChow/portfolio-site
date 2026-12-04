@@ -161,7 +161,7 @@ API="https://crusheet-api.vercel.app"
   ### Required and optional fields
   
 - **Required :** `name`, `movement` (0 or more), `toughness`, `save`, `wounds`
-- **Optional :** `invuln_save` (integer or `null`), `wargear`, `abilities`
+- **Optional :** `save_invul` (integer or `null`), `wargear`, `abilities`
   
   **PowerShell :**
   ```powershell
@@ -170,13 +170,13 @@ API="https://crusheet-api.vercel.app"
     movement    = 12
     toughness   = 13
     save        = 2
-    invuln_save = $null
+    save_invul  = $null
     wounds      = 24
     wargear     = @(
-      @{ Name = "Quake Cannon"; Abilities = @("Blast", "Ignores Cover"); Range = 48; A = 1; BS = 4; S = 12; AP = "-3"; D = "D6+1" },
-      @{ Name = "Armoured Tracks"; Abilities = $null; Range = "Melee"; A = 6; BS = 4; S = 8; AP = 0; D = 1 }
+      @{ name = "Quake Cannon"; abilities = @("Blast", "Ignores Cover"); range = 48; attacks = 1; skill = 4; strength = 12; armor_pen = -3; damage = "D6+1" },
+      @{ name = "Armoured Tracks"; abilities = $null; range = "Melee"; attacks = 6; skill = 4; strength = 8; armor_pen = 0; damage = 1 }
     )
-    abilities   = @( @{ Desc = "Deadly Demise" } )
+    abilities   = @( @{ desc = "Deadly Demise" } )
   }
   
   $created = Invoke-RestMethod -Method Post -Uri "$API/api/units" -Headers $AUTH `
@@ -193,12 +193,12 @@ API="https://crusheet-api.vercel.app"
     -H "Content-Type: application/json" \
     -d '{
       "name": "Banesword",
-      "movement": 12, "toughness": 13, "save": 2, "invuln_save": null, "wounds": 24,
+      "movement": 12, "toughness": 13, "save": 2, "save_invul": null, "wounds": 24,
       "wargear": [
-        { "Name": "Quake Cannon", "Abilities": ["Blast", "Ignores Cover"], "Range": 48, "A": 1, "BS": 4, "S": 12, "AP": "-3", "D": "D6+1" },
-        { "Name": "Armoured Tracks", "Abilities": null, "Range": "Melee", "A": 6, "BS": 4, "S": 8, "AP": 0, "D": 1 }
+        { "name": "Quake Cannon", "abilities": ["Blast", "Ignores Cover"], "range": 48, "attacks": 1, "skill": 4, "strength": 12, "armor_pen": -3, "damage": "D6+1" },
+        { "name": "Armoured Tracks", "abilities": null, "range": "Melee", "attacks": 6, "skill": 4, "strength": 8, "armor_pen": 0, "damage": 1 }
       ],
-      "abilities": [{ "Desc": "Deadly Demise" }]
+      "abilities": [{ "desc": "Deadly Demise" }]
     }'
   ```
 
@@ -210,12 +210,12 @@ API="https://crusheet-api.vercel.app"
   {
     "id": 12,
     "name": "Banesword",
-    "movement": 12, "toughness": 13, "save": 2, "invuln_save": null, "wounds": 24,
+    "movement": 12, "toughness": 13, "save": 2, "save_invul": null, "wounds": 24,
     "wargear": [
-      { "A": 1, "D": "D6+1", "S": 12, "AP": "-3", "BS": 4, "Name": "Quake Cannon", "Range": 48, "Abilities": ["Blast", "Ignores Cover"] },
-      { "A": 6, "D": 1, "S": 8, "AP": 0, "BS": 4, "Name": "Armoured Tracks", "Range": "Melee", "Abilities": null }
+      { "name": "Quake Cannon", "range": 48, "skill": 4, "damage": "D6+1", "attacks": 1, "strength": 12, "abilities": ["Blast", "Ignores Cover"], "armor_pen": -3 },
+      { "name": "Armoured Tracks", "range": "Melee", "skill": 4, "damage": 1, "attacks": 6, "strength": 8, "abilities": null, "armor_pen": 0 }
     ],
-    "abilities": [{ "Desc": "Deadly Demise" }]
+    "abilities": [{ "desc": "Deadly Demise" }]
   }
   ```
 </details>
@@ -256,12 +256,12 @@ API="https://crusheet-api.vercel.app"
     {
       "id": 5,
       "name": "Gundam RX-93 v Nu",
-      "movement": 4, "toughness": 16, "save": 3, "invuln_save": 4, "wounds": 20,
+      "movement": 4, "toughness": 16, "save": 3, "save_invul": 4, "wounds": 20,
       "wargear": [
-        { "A": 6, "D": "1d20", "S": 50, "AP": "-3", "BS": 2, "Name": "Fin Funnels", "Range": 12, "Abilities": ["Ability 1", "Ability 2"] },
-        { "A": 1, "D": 1, "S": 10, "AP": 0, "BS": 5, "Name": "Punch", "Range": "Melee", "Abilities": null }
+        { "name": "Fin Funnels", "range": 12, "skill": 2, "damage": "1d20", "attacks": 6, "strength": 50, "abilities": ["Ability 1", "Ability 2"], "armor_pen": -3 },
+        { "name": "Punch", "range": "Melee", "skill": 5, "damage": 1, "attacks": 1, "strength": 10, "abilities": null, "armor_pen": 0 }
       ],
-      "abilities": [{ "Desc": "Ability 1" }, { "Desc": "Ability 2" }]
+      "abilities": [{ "desc": "Ability 1" }, { "desc": "Ability 2" }]
     }
   ]
   ```
@@ -285,12 +285,12 @@ API="https://crusheet-api.vercel.app"
   {
     "id": 12,
     "name": "Banesword",
-    "movement": 12, "toughness": 13, "save": 2, "invuln_save": null, "wounds": 24,
+    "movement": 12, "toughness": 13, "save": 2, "save_invul": null, "wounds": 24,
     "wargear": [
-      { "A": 1, "D": "D6+1", "S": 12, "AP": "-3", "BS": 4, "Name": "Quake Cannon", "Range": 48, "Abilities": ["Blast", "Ignores Cover"] },
-      { "A": 6, "D": 1, "S": 8, "AP": 0, "BS": 4, "Name": "Armoured Tracks", "Range": "Melee", "Abilities": null }
+      { "name": "Quake Cannon", "range": 48, "skill": 4, "damage": "D6+1", "attacks": 1, "strength": 12, "abilities": ["Blast", "Ignores Cover"], "armor_pen": -3 },
+      { "name": "Armoured Tracks", "range": "Melee", "skill": 4, "damage": 1, "attacks": 6, "strength": 8, "abilities": null, "armor_pen": 0 }
     ],
-    "abilities": [{ "Desc": "Deadly Demise" }]
+    "abilities": [{ "desc": "Deadly Demise" }]
   }
   ```
 
@@ -314,18 +314,18 @@ API="https://crusheet-api.vercel.app"
     {
       "id": 5,
       "name": "Gundam RX-93 v Nu",
-      "movement": 4, "toughness": 16, "save": 3, "invuln_save": 4, "wounds": 20,
+      "movement": 4, "toughness": 16, "save": 3, "save_invul": 4, "wounds": 20,
       "wargear": [
-        { "A": 6, "D": "1d20", "S": 50, "AP": "-3", "BS": 2, "Name": "Fin Funnels", "Range": 12, "Abilities": ["Ability 1", "Ability 2"] },
-        { "A": 1, "D": 1, "S": 10, "AP": 0, "BS": 5, "Name": "Punch", "Range": "Melee", "Abilities": null }
+        { "name": "Fin Funnels", "range": 12, "skill": 2, "damage": "1d20", "attacks": 6, "strength": 50, "abilities": ["Ability 1", "Ability 2"], "armor_pen": -3 },
+        { "name": "Punch", "range": "Melee", "skill": 5, "damage": 1, "attacks": 1, "strength": 10, "abilities": null, "armor_pen": 0 }
       ],
-      "abilities": [{ "Desc": "Ability 1" }, { "Desc": "Ability 2" }]
+      "abilities": [{ "desc": "Ability 1" }, { "desc": "Ability 2" }]
     },
     {
       "id": 6,
       "name": "Average guy",
-      "movement": 2, "toughness": 1, "save": 6, "invuln_save": null, "wounds": 1,
-      "wargear": [{ "Desc": "He's just an average guy." }],
+      "movement": 2, "toughness": 1, "save": 6, "save_invul": null, "wounds": 1,
+      "wargear": [{ "desc": "He's just an average guy." }],
       "abilities": []
     }
   ]
@@ -338,15 +338,15 @@ API="https://crusheet-api.vercel.app"
 ### Editing specific fields in a unit
 
 - **Weapons** accept :
-  - `Name` : String
-  - `Abilities` : String[], null
-  - `Range` : Integer, "Melee"
-  - `A` : Integer, String
-  - `BS` : Integer
-  - `S` : Integer
-  - `AP` : Integer, String
-  - `D` : Integer, String
-- **Abilities** only accept `Desc`
+  - `name` : String
+  - `abilities` : String[], null
+  - `range` : Integer, "Melee"
+  - `attacks` : Integer, String
+  - `skill` : Integer
+  - `strength` : Integer
+  - `armor_pen` : Integer. A positive value is saved as its negative (`3` becomes `-3`)
+  - `damage` : Integer, String
+- **Abilities** only accept `desc`
 - An entry can't change type this way. To turn a note into a weapon, PATCH the whole `wargear` list.
 - Send **only the fields you want to change**. Everything else stays as it was.
 - Run a GET on the unit first to see the order
@@ -355,7 +355,7 @@ API="https://crusheet-api.vercel.app"
   **PowerShell :**
   ```powershell
   Invoke-RestMethod -Method Patch -Uri "$API/api/units/$ID" -Headers $AUTH `
-    -ContentType "application/json" -Body (@{ wounds = 3; invuln_save = 5 } | ConvertTo-Json)
+    -ContentType "application/json" -Body (@{ wounds = 3; save_invul = 5 } | ConvertTo-Json)
   ```
 
   **Git Bash :**
@@ -363,22 +363,22 @@ API="https://crusheet-api.vercel.app"
   curl -i -X PATCH "$API/api/units/$ID" \
     -H "Authorization: Bearer $TOKEN" \
     -H "Content-Type: application/json" \
-    -d '{ "wounds": 3, "invuln_save": 5 }'
+    -d '{ "wounds": 3, "save_invul": 5 }'
   ```
 
   - **Path :** `PATCH /api/units/12`
-  - **Body :** `{ "wounds": 3, "invuln_save": 5 }`
+  - **Body :** `{ "wounds": 3, "save_invul": 5 }`
   - **Response :** `200 OK`, the whole unit after the change
   ```json
   {
     "id": 12,
     "name": "Banesword",
-    "movement": 12, "toughness": 13, "save": 2, "invuln_save": 5, "wounds": 3,
+    "movement": 12, "toughness": 13, "save": 2, "save_invul": 5, "wounds": 3,
     "wargear": [
-      { "A": 1, "D": "D6+1", "S": 12, "AP": "-3", "BS": 4, "Name": "Quake Cannon", "Range": 48, "Abilities": ["Blast", "Ignores Cover"] },
-      { "A": 6, "D": 1, "S": 8, "AP": 0, "BS": 4, "Name": "Armoured Tracks", "Range": "Melee", "Abilities": null }
+      { "name": "Quake Cannon", "range": 48, "skill": 4, "damage": "D6+1", "attacks": 1, "strength": 12, "abilities": ["Blast", "Ignores Cover"], "armor_pen": -3 },
+      { "name": "Armoured Tracks", "range": "Melee", "skill": 4, "damage": 1, "attacks": 6, "strength": 8, "abilities": null, "armor_pen": 0 }
     ],
-    "abilities": [{ "Desc": "Deadly Demise" }]
+    "abilities": [{ "desc": "Deadly Demise" }]
   }
   ```
 
@@ -388,12 +388,12 @@ API="https://crusheet-api.vercel.app"
   PATCH /api/units/:id/abilities/:index
   ```
 
-> Example : change the first weapon's Range from 48 to 13.
+> Example : change the first weapon's range from 48 to 13.
 
 **PowerShell :**
 ```powershell
 Invoke-RestMethod -Method Patch -Uri "$API/api/units/$ID/wargear/0" -Headers $AUTH `
-  -ContentType "application/json" -Body (@{ Range = 13 } | ConvertTo-Json)
+  -ContentType "application/json" -Body (@{ range = 13 } | ConvertTo-Json)
 ```
 
 **Git Bash :**
@@ -401,22 +401,22 @@ Invoke-RestMethod -Method Patch -Uri "$API/api/units/$ID/wargear/0" -Headers $AU
 curl -i -X PATCH "$API/api/units/$ID/wargear/0" \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{ "Range": 13 }'
+  -d '{ "range": 13 }'
 ```
 
 - **Path :** `PATCH /api/units/12/wargear/0`
-- **Body :** `{ "Range": 13 }`
-- **Response :** `200 OK`, the whole unit. Only `wargear[0].Range` changed
+- **Body :** `{ "range": 13 }`
+- **Response :** `200 OK`, the whole unit. Only `wargear[0].range` changed
 ```json
 {
   "id": 12,
   "name": "Banesword",
-  "movement": 12, "toughness": 13, "save": 2, "invuln_save": 5, "wounds": 3,
+  "movement": 12, "toughness": 13, "save": 2, "save_invul": 5, "wounds": 3,
   "wargear": [
-    { "A": 1, "D": "D6+1", "S": 12, "AP": "-3", "BS": 4, "Name": "Quake Cannon", "Range": 13, "Abilities": ["Blast", "Ignores Cover"] },
-    { "A": 6, "D": 1, "S": 8, "AP": 0, "BS": 4, "Name": "Armoured Tracks", "Range": "Melee", "Abilities": null }
+    { "name": "Quake Cannon", "range": 13, "skill": 4, "damage": "D6+1", "attacks": 1, "strength": 12, "abilities": ["Blast", "Ignores Cover"], "armor_pen": -3 },
+    { "name": "Armoured Tracks", "range": "Melee", "skill": 4, "damage": 1, "attacks": 6, "strength": 8, "abilities": null, "armor_pen": 0 }
   ],
-  "abilities": [{ "Desc": "Deadly Demise" }]
+  "abilities": [{ "desc": "Deadly Demise" }]
 }
 ```
 
@@ -425,7 +425,7 @@ curl -i -X PATCH "$API/api/units/$ID/wargear/0" \
 **PowerShell :**
 ```powershell
 Invoke-RestMethod -Method Patch -Uri "$API/api/units/$ID/abilities/0" -Headers $AUTH `
-  -ContentType "application/json" -Body (@{ Desc = "Deep Strike" } | ConvertTo-Json)
+  -ContentType "application/json" -Body (@{ desc = "Deep Strike" } | ConvertTo-Json)
 ```
 
 **Git Bash :**
@@ -433,22 +433,22 @@ Invoke-RestMethod -Method Patch -Uri "$API/api/units/$ID/abilities/0" -Headers $
 curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{ "Desc": "Deep Strike" }'
+  -d '{ "desc": "Deep Strike" }'
 ```
 
 - **Path :** `PATCH /api/units/12/abilities/0`
-- **Body :** `{ "Desc": "Deep Strike" }`
+- **Body :** `{ "desc": "Deep Strike" }`
 - **Response :** `200 OK`, the whole unit. Only `abilities[0]` changed
 ```json
 {
   "id": 12,
   "name": "Banesword",
-  "movement": 12, "toughness": 13, "save": 2, "invuln_save": 5, "wounds": 3,
+  "movement": 12, "toughness": 13, "save": 2, "save_invul": 5, "wounds": 3,
   "wargear": [
-    { "A": 1, "D": "D6+1", "S": 12, "AP": "-3", "BS": 4, "Name": "Quake Cannon", "Range": 13, "Abilities": ["Blast", "Ignores Cover"] },
-    { "A": 6, "D": 1, "S": 8, "AP": 0, "BS": 4, "Name": "Armoured Tracks", "Range": "Melee", "Abilities": null }
+    { "name": "Quake Cannon", "range": 13, "skill": 4, "damage": "D6+1", "attacks": 1, "strength": 12, "abilities": ["Blast", "Ignores Cover"], "armor_pen": -3 },
+    { "name": "Armoured Tracks", "range": "Melee", "skill": 4, "damage": 1, "attacks": 6, "strength": 8, "abilities": null, "armor_pen": 0 }
   ],
-  "abilities": [{ "Desc": "Deep Strike" }]
+  "abilities": [{ "desc": "Deep Strike" }]
 }
 ```
 
@@ -488,7 +488,7 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 | 400 | `... can only be given once` | The same query parameter was sent twice, e.g. `?limit=1&limit=2`. |
 | 401 | `Log in first` | The `Authorization: Bearer ...` header is missing. |
 | 401 | `Invalid or expired token` | Get a new token. |
-| 400 | `wargear[0] is a note, so only Desc...` | PATCH the whole list instead. |
+| 400 | `wargear[0] is a note, so only desc...` | PATCH the whole list instead. |
 | 404 | `Unit not found` / `No unit with id ...` | Wrong id, or the unit isn't yours. |
 | 404 | `Unit 12 has no wargear entry 3` | The index is past the end of the list. Indexes start at 0, GET the unit to check the index. |
 | 404 | `Nothing at PATCH /api/units/...` | The live API isn't updated. |

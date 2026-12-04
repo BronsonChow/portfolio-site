@@ -5,19 +5,19 @@
 
 /**
  * @typedef {object} Weapon
- * @property {string} Name
- * @property {string[] | null} Abilities
- * @property {number | "Melee"} Range
- * @property {number | string} A
- * @property {number} BS
- * @property {number} S
- * @property {number | string} AP
- * @property {number | string} D
+ * @property {string} name
+ * @property {string[] | null} abilities
+ * @property {number | "Melee"} range
+ * @property {number | string} attacks
+ * @property {number} skill
+ * @property {number} strength
+ * @property {number} armor_pen  0 or less: a positive value sent to the API is stored as its negative
+ * @property {number | string} damage
  */
 
 /**
  * Free-text entry (placeholder wargear / ability descriptions).
- * @typedef {{ Desc: string }} Note
+ * @typedef {{ desc: string }} Note
  */
 
 /**
@@ -27,7 +27,7 @@
  * @property {number} movement
  * @property {number} toughness
  * @property {number} save
- * @property {number | null} invuln_save
+ * @property {number | null} save_invul
  * @property {number} wounds
  * @property {(Weapon | Note)[]} [wargear]
  * @property {Note[]} [abilities]
@@ -38,7 +38,7 @@
  * @returns {entry is Weapon}
  */
 export function is_weapon(entry) {
-  return "Name" in entry;
+  return "name" in entry;
 }
 
 /** @type {Unit[]} */
@@ -49,33 +49,33 @@ export const sample_units = [
     movement: 4,
     toughness: 16,
     save: 3,
-    invuln_save: 4,
+    save_invul: 4,
     wounds: 20,
     wargear: [
       {
-        Name: "Fin Funnels",
-        Abilities: ["Ability 1", "Ability 2"],
-        Range: 12,
-        A: 6,
-        BS: 2,
-        S: 50,
-        AP: "-3",
-        D: "1d20",
+        name: "Fin Funnels",
+        abilities: ["Ability 1", "Ability 2"],
+        range: 12,
+        attacks: 6,
+        skill: 2,
+        strength: 50,
+        armor_pen: -3,
+        damage: "1d20",
       },
       {
-        Name: "Punch",
-        Abilities: null,
-        Range: "Melee",
-        A: 1,
-        BS: 5,
-        S: 10,
-        AP: 0,
-        D: 1,
+        name: "Punch",
+        abilities: null,
+        range: "Melee",
+        attacks: 1,
+        skill: 5,
+        strength: 10,
+        armor_pen: 0,
+        damage: 1,
       },
     ],
     abilities: [
-      { Desc: "Ability 1" },
-      { Desc: "Ability 2" },
+      { desc: "Ability 1" },
+      { desc: "Ability 2" },
     ],
   },
   {
@@ -84,10 +84,10 @@ export const sample_units = [
     movement: 8,
     toughness: 20,
     save: 2,
-    invuln_save: 3,
+    save_invul: 3,
     wounds: 10,
     wargear: [
-      { Desc: "Weapon stats & abilities go here." },
+      { desc: "Weapon stats & abilities go here." },
     ],
   },
   {
@@ -96,10 +96,10 @@ export const sample_units = [
     movement: 2,
     toughness: 1,
     save: 6,
-    invuln_save: null,
+    save_invul: null,
     wounds: 1,
     wargear: [
-      { Desc: "He's just an average guy." },
+      { desc: "He's just an average guy." },
     ],
   },
 ];

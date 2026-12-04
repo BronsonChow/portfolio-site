@@ -16,42 +16,43 @@ export type Database = {
     Tables: {
       units: {
         Row: {
-          abilities: Json
+          abilities: NonNullable<Json>
           created_at: string
           id: number
-          invuln_save: number | null
           movement: number
           name: string
           save: number
+          save_invul: number | null
           toughness: number
           user_id: string | null
-          wargear: Json
+          wargear: NonNullable<Json>
           wounds: number
         }
+        ComputedFields: never
         Insert: {
-          abilities?: Json
+          abilities?: NonNullable<Json>
           created_at?: string
           id?: never
-          invuln_save?: number | null
           movement: number
           name: string
           save: number
+          save_invul?: number | null
           toughness: number
           user_id?: string | null
-          wargear?: Json
+          wargear?: NonNullable<Json>
           wounds: number
         }
         Update: {
-          abilities?: Json
+          abilities?: NonNullable<Json>
           created_at?: string
           id?: never
-          invuln_save?: number | null
           movement?: number
           name?: string
           save?: number
+          save_invul?: number | null
           toughness?: number
           user_id?: string | null
-          wargear?: Json
+          wargear?: NonNullable<Json>
           wounds?: number
         }
         Relationships: []

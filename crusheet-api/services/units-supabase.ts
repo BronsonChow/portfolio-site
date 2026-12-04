@@ -8,7 +8,7 @@ import type { ListOptions } from "../types/express.js";
 
 // The Unit fields from data/crusade.js. user_id and created_at stay in the database.
 // `as const` keeps the exact string, so supabase-js can work out the row type from it.
-const COLUMNS = "id, name, movement, toughness, save, invuln_save, wounds, wargear, abilities" as const;
+const COLUMNS = "id, name, movement, toughness, save, save_invul, wounds, wargear, abilities" as const;
 
 type UnitInsert = TablesInsert<"units">;
 type UnitUpdate = TablesUpdate<"units">;

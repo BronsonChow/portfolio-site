@@ -216,7 +216,7 @@ function MobileMenu({
   );
 }
 
-function ListItem({ title, description, icon, href, disabled }: NavItem) {
+function ListItem({ title, description, href, disabled }: NavItem) {
   const content = (
     <>
       <div className="flex flex-col items-start justify-center">
