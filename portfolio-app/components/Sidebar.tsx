@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faAnglesLeft,
@@ -15,6 +14,7 @@ import {
   faUsersGear,
 } from "@fortawesome/free-solid-svg-icons";
 import type { Unit } from "@/data/crusade";
+import SidebarTabContent, { type Tab } from "@/components/SidebarTabContent";
 
 const styles = {
   aside: "noto-sidebar sticky top-sidebar-top flex h-sidebar-height shrink-0 flex-col overflow-hidden border-sidebar bg-sidebar/(--sidebar-opacity) text-sidebar-foreground transition-[width] duration-(--sidebar-duration) ease-in-out",
@@ -27,9 +27,6 @@ const styles = {
 
   list: "flex flex-col gap-sidebar-gap overflow-y-auto overflow-x-hidden px-sidebar-padding pb-sidebar-padding",
   tab: "flex w-full items-center gap-sidebar-gap rounded-sidebar-item text-left font-sidebar text-sidebar-tab whitespace-nowrap transition-colors enabled:hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring aria-expanded:bg-accent/50 disabled:cursor-not-allowed disabled:opacity-40",
-  tab_icon_box: "flex size-sidebar-icon-box shrink-0 items-center justify-center",
-  tab_icon: "size-sidebar-icon",
-  tab_label: "min-w-0 flex-1 truncate transition-opacity duration-(--sidebar-duration)",
   caret: "mr-sidebar-padding size-sidebar-caret shrink-0 transition-transform duration-(--sidebar-duration)",
 
   dropdown: "grid transition-[grid-template-rows] duration-(--sidebar-duration) ease-in-out",
@@ -48,8 +45,6 @@ const styles = {
   dropdown_item_with_icon: "flex items-center gap-sidebar-padding px-sidebar-padding py-sidebar-dropdown-item-y",
   dropdown_icon: "size-sidebar-dropdown-icon shrink-0",
 };
-
-type Tab = { title: string; icon: IconDefinition };
 
 const units_tab = { title: "Toggle Army", icon: faUserGear, enabled: true };
 const toggle_all = { title: "Toggle All", icon: faUsersGear };
@@ -117,7 +112,7 @@ export default function Sidebar({ units, hidden_ids, on_toggle_unit, on_toggle_a
             aria-controls={units_id}
             title={expanded ? undefined : units_tab.title}
           >
-            <TabContent {...units_tab} expanded={expanded} />
+            <SidebarTabContent {...units_tab} expanded={expanded} />
             <FontAwesomeIcon
               icon={faCaretDown}
               className={`${styles.caret} ${dropdown_visible ? "rotate-180" : ""} ${expanded ? "" : "opacity-0"}`}
@@ -182,24 +177,11 @@ export default function Sidebar({ units, hidden_ids, on_toggle_unit, on_toggle_a
               disabled={!tab.enabled}
               title={expanded ? undefined : tab.title}
             >
-              <TabContent {...tab} expanded={expanded} />
+              <SidebarTabContent {...tab} expanded={expanded} />
             </button>
           </li>
         ))}
       </ul>
     </aside>
-  );
-}
-
-function TabContent({ title, icon, expanded }: Tab & { expanded: boolean }) {
-  return (
-    <>
-      <span className={styles.tab_icon_box}>
-        <FontAwesomeIcon icon={icon} className={styles.tab_icon} />
-      </span>
-      <span className={`${styles.tab_label} ${expanded ? "opacity-100" : "opacity-0"}`}>
-        {title}
-      </span>
-    </>
   );
 }
