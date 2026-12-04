@@ -9,6 +9,7 @@ import {
   faCaretDown,
   faPenToSquare,
   faPlus,
+  faSliders,
   faTableColumns,
   faUsers,
 } from "@fortawesome/free-solid-svg-icons";
@@ -23,7 +24,7 @@ const styles = {
   collapse_icon: "size-sidebar-icon transition-transform duration-(--sidebar-duration)",
 
   list: "flex flex-col gap-sidebar-gap overflow-y-auto overflow-x-hidden px-sidebar-padding pb-sidebar-padding",
-  tab: "flex w-full items-center gap-sidebar-gap rounded-sidebar-item text-left font-sidebar text-sidebar whitespace-nowrap transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring aria-expanded:bg-accent/50",
+  tab: "flex w-full items-center gap-sidebar-gap rounded-sidebar-item text-left font-sidebar text-sidebar whitespace-nowrap transition-colors enabled:hover:bg-accent enabled:hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring aria-expanded:bg-accent/50 disabled:cursor-not-allowed disabled:opacity-40",
   tab_icon_box: "flex size-sidebar-icon-box shrink-0 items-center justify-center",
   tab_icon: "size-sidebar-icon",
   tab_label: "min-w-0 flex-1 truncate transition-opacity duration-(--sidebar-duration)",
@@ -34,16 +35,24 @@ const styles = {
   dropdown_closed: "grid-rows-[0fr]",
   dropdown_inner: "min-h-0 overflow-hidden",
   dropdown_list: "ml-sidebar-dropdown-indent flex flex-col gap-sidebar-dropdown-gap border-sidebar-dropdown py-sidebar-dropdown-gap pl-sidebar-padding",
-  dropdown_item: "w-full rounded-sidebar-item px-sidebar-padding py-sidebar-dropdown-item-y text-left font-sidebar text-sidebar-item whitespace-nowrap transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring",
+  dropdown_item: "w-full rounded-sidebar-item px-sidebar-padding py-sidebar-dropdown-item-y text-left font-sidebar text-sidebar-item whitespace-nowrap transition-colors enabled:hover:bg-accent enabled:hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-40",
+  // a dropdown item with an icon in front of its label
+  dropdown_item_with_icon: "flex items-center gap-sidebar-padding",
+  dropdown_icon: "size-sidebar-dropdown-icon shrink-0",
 };
 
 type Tab = { title: string; icon: IconDefinition };
 
-const tabs: Tab[] = [
-  { title: "Import/Export", icon: faArrowRightArrowLeft },
-  { title: "Edit Unit", icon: faPenToSquare },
-  { title: "Add Unit", icon: faPlus },
-  { title: "Edit Layout", icon: faTableColumns },
+const units_tab = { title: "Toggle Army", icon: faUsers, enabled: true };
+
+// first entry in the Toggle Army dropdown, above the units
+const army_options = { title: "Advanced Army Options", icon: faSliders, enabled: false }; // placeholder
+
+const tabs: (Tab & { enabled: boolean })[] = [
+  { title: "Import/Export", icon: faArrowRightArrowLeft, enabled: false },
+  { title: "Edit Units", icon: faPenToSquare, enabled: false },
+  { title: "Add Units", icon: faPlus, enabled: false },
+  { title: "Edit Layout", icon: faTableColumns, enabled: false },
 ];
 
 const placeholder_units = ["Unit 1", "Unit 2", "Unit 3"];
@@ -53,7 +62,7 @@ export default function Sidebar() {
   const [units_open, set_units_open] = useState(false);
   const units_id = useId();
 
-  const dropdown_visible = expanded && units_open;
+  const dropdown_visible = units_tab.enabled && expanded && units_open;
 
   const on_units_click = () => {
     if (!expanded) {
@@ -91,11 +100,12 @@ export default function Sidebar() {
             type="button"
             className={styles.tab}
             onClick={on_units_click}
+            disabled={!units_tab.enabled}
             aria-expanded={dropdown_visible}
             aria-controls={units_id}
-            title={expanded ? undefined : "Toggle Units"}
+            title={expanded ? undefined : units_tab.title}
           >
-            <TabContent title="Toggle Units" icon={faUsers} expanded={expanded} />
+            <TabContent {...units_tab} expanded={expanded} />
             <FontAwesomeIcon
               icon={faCaretDown}
               className={`${styles.caret} ${dropdown_visible ? "rotate-180" : ""} ${expanded ? "" : "opacity-0"}`}
@@ -109,6 +119,16 @@ export default function Sidebar() {
           >
             <div className={styles.dropdown_inner}>
               <ul className={styles.dropdown_list}>
+                <li>
+                  <button
+                    type="button"
+                    className={`${styles.dropdown_item} ${styles.dropdown_item_with_icon}`}
+                    disabled={!army_options.enabled}
+                  >
+                    <FontAwesomeIcon icon={army_options.icon} className={styles.dropdown_icon} />
+                    {army_options.title}
+                  </button>
+                </li>
                 {placeholder_units.map((name) => (
                   <li key={name}>
                     <button type="button" className={styles.dropdown_item}>
@@ -126,6 +146,7 @@ export default function Sidebar() {
             <button
               type="button"
               className={styles.tab}
+              disabled={!tab.enabled}
               title={expanded ? undefined : tab.title}
             >
               <TabContent {...tab} expanded={expanded} />

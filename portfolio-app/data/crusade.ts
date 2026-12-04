@@ -65,18 +65,6 @@ export const sample_units: Unit[] = [
     ],
   },
   {
-    id: 8001,
-    name: "Gundam RX-0 Unicorn",
-    movement: 8,
-    toughness: 20,
-    save: 2,
-    save_invul: 3,
-    wounds: 10,
-    wargear: [
-      { desc: "Weapon stats & abilities go here." },
-    ],
-  },
-  {
     id: 8002,
     name: "Average guy",
     movement: 2,
