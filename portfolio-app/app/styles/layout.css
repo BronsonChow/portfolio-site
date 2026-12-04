@@ -64,9 +64,12 @@
   --spacing-sidebar-gap: 0;
   --spacing-sidebar-caret: 1.2rem;
   --spacing-sidebar-dropdown-indent: calc(var(--spacing-sidebar-icon-box) / 2);
-  --spacing-sidebar-dropdown-gap: 0;
+  --spacing-sidebar-dropdown-gap: 0.2rem;
   --spacing-sidebar-dropdown-item-y: 0.2rem;
   --spacing-sidebar-dropdown-icon: 1rem;
+  --spacing-sidebar-unit-x: 0.4rem;
+  --spacing-sidebar-unit-y: 0.1rem;
+  --spacing-sidebar-units-gap: 0.4rem;
 }
 
 :root {

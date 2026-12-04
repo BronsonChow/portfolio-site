@@ -1,5 +1,6 @@
 :root {
   --default-border: #8BBCF9;
+  --sidebar-border: #0954AE;
 
   --navbar-border-width: 0.2rem;
   --navbar-border-color: var(--default-border);
@@ -28,8 +29,11 @@
   --sidebar-border-width: 0.2rem;
   --sidebar-border-color: var(--default-border);
 
-  --sidebar-dropdown-border-width: 0.1rem;
-  --sidebar-dropdown-border-color: var(--default-border);
+  --sidebar-dropdown-border-width: 0.2rem;
+  --sidebar-dropdown-border-color: var(--sidebar-border);
+
+  --sidebar-unit-border-width: 0rem;
+  --sidebar-unit-border-color: var(--sidebar-border);
 }
 
 .dark {
@@ -80,6 +84,9 @@
 }
 @utility border-sidebar-dropdown {
   border-left: var(--sidebar-dropdown-border-width) solid var(--sidebar-dropdown-border-color);
+}
+@utility border-sidebar-unit {
+  border: var(--sidebar-unit-border-width) solid var(--sidebar-unit-border-color);
 }
 
 @utility details-panel-open {

@@ -93,7 +93,14 @@ function format_stats(unit: Unit) {
   ];
 }
 
-export default function CrusadeSheet({ units }: { units: Unit[] }) {
+type CrusadeSheetProps = {
+  units: Unit[];
+  hidden_ids?: ReadonlySet<number>;
+};
+
+export default function CrusadeSheet({ units, hidden_ids }: CrusadeSheetProps) {
+  const shown = hidden_ids ? units.filter((unit) => !hidden_ids.has(unit.id)) : units;
+
   return (
     <>
       <section className={styles.hero}>
@@ -117,11 +124,13 @@ export default function CrusadeSheet({ units }: { units: Unit[] }) {
           ))}
         </div>
 
-        {units.length === 0 ? (
-          <p className={styles.empty}>No units yet.</p>
+        {shown.length === 0 ? (
+          <p className={styles.empty}>
+            {units.length === 0 ? "Add units to your army so they appear here." : "All units are hidden."}
+          </p>
         ) : (
           <ul>
-            {units.map((unit) => (
+            {shown.map((unit) => (
               <UnitRow key={unit.id} unit={unit} />
             ))}
           </ul>

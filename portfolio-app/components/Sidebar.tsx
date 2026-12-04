@@ -5,26 +5,28 @@ import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faAnglesLeft,
-  faArrowRightArrowLeft,
+  faArrowUpFromBracket,
   faCaretDown,
   faPenToSquare,
   faPlus,
   faSliders,
   faTableColumns,
-  faUsers,
+  faUserGear,
+  faUsersGear,
 } from "@fortawesome/free-solid-svg-icons";
+import type { Unit } from "@/data/crusade";
 
 const styles = {
-  aside: "sticky top-sidebar-top flex h-sidebar-height shrink-0 flex-col overflow-hidden border-sidebar bg-navbar transition-[width] duration-(--sidebar-duration) ease-in-out",
+  aside: "sticky top-sidebar-top flex h-sidebar-height shrink-0 flex-col overflow-hidden border-sidebar bg-sidebar/(--sidebar-opacity) text-sidebar-foreground transition-[width] duration-(--sidebar-duration) ease-in-out",
   aside_open: "w-sidebar-width",
   aside_closed: "w-sidebar-collapsed",
 
   header: "flex justify-end p-sidebar-padding",
-  collapse_button: "inline-flex size-sidebar-icon-box shrink-0 items-center justify-center rounded-sidebar-item transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring",
+  collapse_button: "inline-flex size-sidebar-icon-box shrink-0 items-center justify-center rounded-sidebar-item transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring",
   collapse_icon: "size-sidebar-icon transition-transform duration-(--sidebar-duration)",
 
   list: "flex flex-col gap-sidebar-gap overflow-y-auto overflow-x-hidden px-sidebar-padding pb-sidebar-padding",
-  tab: "flex w-full items-center gap-sidebar-gap rounded-sidebar-item text-left font-sidebar text-sidebar whitespace-nowrap transition-colors enabled:hover:bg-accent enabled:hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring aria-expanded:bg-accent/50 disabled:cursor-not-allowed disabled:opacity-40",
+  tab: "flex w-full items-center gap-sidebar-gap rounded-sidebar-item text-left font-sidebar text-sidebar-tab whitespace-nowrap transition-colors enabled:hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring aria-expanded:bg-accent/50 disabled:cursor-not-allowed disabled:opacity-40",
   tab_icon_box: "flex size-sidebar-icon-box shrink-0 items-center justify-center",
   tab_icon: "size-sidebar-icon",
   tab_label: "min-w-0 flex-1 truncate transition-opacity duration-(--sidebar-duration)",
@@ -34,30 +36,40 @@ const styles = {
   dropdown_open: "grid-rows-[1fr]",
   dropdown_closed: "grid-rows-[0fr]",
   dropdown_inner: "min-h-0 overflow-hidden",
+  
   dropdown_list: "ml-sidebar-dropdown-indent flex flex-col gap-sidebar-dropdown-gap border-sidebar-dropdown py-sidebar-dropdown-gap pl-sidebar-padding",
-  dropdown_item: "w-full rounded-sidebar-item px-sidebar-padding py-sidebar-dropdown-item-y text-left font-sidebar text-sidebar-item whitespace-nowrap transition-colors enabled:hover:bg-accent enabled:hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-40",
-  // a dropdown item with an icon in front of its label
-  dropdown_item_with_icon: "flex items-center gap-sidebar-padding",
+  dropdown_item: "w-full rounded-sidebar-item text-left font-sidebar text-sidebar-item whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-40",
+  dropdown_item_shown: "enabled:hover:bg-accent",
+  dropdown_item_hidden: "bg-icon-button text-icon-button-foreground enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground",
+  
+  dropdown_unit: "border-sidebar-unit px-sidebar-unit-x py-sidebar-unit-y",
+  dropdown_first_unit: "mt-sidebar-units-gap",
+  dropdown_unit_shown: "bg-sidebar-unit/(--sidebar-unit-opacity) enabled:hover:bg-sidebar-unit-hover/(--sidebar-unit-opacity)",
+  dropdown_item_with_icon: "flex items-center gap-sidebar-padding px-sidebar-padding py-sidebar-dropdown-item-y",
   dropdown_icon: "size-sidebar-dropdown-icon shrink-0",
 };
 
 type Tab = { title: string; icon: IconDefinition };
 
-const units_tab = { title: "Toggle Army", icon: faUsers, enabled: true };
-
-// first entry in the Toggle Army dropdown, above the units
+const units_tab = { title: "Toggle Army", icon: faUserGear, enabled: true };
+const toggle_all = { title: "Toggle All", icon: faUsersGear };
 const army_options = { title: "Advanced Army Options", icon: faSliders, enabled: false }; // placeholder
 
 const tabs: (Tab & { enabled: boolean })[] = [
-  { title: "Import/Export", icon: faArrowRightArrowLeft, enabled: false },
+  { title: "Import/Export", icon: faArrowUpFromBracket, enabled: false },
   { title: "Edit Units", icon: faPenToSquare, enabled: false },
   { title: "Add Units", icon: faPlus, enabled: false },
   { title: "Edit Layout", icon: faTableColumns, enabled: false },
 ];
 
-const placeholder_units = ["Unit 1", "Unit 2", "Unit 3"];
+type SidebarProps = {
+  units: Unit[];
+  hidden_ids: ReadonlySet<number>;
+  on_toggle_unit: (id: number) => void;
+  on_toggle_all: () => void;
+};
 
-export default function Sidebar() {
+export default function Sidebar({ units, hidden_ids, on_toggle_unit, on_toggle_all }: SidebarProps) {
   const [expanded, set_expanded] = useState(false);
   const [units_open, set_units_open] = useState(false);
   const units_id = useId();
@@ -122,20 +134,41 @@ export default function Sidebar() {
                 <li>
                   <button
                     type="button"
-                    className={`${styles.dropdown_item} ${styles.dropdown_item_with_icon}`}
+                    className={`${styles.dropdown_item} ${styles.dropdown_item_shown} ${styles.dropdown_item_with_icon}`}
+                    onClick={on_toggle_all}
+                    disabled={units.length === 0}
+                    title={hidden_ids.size > 0 ? "Show all units" : "Hide all units"}
+                  >
+                    <FontAwesomeIcon icon={toggle_all.icon} className={styles.dropdown_icon} />
+                    {toggle_all.title}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    className={`${styles.dropdown_item} ${styles.dropdown_item_shown} ${styles.dropdown_item_with_icon}`}
                     disabled={!army_options.enabled}
                   >
                     <FontAwesomeIcon icon={army_options.icon} className={styles.dropdown_icon} />
                     {army_options.title}
                   </button>
                 </li>
-                {placeholder_units.map((name) => (
-                  <li key={name}>
-                    <button type="button" className={styles.dropdown_item}>
-                      {name}
-                    </button>
-                  </li>
-                ))}
+                {units.map((unit, i) => {
+                  const hidden = hidden_ids.has(unit.id);
+                  return (
+                    <li key={unit.id} className={i === 0 ? styles.dropdown_first_unit : undefined}>
+                      <button
+                        type="button"
+                        className={`${styles.dropdown_item} ${styles.dropdown_unit} ${hidden ? styles.dropdown_item_hidden : styles.dropdown_unit_shown}`}
+                        onClick={() => on_toggle_unit(unit.id)}
+                        aria-pressed={hidden}
+                        title={`${hidden ? "Show" : "Hide"} ${unit.name}`}
+                      >
+                        {unit.name}
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
