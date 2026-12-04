@@ -44,4 +44,10 @@
   --font-weapon-name: var(--font-noto);
   --font-weapon-stat: var(--font-noto);
   --font-weapon-abilities: var(--font-noto);
+
+  /* sidebar */
+  --text-sidebar: 1.1rem;
+  --text-sidebar-item: 1rem;
+
+  --font-sidebar: var(--font-noto);
 }

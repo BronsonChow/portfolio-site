@@ -60,7 +60,12 @@
   --spacing-sidebar-padding: 0.4rem;
   --spacing-sidebar-icon-box: 2.4rem;
   --spacing-sidebar-collapsed: calc(var(--spacing-sidebar-icon-box) + 2 * var(--spacing-sidebar-padding) + var(--sidebar-border-width));
-  --spacing-sidebar-icon: 1.2rem;
+  --spacing-sidebar-icon: 1.4rem;
+  --spacing-sidebar-gap: 0;
+  --spacing-sidebar-caret: 1.2rem;
+  --spacing-sidebar-dropdown-indent: calc(var(--spacing-sidebar-icon-box) / 2);
+  --spacing-sidebar-dropdown-gap: 0.2rem;
+  --spacing-sidebar-dropdown-item-y: 0.2rem;
 }
 
 :root {

@@ -27,6 +27,9 @@
 
   --sidebar-border-width: 0.2rem;
   --sidebar-border-color: var(--default-border);
+
+  --sidebar-dropdown-border-width: 0.1rem;
+  --sidebar-dropdown-border-color: var(--default-border);
 }
 
 .dark {
@@ -74,6 +77,9 @@
 
 @utility border-sidebar {
   border-right: var(--sidebar-border-width) solid var(--sidebar-border-color);
+}
+@utility border-sidebar-dropdown {
+  border-left: var(--sidebar-dropdown-border-width) solid var(--sidebar-dropdown-border-color);
 }
 
 @utility details-panel-open {

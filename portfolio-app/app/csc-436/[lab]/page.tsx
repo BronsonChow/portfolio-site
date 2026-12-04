@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import Lab1Page from "../_labs/lab-1-page";
 import Lab2Page from "../_labs/lab-2-page";
@@ -26,9 +27,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `Lab ${lab.replace("lab-", "")} | CSC 436` };
 }
 
-export default async function LabPage({ params }: Props) {
+async function LabContent({ params }: Props) {
   const { lab } = await params;
   if (!is_lab(lab)) notFound();
   const Lab = labs[lab];
   return <Lab />;
+}
+
+export default function LabPage({ params }: Props) {
+  return (
+    <Suspense fallback={null}>
+      <LabContent params={params} />
+    </Suspense>
+  );
 }
