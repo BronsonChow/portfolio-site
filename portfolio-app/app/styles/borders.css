@@ -34,6 +34,9 @@
 
   --sidebar-unit-border-width: 0rem;
   --sidebar-unit-border-color: var(--sidebar-border);
+
+  --notes-border-width: 0.1rem;
+  --notes-border-color: var(--default-border);
 }
 
 .dark {
@@ -47,6 +50,7 @@
   --radius-menu-item: 0.4rem;
   --radius-icon-box: 0.4rem;
   --radius-sidebar-item: 0.4rem;
+  --radius-notes: 0.4rem;
 }
 
 @utility border-navbar {
@@ -87,6 +91,10 @@
 }
 @utility border-sidebar-unit {
   border: var(--sidebar-unit-border-width) solid var(--sidebar-unit-border-color);
+}
+
+@utility border-notes {
+  border: var(--notes-border-width) solid var(--notes-border-color);
 }
 
 @utility details-panel-open {

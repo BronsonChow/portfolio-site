@@ -34,6 +34,8 @@
   --details-background: #C5C5C5;
   --details-foreground: #021327;
   --details-muted-foreground: #0954AE;
+  --notes-background: var(--navbar);
+  --notes-foreground: var(--foreground);
 
   --hero-opacity: 60%;
   --sidebar-opacity: 20%;
@@ -61,6 +63,8 @@
   --details-background: #021327;
   --details-foreground: #DAEBFF;
   --details-muted-foreground: #8BBCF9;
+  --notes-background: var(--navbar);
+  --notes-foreground: var(--foreground);
 }
 
 @theme inline {
@@ -89,6 +93,8 @@
   --color-details-background: var(--details-background);
   --color-details-foreground: var(--details-foreground);
   --color-details-muted-foreground: var(--details-muted-foreground);
+  --color-notes-background: var(--notes-background);
+  --color-notes-foreground: var(--notes-foreground);
 
   --font-noto: var(--font-noto-sans), sans-serif;
   --font-cormorant: var(--font-cormorant_garamond), serif;

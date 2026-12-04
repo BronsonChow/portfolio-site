@@ -1,9 +1,13 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBook } from "@fortawesome/free-solid-svg-icons";
+import {
+  faBook,
+  faSquarePlus
+} from "@fortawesome/free-solid-svg-icons";
 import { is_weapon, type Note, type Unit, type Weapon } from "@/data/crusade";
+import { useUnitNotes } from "@/hooks/use-unit-notes";
 
 const styles = {
   // hero
@@ -45,9 +49,20 @@ const styles = {
   // colours: --details-* in globals.css; type: --text-details* / --text-weapon-* in typography.css
   details_inner: "noto-details min-h-0 overflow-hidden bg-details-background text-details-foreground",
   details_text: "p-details-padding font-details text-details noto-details-text",
-  abilities: "border-cell-t",
+  section_divider: "border-cell-t",
   details_heading: "px-details-padding pt-details-padding font-details-heading text-details-heading noto-details-heading",
   details_list: "list-disc px-details-padding pb-details-padding pl-8 font-details text-details noto-details-text",
+  // plain paragraph under a heading (the heading already has the top padding)
+  details_body: "px-details-padding pb-details-padding font-details text-details noto-details-text",
+  // "Core:", "Faction:" and unit ability names in front of their text
+  label: "noto-details-label",
+  // leader section: "can lead" on the left, Orders on the right
+  split: "grid grid-cols-2",
+  split_right: "border-cell-l",
+  // personal notes text box: colours in globals.css, border in borders.css, size/weight in typography.css
+  notes_wrap: "px-details-padding pb-details-padding",
+  notes_box:
+    "block min-h-notes-box w-full resize-y rounded-notes border-notes bg-notes-background p-cell-padding font-notes text-notes text-notes-foreground noto-notes focus-visible:outline-2 focus-visible:outline-ring",
 
   // wargear table inside the details panel (flush with the panel edges)
   table_wrap: "overflow-x-auto",
@@ -57,7 +72,7 @@ const styles = {
   th_name: "bg-accent p-cell-padding text-left font-weapon-header text-weapon-header noto-weapon-header",
   td: "border-cell-t border-cell-l p-cell-padding text-center font-weapon-stat text-weapon-stat noto-weapon-stat",
   td_name: "border-cell-t p-cell-padding text-left font-weapon-name text-weapon-name noto-weapon-name",
-  weapon_abilities: "block font-weapon-abilities text-weapon-abilities noto-weapon-abilities text-details-muted-foreground",
+  weapon_abilities: "font-weapon-abilities text-weapon-abilities noto-weapon-abilities text-details-muted-foreground",
 };
 
 // width classes are written out in full so Tailwind can find them
@@ -188,12 +203,134 @@ function UnitDetails({ unit }: { unit: Unit }) {
   const wargear = unit.wargear ?? [];
   const weapons = wargear.filter(is_weapon);
   const notes = wargear.filter((entry): entry is Note => !is_weapon(entry));
-  const abilities = unit.abilities ?? [];
+  const core = unit.abilities?.core ?? [];
+  const faction = unit.abilities?.faction ?? null;
+  const unit_abilities = unit.abilities?.unit ?? [];
+  const leader = unit.leader ?? [];
 
-  if (wargear.length === 0 && abilities.length === 0) {
-    return <p className={styles.details_text}>No details for {unit.name}.</p>;
+  const sections: { key: string; content: ReactNode }[] = [];
+
+  if (wargear.length > 0) {
+    sections.push({ key: "wargear", content: <Wargear unit={unit} weapons={weapons} notes={notes} /> });
   }
 
+  if (core.length > 0 || faction || unit_abilities.length > 0) {
+    sections.push({
+      key: "abilities",
+      content: (
+        <>
+          <h4 className={styles.details_heading}>Abilities</h4>
+          <ul className={styles.details_list}>
+            {core.length > 0 && (
+              <li><span className={styles.label}>Core:</span> {core.join(", ")}</li>
+            )}
+            {faction && (
+              <li><span className={styles.label}>Faction:</span> {faction}</li>
+            )}
+            {unit_abilities.map((a) => (
+              <li key={a.name}><span className={styles.label}>{a.name}:</span> {a.desc}</li>
+            ))}
+          </ul>
+        </>
+      ),
+    });
+  }
+
+  if (unit.composition.length > 0) {
+    sections.push({
+      key: "composition",
+      content: (
+        <>
+          <h4 className={styles.details_heading}>Unit Composition</h4>
+          <ul className={styles.details_list}>
+            {unit.composition.map((c) => (
+              <li key={c.models}>
+                {c.models} {c.models === 1 ? "model" : "models"} = {c.supply_limit} supply limit
+              </li>
+            ))}
+          </ul>
+        </>
+      ),
+    });
+  }
+
+  const can_lead = leader.length > 0 && (
+    <div>
+      <h4 className={styles.details_heading}>Leader: can lead</h4>
+      <ul className={styles.details_list}>
+        {leader.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
+    </div>
+  );
+  const orders = unit.orders !== undefined && unit.orders > 0 && (
+    <div className={can_lead ? styles.split_right : undefined}>
+      <h4 className={styles.details_heading}>Orders</h4>
+      <p className={styles.details_body}>
+        This officer can issue {unit.orders} {unit.orders === 1 ? "order" : "orders"} to regiment units.
+      </p>
+    </div>
+  );
+
+  if (can_lead || orders) {
+    sections.push({
+      key: "leader",
+      // split in half only when both sides have something to show
+      content: (
+        <div className={can_lead && orders ? styles.split : undefined}>
+          {can_lead}
+          {orders}
+        </div>
+      ),
+    });
+  }
+
+  if (unit.keywords.length > 0) {
+    sections.push({
+      key: "keywords",
+      content: (
+        <>
+          <h4 className={styles.details_heading}>Keywords</h4>
+          <p className={styles.details_body}>{unit.keywords.join(", ")}</p>
+        </>
+      ),
+    });
+  }
+
+  // always shown, so there's always somewhere to write
+  sections.push({ key: "notes", content: <PersonalNotes unit={unit} /> });
+
+  return sections.map((s, i) => (
+    <div key={s.key} className={i > 0 ? styles.section_divider : undefined}>
+      {s.content}
+    </div>
+  ));
+}
+
+function PersonalNotes({ unit }: { unit: Unit }) {
+  const [notes, set_notes] = useUnitNotes(unit.id, unit.notes);
+  const notes_id = useId();
+
+  return (
+    <>
+      <h4 className={styles.details_heading}>
+        <label htmlFor={notes_id}>Personal Notes</label>
+      </h4>
+      <div className={styles.notes_wrap}>
+        <textarea
+          id={notes_id}
+          className={styles.notes_box}
+          value={notes}
+          onChange={(e) => set_notes(e.target.value)}
+          placeholder={`Notes for ${unit.name}...`}
+        />
+      </div>
+    </>
+  );
+}
+
+function Wargear({ unit, weapons, notes }: { unit: Unit; weapons: Weapon[]; notes: Note[] }) {
   return (
     <>
       {weapons.length > 0 && (
@@ -220,8 +357,7 @@ function UnitDetails({ unit }: { unit: Unit }) {
               {weapons.map((w) => (
                 <tr key={w.name}>
                   <th scope="row" className={styles.td_name}>
-                    {w.name}
-                    {w.abilities && w.abilities.length > 0 && (
+                    {w.name} {w.abilities && w.abilities.length > 0 && (
                       <span className={styles.weapon_abilities}>[{w.abilities.join(", ")}]</span>
                     )}
                   </th>
@@ -238,17 +374,6 @@ function UnitDetails({ unit }: { unit: Unit }) {
       {notes.map((note, i) => (
         <p key={i} className={styles.details_text}>{note.desc}</p>
       ))}
-
-      {abilities.length > 0 && (
-        <div className={wargear.length > 0 ? styles.abilities : undefined}>
-          <h4 className={styles.details_heading}>Abilities</h4>
-          <ul className={styles.details_list}>
-            {abilities.map((a, i) => (
-              <li key={i}>{a.desc}</li>
-            ))}
-          </ul>
-        </div>
-      )}
     </>
   );
 }

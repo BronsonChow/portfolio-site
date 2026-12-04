@@ -9,8 +9,15 @@ export type Weapon = {
   damage: number | string;
 };
 
-// free-text entry (placeholder wargear / ability descriptions)
 export type Note = { desc: string };
+export type UnitAbility = { name: string; desc: string };
+export type Composition = { models: number; supply_limit: number };
+
+export type Abilities = {
+  core: string[];
+  faction: string | null;
+  unit: UnitAbility[];
+};
 
 export type Unit = {
   id: number;
@@ -20,8 +27,13 @@ export type Unit = {
   save: number;
   save_invul: number | null;
   wounds: number;
+  composition: Composition[];
+  leader: string[] | null;
+  orders?: number;
+  keywords: string[];
+  notes?: string;
   wargear?: (Weapon | Note)[];
-  abilities?: Note[];
+  abilities?: Abilities;
 };
 
 export function is_weapon(entry: Weapon | Note): entry is Weapon {
@@ -30,39 +42,117 @@ export function is_weapon(entry: Weapon | Note): entry is Weapon {
 
 export const sample_units: Unit[] = [
   {
-    id: 8000,
-    name: "Gundam RX-93 v Nu",
-    movement: 4,
-    toughness: 16,
-    save: 3,
-    save_invul: 4,
-    wounds: 20,
+    id: 2607,
+    name: "Cadian Castellan",
+    movement: 6,
+    toughness: 3,
+    save: 5,
+    save_invul: 5,
+    wounds: 4,
+    composition: [{ models: 1, supply_limit: 55 }],
+    leader: ["Cadian Shock Troops", "Kasrkin"],
+    orders: 2,
+    keywords: ["Infantry", "Character", "Grenades", "Imperium", "Officer", "Cadian Castellan"],
     wargear: [
       {
-        name: "OP Lasers",
-        abilities: ["Ability 1", "Ability 2"],
-        range: 12,
-        attacks: 20,
-        skill: 2,
-        strength: 50,
-        armor_pen: -3,
-        damage: "2d6",
-      },
-      {
-        name: "Punch",
-        abilities: null,
-        range: "Melee",
+        name: "Boltgun",
+        abilities: ["RAPID FIRE 1"],
+        range: 24,
         attacks: 1,
-        skill: 5,
-        strength: 10,
+        skill: 3,
+        strength: 4,
         armor_pen: 0,
         damage: 1,
       },
+      {
+        name: "Bolt Pistol",
+        abilities: ["PISTOL"],
+        range: 12,
+        attacks: 1,
+        skill: 3,
+        strength: 4,
+        armor_pen: 0,
+        damage: 1,
+      },
+      {
+        name: "Laspistol",
+        abilities: ["PISTOL"],
+        range: 12,
+        attacks: 1,
+        skill: 3,
+        strength: 3,
+        armor_pen: 0,
+        damage: 1,
+      },
+      {
+        name: "Plasma Pistol - Standard",
+        abilities: ["PISTOL"],
+        range: 12,
+        attacks: 1,
+        skill: 3,
+        strength: 7,
+        armor_pen: -2,
+        damage: 1,
+      },
+      {
+        name: "Plasma Pistol - Supercharge",
+        abilities: ["HAZARDOUS", "PISTOL"],
+        range: 12,
+        attacks: 1,
+        skill: 3,
+        strength: 8,
+        armor_pen: -3,
+        damage: 2,
+      },
+      {
+        name: "Chainsword",
+        abilities: null,
+        range: "Melee",
+        attacks: 5,
+        skill: 3,
+        strength: 3,
+        armor_pen: 0,
+        damage: 1,
+      },
+      {
+        name: "Close Combat Weapon",
+        abilities: null,
+        range: "Melee",
+        attacks: 3,
+        skill: 3,
+        strength: 3,
+        armor_pen: 0,
+        damage: 1,
+      },
+      {
+        name: "Power Fist",
+        abilities: null,
+        range: "Melee",
+        attacks: 3,
+        skill: 3,
+        strength: 6,
+        armor_pen: -2,
+        damage: 2,
+      },
+      {
+        name: "Power Weapon",
+        abilities: null,
+        range: "Melee",
+        attacks: 4,
+        skill: 3,
+        strength: 4,
+        armor_pen: -2,
+        damage: 1,
+      },
     ],
-    abilities: [
-      { desc: "Ability 1" },
-      { desc: "Ability 2" },
-    ],
+    abilities: {
+      core: ["Leader"],
+      faction: "Voice of Command",
+      unit: [
+        { name: "Senior Officer", desc: "While this model is leading a unit, ranged weapons equipped by models in that unit have the [SUSTAINED HITS 1] ability." },
+        { name: "Get Back in the Fight", desc: "While this model is leading a unit, that unit is eligible to shoot in a turn in which it Fell Back." },
+      ],
+    },
   },
   {
     id: 8002,
@@ -72,6 +162,12 @@ export const sample_units: Unit[] = [
     save: 6,
     save_invul: null,
     wounds: 1,
+    composition: [
+      { models: 5, supply_limit: 55 },
+      { models: 10, supply_limit: 110 },
+    ],
+    leader: null,
+    keywords: ["Infantry"],
     wargear: [
       { desc: "He's just an average guy." },
     ],
