@@ -10,11 +10,9 @@ These are a list of projects I have on the site :
 ## CSC 436 - Labs (WH40k Crusade Sheets)
 
 ### Warhammer 40k Crusade Sheet
-Path to Lab 1 : [Lab 1 - Pure-ish HTML/CSS/JavaScript](portfolio-app/public/csc-436/lab-1)\
-Docs : [Lab 1](docs/csc-436/lab-1.md)
-
-Path to Lab 2 : [Lab 2 - ReactJS & Tailwind](portfolio-app/public/csc-436/lab-2)\
-Docs : [Lab 2](docs/csc-436/lab-2.md)
+All live URLs to the labs can be found at the navbar of the base site [here](https://bchow.vercel.app/)\
+[Lab 1 Path - HTML/CSS/JavaScript](portfolio-app/public/csc-436/lab-1)\
+[Lab Docs](docs/csc-436/)
 
 ### Crusheet API
 Link : [crusheet-api.vercel.app](https://crusheet-api.vercel.app)\
