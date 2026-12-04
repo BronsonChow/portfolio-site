@@ -51,3 +51,165 @@
 
   --font-sidebar: var(--font-noto);
 }
+
+:root {
+  --noto-weight: 450;
+  --noto-width: 90%;
+
+  /* header bar + mobile menu */
+  --noto-weight-navbar: var(--noto-weight);
+  --noto-width-navbar: var(--noto-width);
+
+  /* crusade sheet title block */
+  --noto-weight-hero: var(--noto-weight);
+  --noto-width-hero: var(--noto-width);
+
+  /* crusade sheet table */
+  --noto-weight-sheet: var(--noto-weight);
+  --noto-width-sheet: var(--noto-width);
+
+  /* unit details panel */
+  --noto-weight-details: var(--noto-weight);
+  --noto-width-details: var(--noto-width);
+
+  /* crusade sheet sidebar */
+  --noto-weight-sidebar: 550;
+  --noto-width-sidebar: var(--noto-width);
+
+  /* page titles */
+  --noto-weight-page-title: 600;
+  --noto-width-page-title: var(--noto-width);
+
+  /* navbar */
+  --noto-weight-nav-button: 500;
+  --noto-width-nav-button: var(--noto-width-navbar);
+  --noto-weight-menu-title: 500;
+  --noto-width-menu-title: var(--noto-width-navbar);
+  --noto-weight-menu-link: 500;
+  --noto-width-menu-link: var(--noto-width-navbar);
+
+  /* crusade sheet hero */
+  --noto-weight-hero-title: 400;
+  --noto-width-hero-title: var(--noto-width-hero);
+  --noto-weight-hero-subtitle: 400;
+  --noto-width-hero-subtitle: var(--noto-width-hero);
+  --noto-weight-hero-paragraph: var(--noto-weight-hero);
+  --noto-width-hero-paragraph: var(--noto-width-hero);
+
+  /* unit table */
+  --noto-weight-sheet-heading: 600;
+  --noto-width-sheet-heading: var(--noto-width-sheet);
+  --noto-weight-table-header: 600;
+  --noto-width-table-header: var(--noto-width-sheet);
+  --noto-weight-unit-name: var(--noto-weight-sheet);
+  --noto-width-unit-name: var(--noto-width-sheet);
+  --noto-weight-stat: var(--noto-weight-sheet);
+  --noto-width-stat: var(--noto-width-sheet);
+
+  /* unit details panel */
+  --noto-weight-details-heading: 600;
+  --noto-width-details-heading: var(--noto-width-details);
+  --noto-weight-details-text: var(--noto-weight-details);
+  --noto-width-details-text: var(--noto-width-details);
+
+  /* weapon (wargear) table */
+  --noto-weight-weapon-header: 600;
+  --noto-width-weapon-header: var(--noto-width-details);
+  --noto-weight-weapon-name: 400;
+  --noto-width-weapon-name: var(--noto-width-details);
+  --noto-weight-weapon-stat: var(--noto-weight-details);
+  --noto-width-weapon-stat: var(--noto-width-details);
+  --noto-weight-weapon-abilities: var(--noto-weight-details);
+  --noto-width-weapon-abilities: var(--noto-width-details);
+}
+
+@utility noto-navbar {
+  font-weight: var(--noto-weight-navbar);
+  font-stretch: var(--noto-width-navbar);
+}
+@utility noto-hero {
+  font-weight: var(--noto-weight-hero);
+  font-stretch: var(--noto-width-hero);
+}
+@utility noto-sheet {
+  font-weight: var(--noto-weight-sheet);
+  font-stretch: var(--noto-width-sheet);
+}
+@utility noto-details {
+  font-weight: var(--noto-weight-details);
+  font-stretch: var(--noto-width-details);
+}
+@utility noto-sidebar {
+  font-weight: var(--noto-weight-sidebar);
+  font-stretch: var(--noto-width-sidebar);
+}
+
+/* Applies an element's weight/width */
+@utility noto-page-title {
+  font-weight: var(--noto-weight-page-title);
+  font-stretch: var(--noto-width-page-title);
+}
+@utility noto-nav-button {
+  font-weight: var(--noto-weight-nav-button);
+  font-stretch: var(--noto-width-nav-button);
+}
+@utility noto-menu-title {
+  font-weight: var(--noto-weight-menu-title);
+  font-stretch: var(--noto-width-menu-title);
+}
+@utility noto-menu-link {
+  font-weight: var(--noto-weight-menu-link);
+  font-stretch: var(--noto-width-menu-link);
+}
+@utility noto-hero-title {
+  font-weight: var(--noto-weight-hero-title);
+  font-stretch: var(--noto-width-hero-title);
+}
+@utility noto-hero-subtitle {
+  font-weight: var(--noto-weight-hero-subtitle);
+  font-stretch: var(--noto-width-hero-subtitle);
+}
+@utility noto-hero-paragraph {
+  font-weight: var(--noto-weight-hero-paragraph);
+  font-stretch: var(--noto-width-hero-paragraph);
+}
+@utility noto-sheet-heading {
+  font-weight: var(--noto-weight-sheet-heading);
+  font-stretch: var(--noto-width-sheet-heading);
+}
+@utility noto-table-header {
+  font-weight: var(--noto-weight-table-header);
+  font-stretch: var(--noto-width-table-header);
+}
+@utility noto-unit-name {
+  font-weight: var(--noto-weight-unit-name);
+  font-stretch: var(--noto-width-unit-name);
+}
+@utility noto-stat {
+  font-weight: var(--noto-weight-stat);
+  font-stretch: var(--noto-width-stat);
+}
+@utility noto-details-heading {
+  font-weight: var(--noto-weight-details-heading);
+  font-stretch: var(--noto-width-details-heading);
+}
+@utility noto-details-text {
+  font-weight: var(--noto-weight-details-text);
+  font-stretch: var(--noto-width-details-text);
+}
+@utility noto-weapon-header {
+  font-weight: var(--noto-weight-weapon-header);
+  font-stretch: var(--noto-width-weapon-header);
+}
+@utility noto-weapon-name {
+  font-weight: var(--noto-weight-weapon-name);
+  font-stretch: var(--noto-width-weapon-name);
+}
+@utility noto-weapon-stat {
+  font-weight: var(--noto-weight-weapon-stat);
+  font-stretch: var(--noto-width-weapon-stat);
+}
+@utility noto-weapon-abilities {
+  font-weight: var(--noto-weight-weapon-abilities);
+  font-stretch: var(--noto-width-weapon-abilities);
+}

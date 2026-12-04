@@ -17,7 +17,7 @@ import {
 import type { Unit } from "@/data/crusade";
 
 const styles = {
-  aside: "sticky top-sidebar-top flex h-sidebar-height shrink-0 flex-col overflow-hidden border-sidebar bg-sidebar/(--sidebar-opacity) text-sidebar-foreground transition-[width] duration-(--sidebar-duration) ease-in-out",
+  aside: "noto-sidebar sticky top-sidebar-top flex h-sidebar-height shrink-0 flex-col overflow-hidden border-sidebar bg-sidebar/(--sidebar-opacity) text-sidebar-foreground transition-[width] duration-(--sidebar-duration) ease-in-out",
   aside_open: "w-sidebar-width",
   aside_closed: "w-sidebar-collapsed",
 

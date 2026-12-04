@@ -20,7 +20,7 @@ config.autoAddCss = false;
 
 const styles = {
   // header bar
-  header: "sticky top-0 z-50 w-full border-navbar bg-navbar transition-colors",
+  header: "sticky top-0 z-50 w-full border-navbar bg-navbar noto-navbar transition-colors",
   header_scrolled:
     "bg-navbar/95 backdrop-blur-lg supports-[backdrop-filter]:bg-navbar/80",
   nav: "mx-auto flex h-navbar-height w-full max-w-content-width items-center justify-between px-navbar-padding",
@@ -31,14 +31,14 @@ const styles = {
   menu_root: "relative z-10 hidden max-w-max flex-1 items-center justify-center md:flex",
   menu_list: "group flex flex-1 list-none items-center justify-center gap-nav-button-gap",
   trigger:
-    "group inline-flex min-h-nav-button w-max items-center justify-center rounded-nav-button bg-transparent px-nav-button-padding-x py-nav-button-padding-y text-nav font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none data-[state=open]:bg-accent/50",
+    "group inline-flex min-h-nav-button w-max items-center justify-center rounded-nav-button bg-transparent px-nav-button-padding-x py-nav-button-padding-y text-nav noto-nav-button transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none data-[state=open]:bg-accent/50",
   caret:
     "relative top-px ml-1 size-caret transition duration-300 group-data-[state=open]:rotate-180",
   content:
     "left-0 top-0 w-full bg-popover p-1 pr-1.5 pb-1.5 data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 md:absolute md:w-auto",
   dropdown_grid: "grid w-dropdown-width grid-cols-2 gap-dropdown-gap rounded-dropdown border-dropdown-grid bg-popover p-dropdown-padding shadow",
   dropdown_note: "text-menu-note text-muted-foreground",
-  dropdown_note_link: "font-medium text-foreground hover:underline",
+  dropdown_note_link: "noto-menu-link text-foreground hover:underline",
   viewport_wrapper: "absolute top-full left-0 flex justify-center",
   viewport:
     "relative mt-dropdown-offset h-[var(--radix-navigation-menu-viewport-height)] w-full origin-top overflow-hidden rounded-dropdown border-dropdown bg-popover text-popover-foreground shadow data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:slide-in-from-top-4 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:slide-out-to-top-4 md:w-[var(--radix-navigation-menu-viewport-width)]",
@@ -50,7 +50,7 @@ const styles = {
     "flex w-full flex-row gap-x-menu-item-gap rounded-menu-item p-menu-item-padding cursor-not-allowed opacity-50",
   menu_item_icon:
     "flex aspect-square size-menu-item-icon shrink-0 items-center justify-center rounded-icon-box border-icon-box bg-background/40 shadow-sm",
-  menu_item_title: "text-menu-title font-medium",
+  menu_item_title: "text-menu-title noto-menu-title",
   menu_item_description: "text-menu-description text-muted-foreground",
 
   // dark-mode & mobile dropdown button
@@ -61,7 +61,7 @@ const styles = {
 
   // mobile menu
   mobile_menu:
-    "fixed top-navbar-height right-0 bottom-0 left-0 z-40 flex flex-col overflow-hidden border-mobile-menu bg-navbar/95 backdrop-blur-lg supports-[backdrop-filter]:bg-navbar/80 md:hidden",
+    "fixed top-navbar-height right-0 bottom-0 left-0 z-40 flex flex-col overflow-hidden noto-navbar border-mobile-menu bg-navbar/95 backdrop-blur-lg supports-[backdrop-filter]:bg-navbar/80 md:hidden",
   mobile_menu_inner: "size-full overflow-y-auto p-navbar-padding ease-out animate-in zoom-in-[0.97]",
   mobile_menu_label: "text-menu-label",
 };

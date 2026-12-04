@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 const noto_sans = Noto_Sans({
   variable: "--font-noto-sans",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 const cormorant_garamond = Cormorant_Garamond({
   variable: "--font-cormorant_garamond",
