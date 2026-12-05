@@ -79,7 +79,7 @@
   --spacing-modal-max-height: 90dvh;
   --spacing-modal-padding: 0.4rem;
   --spacing-modal-close: 2.4rem;
-  --spacing-modal-close-icon: 2.4rem;
+  --spacing-modal-close-icon: 1.4rem;
 
   /* discard changes prompt */
   --spacing-confirm-width: 22rem;

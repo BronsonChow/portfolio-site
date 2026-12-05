@@ -56,6 +56,7 @@
   --font-sidebar: var(--font-noto);
 
   /* add unit modal */
+  --text-modal-title: 1.2rem;
   --text-confirm: 1.2rem;
   --text-confirm-button: 1rem;
 
@@ -89,6 +90,8 @@
   /* add unit modal */
   --noto-weight-modal: var(--noto-weight);
   --noto-width-modal: var(--noto-width);
+  --noto-weight-modal-title: 600;
+  --noto-width-modal-title: var(--noto-width-modal);
   --noto-weight-confirm-text: 500;
   --noto-width-confirm-text: var(--noto-width-modal);
   --noto-weight-confirm-button: 600;
@@ -246,6 +249,10 @@
 @utility noto-weapon-abilities {
   font-weight: var(--noto-weight-weapon-abilities);
   font-stretch: var(--noto-width-weapon-abilities);
+}
+@utility noto-modal-title {
+  font-weight: var(--noto-weight-modal-title);
+  font-stretch: var(--noto-width-modal-title);
 }
 @utility noto-confirm-text {
   font-weight: var(--noto-weight-confirm-text);
