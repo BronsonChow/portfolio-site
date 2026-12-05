@@ -6,11 +6,13 @@ import {
   faAnglesLeft,
   faArrowUpFromBracket,
   faCaretDown,
+  faClipboardUser,
   faPenToSquare,
   faPlus,
   faSliders,
   faTableColumns,
   faUserGear,
+  faUserPlus,
   faUsersGear,
 } from "@fortawesome/free-solid-svg-icons";
 import type { Unit } from "@/data/crusade";
@@ -50,11 +52,16 @@ const units_tab = { title: "Toggle Army", icon: faUserGear, enabled: true };
 const toggle_all = { title: "Toggle All", icon: faUsersGear };
 const army_options = { title: "Advanced Army Options", icon: faSliders, enabled: false }; // placeholder
 
-const tabs: (Tab & { enabled: boolean })[] = [
-  { title: "Import/Export", icon: faArrowUpFromBracket, enabled: false },
+const add_tab = { title: "Add Units", icon: faPlus, enabled: true };
+const add_options = [
+  { title: "Add One Manually", icon: faUserPlus, enabled: true },
+  { title: "Import From List", icon: faClipboardUser, enabled: false }, // placeholder
+];
+
+const tabs_after_add: (Tab & { enabled: boolean })[] = [
   { title: "Edit Units", icon: faPenToSquare, enabled: false },
-  { title: "Add Units", icon: faPlus, enabled: false },
   { title: "Edit Layout", icon: faTableColumns, enabled: false },
+  { title: "Import/Export", icon: faArrowUpFromBracket, enabled: false },
 ];
 
 type SidebarProps = {
@@ -67,18 +74,34 @@ type SidebarProps = {
 export default function Sidebar({ units, hidden_ids, on_toggle_unit, on_toggle_all }: SidebarProps) {
   const [expanded, set_expanded] = useState(false);
   const [units_open, set_units_open] = useState(false);
+  const [add_open, set_add_open] = useState(false);
   const units_id = useId();
+  const add_id = useId();
 
   const dropdown_visible = units_tab.enabled && expanded && units_open;
+  const add_visible = add_tab.enabled && expanded && add_open;
 
-  const on_units_click = () => {
+  const toggle_dropdown = (open: boolean, set_open: (open: boolean) => void) => {
     if (!expanded) {
       set_expanded(true);
-      set_units_open(true);
+      set_open(true);
     } else {
-      set_units_open(!units_open);
+      set_open(!open);
     }
   };
+
+  const render_tab = (tab: Tab & { enabled: boolean }) => (
+    <li key={tab.title}>
+      <button
+        type="button"
+        className={styles.tab}
+        disabled={!tab.enabled}
+        title={expanded ? undefined : tab.title}
+      >
+        <SidebarTabContent {...tab} expanded={expanded} />
+      </button>
+    </li>
+  );
 
   return (
     <aside
@@ -106,7 +129,7 @@ export default function Sidebar({ units, hidden_ids, on_toggle_unit, on_toggle_a
           <button
             type="button"
             className={styles.tab}
-            onClick={on_units_click}
+            onClick={() => toggle_dropdown(units_open, set_units_open)}
             disabled={!units_tab.enabled}
             aria-expanded={dropdown_visible}
             aria-controls={units_id}
@@ -169,18 +192,48 @@ export default function Sidebar({ units, hidden_ids, on_toggle_unit, on_toggle_a
           </div>
         </li>
 
-        {tabs.map((tab) => (
-          <li key={tab.title}>
-            <button
-              type="button"
-              className={styles.tab}
-              disabled={!tab.enabled}
-              title={expanded ? undefined : tab.title}
-            >
-              <SidebarTabContent {...tab} expanded={expanded} />
-            </button>
-          </li>
-        ))}
+        <li>
+          <button
+            type="button"
+            className={styles.tab}
+            onClick={() => toggle_dropdown(add_open, set_add_open)}
+            disabled={!add_tab.enabled}
+            aria-expanded={add_visible}
+            aria-controls={add_id}
+            title={expanded ? undefined : add_tab.title}
+          >
+            <SidebarTabContent {...add_tab} expanded={expanded} />
+            <FontAwesomeIcon
+              icon={faCaretDown}
+              className={`${styles.caret} ${add_visible ? "rotate-180" : ""} ${expanded ? "" : "opacity-0"}`}
+            />
+          </button>
+
+          <div
+            id={add_id}
+            className={`${styles.dropdown} ${add_visible ? styles.dropdown_open : styles.dropdown_closed}`}
+            inert={!add_visible}
+          >
+            <div className={styles.dropdown_inner}>
+              <ul className={styles.dropdown_list}>
+                {add_options.map((option) => (
+                  <li key={option.title}>
+                    <button
+                      type="button"
+                      className={`${styles.dropdown_item} ${styles.dropdown_item_shown} ${styles.dropdown_item_with_icon}`}
+                      disabled={!option.enabled}
+                    >
+                      <FontAwesomeIcon icon={option.icon} className={styles.dropdown_icon} />
+                      {option.title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        {tabs_after_add.map(render_tab)}
       </ul>
     </aside>
   );
