@@ -53,10 +53,8 @@ const toggle_all = { title: "Toggle All", icon: faUsersGear };
 const army_options = { title: "Advanced Army Options", icon: faSliders, enabled: false }; // placeholder
 
 const add_tab = { title: "Add Units", icon: faPlus, enabled: true };
-const add_options = [
-  { title: "Add One Manually", icon: faUserPlus, enabled: true },
-  { title: "Import From List", icon: faClipboardUser, enabled: false }, // placeholder
-];
+const add_one = { title: "Add One Manually", icon: faUserPlus, enabled: true };
+const import_list = { title: "Import From List", icon: faClipboardUser, enabled: false }; // placeholder
 
 const tabs_after_add: (Tab & { enabled: boolean })[] = [
   { title: "Edit Units", icon: faPenToSquare, enabled: false },
@@ -69,9 +67,10 @@ type SidebarProps = {
   hidden_ids: ReadonlySet<number>;
   on_toggle_unit: (id: number) => void;
   on_toggle_all: () => void;
+  on_add_unit: () => void;
 };
 
-export default function Sidebar({ units, hidden_ids, on_toggle_unit, on_toggle_all }: SidebarProps) {
+export default function Sidebar({ units, hidden_ids, on_toggle_unit, on_toggle_all, on_add_unit }: SidebarProps) {
   const [expanded, set_expanded] = useState(false);
   const [units_open, set_units_open] = useState(false);
   const [add_open, set_add_open] = useState(false);
@@ -216,18 +215,27 @@ export default function Sidebar({ units, hidden_ids, on_toggle_unit, on_toggle_a
           >
             <div className={styles.dropdown_inner}>
               <ul className={styles.dropdown_list}>
-                {add_options.map((option) => (
-                  <li key={option.title}>
-                    <button
-                      type="button"
-                      className={`${styles.dropdown_item} ${styles.dropdown_item_shown} ${styles.dropdown_item_with_icon}`}
-                      disabled={!option.enabled}
-                    >
-                      <FontAwesomeIcon icon={option.icon} className={styles.dropdown_icon} />
-                      {option.title}
-                    </button>
-                  </li>
-                ))}
+                <li>
+                  <button
+                    type="button"
+                    className={`${styles.dropdown_item} ${styles.dropdown_item_shown} ${styles.dropdown_item_with_icon}`}
+                    onClick={on_add_unit}
+                    disabled={!add_one.enabled}
+                  >
+                    <FontAwesomeIcon icon={add_one.icon} className={styles.dropdown_icon} />
+                    {add_one.title}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    className={`${styles.dropdown_item} ${styles.dropdown_item_shown} ${styles.dropdown_item_with_icon}`}
+                    disabled={!import_list.enabled}
+                  >
+                    <FontAwesomeIcon icon={import_list.icon} className={styles.dropdown_icon} />
+                    {import_list.title}
+                  </button>
+                </li>
               </ul>
             </div>
           </div>

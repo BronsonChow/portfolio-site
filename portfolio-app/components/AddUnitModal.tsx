@@ -1,0 +1,114 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faSquareXmark } from "@fortawesome/free-solid-svg-icons";
+
+const styles = {
+  dialog: "noto-modal m-auto flex h-modal-height max-h-modal-max-height w-modal-width-mobile max-w-modal-width flex-col overflow-hidden rounded-modal border-modal bg-modal text-modal-foreground shadow-lg backdrop:bg-modal-backdrop/(--modal-backdrop-opacity) [&:not([open])]:hidden",
+  header: "flex items-center p-modal-padding justify-end",
+  close_button: "inline-flex size-modal-close shrink-0 items-center justify-center rounded-icon-button text-icon-button transition-colors hover:text-icon-button-hover focus-visible:outline-2 focus-visible:outline-ring",
+  close_icon: "size-modal-close-icon",
+  body: "min-h-0 flex-1 overflow-y-auto p-modal-padding",
+
+  confirm: "noto-modal m-auto w-confirm-width-mobile max-w-confirm-width rounded-modal border-modal bg-modal p-confirm-padding text-modal-foreground shadow-lg backdrop:bg-modal-backdrop/(--modal-backdrop-opacity) [&:not([open])]:hidden",
+  confirm_text: "font-modal text-confirm noto-confirm-text",
+  confirm_actions: "mt-confirm-gap flex justify-end gap-confirm-gap",
+  confirm_button: "rounded-icon-button px-confirm-button-x py-confirm-button-y font-modal text-confirm-button noto-confirm-button transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+  confirm_yes: "bg-icon-button text-icon-button-foreground hover:bg-icon-button-hover hover:text-icon-button-hover-foreground",
+  confirm_no: "bg-accent text-accent-foreground hover:bg-accent/50",
+};
+
+type AddUnitModalProps = {
+  open: boolean;
+  on_discard: () => void;
+};
+
+export default function AddUnitModal({ open, on_discard }: AddUnitModalProps) {
+  const dialog_ref = useRef<HTMLDialogElement>(null);
+  const confirm_ref = useRef<HTMLDialogElement>(null);
+  const [confirming, set_confirming] = useState(false);
+  const title_id = useId();
+  const confirm_id = useId();
+
+  useEffect(() => {
+    const dialog = dialog_ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
+  useEffect(() => {
+    const confirm = confirm_ref.current;
+    if (!confirm) return;
+    if (confirming && !confirm.open) confirm.showModal();
+    if (!confirming && confirm.open) confirm.close();
+  }, [confirming]);
+
+  const discard = () => {
+    set_confirming(false);
+    on_discard();
+  };
+
+  return (
+    <dialog
+      ref={dialog_ref}
+      className={styles.dialog}
+      aria-labelledby={title_id}
+
+      onCancel={(event) => {
+        event.preventDefault();
+        set_confirming(true);
+      }}
+    >
+      <div className={styles.header}>
+        <button
+          type="button"
+          className={styles.close_button}
+          onClick={() => set_confirming(true)}
+          aria-label="Close"
+          title="Close"
+        >
+          <FontAwesomeIcon icon={faSquareXmark} className={styles.close_icon} />
+        </button>
+        <h2 id={title_id} className="sr-only">
+          Add Unit
+        </h2>
+      </div>
+
+      <div className={styles.body}>{/* TODO */}</div>
+
+      <dialog
+        ref={confirm_ref}
+        className={styles.confirm}
+        aria-labelledby={confirm_id}
+
+        onCancel={(event) => {
+          event.preventDefault();
+          set_confirming(false);
+        }}
+      >
+        <p id={confirm_id} className={styles.confirm_text}>
+          Would you like to discard all changes?
+        </p>
+        <div className={styles.confirm_actions}>
+          <button
+            type="button"
+            className={`${styles.confirm_button} ${styles.confirm_yes}`}
+            onClick={discard}
+          >
+            Yes
+          </button>
+          <button
+            type="button"
+            className={`${styles.confirm_button} ${styles.confirm_no}`}
+            onClick={() => set_confirming(false)}
+            autoFocus
+          >
+            No
+          </button>
+        </div>
+      </dialog>
+    </dialog>
+  );
+}

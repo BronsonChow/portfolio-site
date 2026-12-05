@@ -37,6 +37,9 @@
 
   --notes-border-width: 0.1rem;
   --notes-border-color: var(--default-border);
+
+  --modal-border-width: 0.2rem;
+  --modal-border-color: var(--default-border);
 }
 
 .dark {
@@ -51,6 +54,7 @@
   --radius-icon-box: 0.4rem;
   --radius-sidebar-item: 0.4rem;
   --radius-notes: 0.4rem;
+  --radius-modal: 1rem;
 }
 
 @utility border-navbar {
@@ -95,6 +99,10 @@
 
 @utility border-notes {
   border: var(--notes-border-width) solid var(--notes-border-color);
+}
+
+@utility border-modal {
+  border: var(--modal-border-width) solid var(--modal-border-color);
 }
 
 @utility details-panel-open {

@@ -37,11 +37,16 @@
   --notes-background: var(--navbar);
   --notes-foreground: var(--foreground);
 
+  --modal: var(--navbar);
+  --modal-foreground: var(--foreground);
+  --modal-backdrop: #021327;
+
   --hero-opacity: 60%;
   --sidebar-opacity: 20%;
   --sidebar-unit-opacity: 60%;
   --hero-paragraph-opacity: 60%;
   --bg-overlay-opacity: 40%;
+  --modal-backdrop-opacity: 60%;
 }
 
 .dark {
@@ -65,6 +70,10 @@
   --details-muted-foreground: #8BBCF9;
   --notes-background: var(--navbar);
   --notes-foreground: var(--foreground);
+
+  --modal: var(--navbar);
+  --modal-foreground: var(--foreground);
+  --modal-backdrop: #000000;
 }
 
 @theme inline {
@@ -96,6 +105,10 @@
   --color-notes-background: var(--notes-background);
   --color-notes-foreground: var(--notes-foreground);
 
+  --color-modal: var(--modal);
+  --color-modal-foreground: var(--modal-foreground);
+  --color-modal-backdrop: var(--modal-backdrop);
+
   --font-noto: var(--font-noto-sans), sans-serif;
   --font-cormorant: var(--font-cormorant_garamond), serif;
 }
@@ -106,4 +119,8 @@ body {
   font-family: var(--font-noto);
   font-weight: var(--noto-weight);
   font-stretch: var(--noto-width);
+}
+
+html:has(dialog:modal) {
+  overflow: hidden;
 }

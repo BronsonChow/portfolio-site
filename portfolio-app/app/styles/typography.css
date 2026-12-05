@@ -54,6 +54,12 @@
   --text-sidebar-item: 1rem;
 
   --font-sidebar: var(--font-noto);
+
+  /* add unit modal */
+  --text-confirm: 1.2rem;
+  --text-confirm-button: 1rem;
+
+  --font-modal: var(--font-noto);
 }
 
 :root {
@@ -79,6 +85,14 @@
   /* crusade sheet sidebar */
   --noto-weight-sidebar: 550;
   --noto-width-sidebar: var(--noto-width);
+
+  /* add unit modal */
+  --noto-weight-modal: var(--noto-weight);
+  --noto-width-modal: var(--noto-width);
+  --noto-weight-confirm-text: 500;
+  --noto-width-confirm-text: var(--noto-width-modal);
+  --noto-weight-confirm-button: 600;
+  --noto-width-confirm-button: var(--noto-width-modal);
 
   /* page titles */
   --noto-weight-page-title: 600;
@@ -150,6 +164,10 @@
 @utility noto-sidebar {
   font-weight: var(--noto-weight-sidebar);
   font-stretch: var(--noto-width-sidebar);
+}
+@utility noto-modal {
+  font-weight: var(--noto-weight-modal);
+  font-stretch: var(--noto-width-modal);
 }
 
 /* Applies an element's weight/width */
@@ -228,4 +246,12 @@
 @utility noto-weapon-abilities {
   font-weight: var(--noto-weight-weapon-abilities);
   font-stretch: var(--noto-width-weapon-abilities);
+}
+@utility noto-confirm-text {
+  font-weight: var(--noto-weight-confirm-text);
+  font-stretch: var(--noto-width-confirm-text);
+}
+@utility noto-confirm-button {
+  font-weight: var(--noto-weight-confirm-button);
+  font-stretch: var(--noto-width-confirm-button);
 }

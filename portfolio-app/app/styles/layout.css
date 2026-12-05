@@ -71,6 +71,23 @@
   --spacing-sidebar-unit-x: 0.4rem;
   --spacing-sidebar-unit-y: 0.1rem;
   --spacing-sidebar-units-gap: 0.4rem;
+
+  /* add unit modal */
+  --spacing-modal-width: 39rem;
+  --spacing-modal-width-mobile: 95%;
+  --spacing-modal-height: 30rem;
+  --spacing-modal-max-height: 90dvh;
+  --spacing-modal-padding: 0.4rem;
+  --spacing-modal-close: 2.4rem;
+  --spacing-modal-close-icon: 2.4rem;
+
+  /* discard changes prompt */
+  --spacing-confirm-width: 22rem;
+  --spacing-confirm-width-mobile: 90%;
+  --spacing-confirm-padding: 0.6rem;
+  --spacing-confirm-gap: 0.4rem;
+  --spacing-confirm-button-x: 2rem;
+  --spacing-confirm-button-y: 0.2rem;
 }
 
 :root {
