@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import AddUnitForm from "@/components/AddUnitForm";
+import ConfirmDialog from "@/components/ConfirmDialog";
 import type { Unit } from "@/data/crusade";
 
 const styles = {
@@ -12,13 +13,6 @@ const styles = {
   title: "min-w-0 flex-1 truncate px-modal-padding font-modal text-modal-title text-modal-header-foreground noto-modal-title",
   close_button: "inline-flex size-modal-close shrink-0 items-center justify-center rounded-modal-close bg-icon-button text-icon-button-foreground transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
   close_icon: "size-modal-close-icon",
-
-  confirm: "noto-modal m-auto w-confirm-width-mobile max-w-confirm-width rounded-modal border-modal bg-modal p-confirm-padding text-modal-foreground shadow-lg backdrop:bg-modal-backdrop/(--modal-backdrop-opacity) [&:not([open])]:hidden",
-  confirm_text: "font-modal text-confirm noto-confirm-text",
-  confirm_actions: "mt-confirm-gap flex justify-end gap-confirm-gap",
-  confirm_button: "rounded-icon-button px-confirm-button-x py-confirm-button-y font-modal text-confirm-button noto-confirm-button transition-colors focus-visible:outline-2 focus-visible:outline-ring",
-  confirm_yes: "bg-icon-button text-icon-button-foreground hover:bg-icon-button-hover hover:text-icon-button-hover-foreground",
-  confirm_no: "bg-accent text-accent-foreground hover:bg-accent/50",
 };
 
 type AddUnitModalProps = {
@@ -29,11 +23,9 @@ type AddUnitModalProps = {
 
 export default function AddUnitModal({ open, on_discard, on_submit }: AddUnitModalProps) {
   const dialog_ref = useRef<HTMLDialogElement>(null);
-  const confirm_ref = useRef<HTMLDialogElement>(null);
   const [confirming, set_confirming] = useState(false);
   const [form_key, set_form_key] = useState(0);
   const title_id = useId();
-  const confirm_id = useId();
 
   useEffect(() => {
     const dialog = dialog_ref.current;
@@ -41,13 +33,6 @@ export default function AddUnitModal({ open, on_discard, on_submit }: AddUnitMod
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
   }, [open]);
-
-  useEffect(() => {
-    const confirm = confirm_ref.current;
-    if (!confirm) return;
-    if (confirming && !confirm.open) confirm.showModal();
-    if (!confirming && confirm.open) confirm.close();
-  }, [confirming]);
 
   const discard = () => {
     set_confirming(false);
@@ -90,38 +75,12 @@ export default function AddUnitModal({ open, on_discard, on_submit }: AddUnitMod
 
       <AddUnitForm key={form_key} on_submit={on_submit} />
 
-      <dialog
-        ref={confirm_ref}
-        className={styles.confirm}
-        aria-labelledby={confirm_id}
-
-        onCancel={(event) => {
-          event.preventDefault();
-          set_confirming(false);
-        }}
-        onClose={() => set_confirming(false)}
-      >
-        <p id={confirm_id} className={styles.confirm_text}>
-          Would you like to discard all changes?
-        </p>
-        <div className={styles.confirm_actions}>
-          <button
-            type="button"
-            className={`${styles.confirm_button} ${styles.confirm_yes}`}
-            onClick={discard}
-          >
-            Yes
-          </button>
-          <button
-            type="button"
-            className={`${styles.confirm_button} ${styles.confirm_no}`}
-            onClick={() => set_confirming(false)}
-            autoFocus
-          >
-            No
-          </button>
-        </div>
-      </dialog>
+      <ConfirmDialog
+        open={confirming}
+        message="Would you like to discard all changes?"
+        on_confirm={discard}
+        on_cancel={() => set_confirming(false)}
+      />
     </dialog>
   );
 }

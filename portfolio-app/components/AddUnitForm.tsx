@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState, type SubmitEvent } from "react";
 import { stat_columns, styles as sheet, weapon_columns } from "@/components/crusade-sheet-styles";
 import type { Unit, Weapon } from "@/data/crusade";
 
@@ -117,7 +117,7 @@ export default function AddUnitForm({ on_submit }: AddUnitFormProps) {
   const [has_composition, set_has_composition] = useState({ models: false, supply: false });
   const composition_required = has_composition.models || has_composition.supply;
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     on_submit(form_to_unit(new FormData(event.currentTarget)));
   };

@@ -28,6 +28,19 @@ function read(key: string) {
   }
 }
 
+export function delete_unit_notes(unit_ids: Iterable<number>) {
+  for (const unit_id of unit_ids) {
+    const key = KEY_PREFIX + unit_id;
+    memory.delete(key);
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      
+    }
+  }
+  listeners.forEach((listener) => listener());
+}
+
 export function useUnitNotes(unit_id: number, fallback = "") {
   const key = KEY_PREFIX + unit_id;
 

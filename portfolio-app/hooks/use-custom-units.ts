@@ -2,6 +2,7 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 import type { Unit } from "@/data/crusade";
+import { delete_unit_notes } from "@/hooks/use-unit-notes";
 
 const KEY = "crusade-custom-units";
 const EMPTY: Unit[] = [];
@@ -44,7 +45,7 @@ function read(): Unit[] {
       const parsed: unknown = JSON.parse(raw);
       if (Array.isArray(parsed)) units = parsed as Unit[];
     } catch {
-      console.warn(`Ignoring unreadable "${KEY} in localStorage"`);
+      console.warn(`Ignoring unreadable "${KEY}" in localStorage`);
     }
   }
   cached_raw = raw;
@@ -84,7 +85,14 @@ export function useCustomUnits() {
 
   const remove_unit = useCallback((id: number) => {
     write(read().filter((unit) => unit.id !== id));
+    delete_unit_notes([id]);
   }, []);
 
-  return { custom_units, add_unit, update_unit, remove_unit };
+  const remove_all = useCallback(() => {
+    const ids = read().map((unit) => unit.id);
+    write(EMPTY);
+    delete_unit_notes(ids);
+  }, []);
+
+  return { custom_units, add_unit, update_unit, remove_unit, remove_all };
 }
