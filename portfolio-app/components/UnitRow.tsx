@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBook } from "@fortawesome/free-solid-svg-icons";
+import { faBook, faSquareMinus } from "@fortawesome/free-solid-svg-icons";
 import type { Unit } from "@/data/crusade";
 import UnitDetails from "@/components/UnitDetails";
 import { stat_columns, styles } from "@/components/crusade-sheet-styles";
@@ -17,18 +17,34 @@ function format_stats(unit: Unit) {
   ];
 }
 
-export default function UnitRow({ unit }: { unit: Unit }) {
+type UnitRowProps = {
+  unit: Unit;
+  delete_mode?: boolean;
+  selected?: boolean;
+  on_toggle_select?: () => void;
+};
+
+export default function UnitRow({ unit, delete_mode = false, selected = false, on_toggle_select }: UnitRowProps) {
   const [open, set_open] = useState(false);
   const details_id = useId();
 
+  const row_class = [
+    styles.row,
+    delete_mode ? styles.row_selectable : "",
+    delete_mode && selected ? styles.row_selected : "",
+  ].join(" ");
+
   return (
     <li>
-      <div className={styles.row}>
+      <div className={row_class} onClick={delete_mode ? on_toggle_select : undefined}>
         <h3 className={`${styles.name} ${styles.unit_name}`}>{unit.name}</h3>
         <button
           type="button"
           className={styles.toggle}
-          onClick={() => set_open(!open)}
+          onClick={(e) => {
+            e.stopPropagation();
+            set_open(!open);
+          }}
           aria-expanded={open}
           aria-controls={details_id}
           aria-label={`${open ? "Hide" : "Show"} details for ${unit.name}`}
@@ -40,6 +56,20 @@ export default function UnitRow({ unit }: { unit: Unit }) {
             {value}
           </span>
         ))}
+        {delete_mode && (
+          <button
+            type="button"
+            className={styles.delete_toggle}
+            onClick={(e) => {
+              e.stopPropagation();
+              on_toggle_select?.();
+            }}
+            aria-pressed={selected}
+            aria-label={`Select ${unit.name} for deletion`}
+          >
+            <FontAwesomeIcon icon={faSquareMinus} className={styles.delete_icon} />
+          </button>
+        )}
       </div>
 
       <div

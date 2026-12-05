@@ -88,11 +88,17 @@ export function useCustomUnits() {
     delete_unit_notes([id]);
   }, []);
 
+  const remove_units = useCallback((ids: Iterable<number>) => {
+    const removed = new Set(ids);
+    write(read().filter((unit) => !removed.has(unit.id)));
+    delete_unit_notes(removed);
+  }, []);
+
   const remove_all = useCallback(() => {
     const ids = read().map((unit) => unit.id);
     write(EMPTY);
     delete_unit_notes(ids);
   }, []);
 
-  return { custom_units, add_unit, update_unit, remove_unit, remove_all };
+  return { custom_units, add_unit, update_unit, remove_unit, remove_units, remove_all };
 }

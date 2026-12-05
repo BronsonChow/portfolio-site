@@ -20,6 +20,15 @@ export const styles = {
   unit_name: "noto-unit-name",
   stat_value: "noto-stat",
 
+  delete_spacer: "w-delete-column shrink-0 border-cell-l",
+  delete_toggle: "flex w-delete-column shrink-0 cursor-pointer items-center justify-center border-cell-l p-cell-padding transition-colors hover:text-delete focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-pressed:text-delete",
+  delete_icon: "size-delete-icon",
+  row_selectable: "cursor-pointer",
+  row_selected: "bg-delete/(--delete-selected-opacity)",
+  delete_bar: "pointer-events-none sticky bottom-delete-bar-bottom mt-auto mb-delete-bar-bottom flex justify-center",
+  delete_button: "pointer-events-auto inline-flex items-center gap-delete-button-gap rounded-icon-button bg-delete px-delete-button-x py-delete-button-y font-delete-button text-delete-button text-delete-foreground noto-delete-button shadow-lg transition-colors enabled:hover:bg-delete-hover enabled:hover:text-delete-hover-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
+  delete_button_icon: "size-delete-button-icon",
+
   details: "grid",
   details_open: "details-panel-open",
   details_closed: "details-panel-closed",

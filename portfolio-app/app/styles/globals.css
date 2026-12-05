@@ -47,12 +47,18 @@
   --sheet-input: var(--navbar);
   --sheet-input-foreground: var(--foreground);
 
+  --delete: #FF0000;
+  --delete-foreground: #FFFFFF;
+  --delete-hover: #FF7070;
+  --delete-hover-foreground: #021327;
+
   --hero-opacity: 60%;
   --sidebar-opacity: 20%;
   --sidebar-unit-opacity: 60%;
   --hero-paragraph-opacity: 60%;
-  --bg-overlay-opacity: 40%;
+  --bg-overlay-opacity: 39%;
   --modal-backdrop-opacity: 60%;
+  --delete-selected-opacity: 39%;
 }
 
 .dark {
@@ -119,6 +125,11 @@
   --color-add-unit-form: var(--add-unit-form);
   --color-sheet-input: var(--sheet-input);
   --color-sheet-input-foreground: var(--sheet-input-foreground);
+
+  --color-delete: var(--delete);
+  --color-delete-foreground: var(--delete-foreground);
+  --color-delete-hover: var(--delete-hover);
+  --color-delete-hover-foreground: var(--delete-hover-foreground);
 
   --font-noto: var(--font-noto-sans), sans-serif;
   --font-cormorant: var(--font-cormorant_garamond), serif;

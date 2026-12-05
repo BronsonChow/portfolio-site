@@ -7,9 +7,12 @@ import { stat_columns, styles } from "@/components/crusade-sheet-styles";
 type CrusadeSheetProps = {
   units: Unit[];
   hidden_ids?: ReadonlySet<number>;
+  delete_mode?: boolean;
+  selected_ids?: ReadonlySet<number>;
+  on_toggle_select?: (id: number) => void;
 };
 
-export default function CrusadeSheet({ units, hidden_ids }: CrusadeSheetProps) {
+export default function CrusadeSheet({ units, hidden_ids, delete_mode = false, selected_ids, on_toggle_select }: CrusadeSheetProps) {
   const shown = hidden_ids ? units.filter((unit) => !hidden_ids.has(unit.id)) : units;
 
   return (
@@ -33,6 +36,7 @@ export default function CrusadeSheet({ units, hidden_ids }: CrusadeSheetProps) {
               {col.label}
             </abbr>
           ))}
+          {delete_mode && <span className={styles.delete_spacer} />}
         </div>
 
         {shown.length === 0 ? (
@@ -42,7 +46,13 @@ export default function CrusadeSheet({ units, hidden_ids }: CrusadeSheetProps) {
         ) : (
           <ul>
             {shown.map((unit) => (
-              <UnitRow key={unit.id} unit={unit} />
+              <UnitRow
+                key={unit.id}
+                unit={unit}
+                delete_mode={delete_mode}
+                selected={selected_ids?.has(unit.id) ?? false}
+                on_toggle_select={() => on_toggle_select?.(unit.id)}
+              />
             ))}
           </ul>
         )}
