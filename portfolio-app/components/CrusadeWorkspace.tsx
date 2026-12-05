@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import CrusadeSheet from "@/components/CrusadeSheet";
 import Sidebar from "@/components/Sidebar";
 import AddUnitModal from "@/components/AddUnitModal";
 import type { Unit } from "@/data/crusade";
+import { useCustomUnits } from "@/hooks/use-custom-units";
 
-export default function CrusadeWorkspace({ units }: { units: Unit[] }) {
+export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[] }) {
+  const { custom_units, add_unit } = useCustomUnits();
+  const units = useMemo(() => [...sample_units, ...custom_units], [sample_units, custom_units]);
   const [hidden_ids, set_hidden_ids] = useState<ReadonlySet<number>>(new Set());
   const [adding_unit, set_adding_unit] = useState(false);
 
@@ -37,7 +40,14 @@ export default function CrusadeWorkspace({ units }: { units: Unit[] }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <CrusadeSheet units={units} hidden_ids={hidden_ids} />
       </div>
-      <AddUnitModal open={adding_unit} on_discard={() => set_adding_unit(false)} />
+      <AddUnitModal
+        open={adding_unit}
+        on_discard={() => set_adding_unit(false)}
+        on_submit={(unit) => {
+          add_unit(unit);
+          set_adding_unit(false);
+        }}
+      />
     </>
   );
 }

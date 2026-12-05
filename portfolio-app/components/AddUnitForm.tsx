@@ -1,7 +1,89 @@
 "use client";
 
-import { useId, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { stat_columns, styles as sheet, weapon_columns } from "@/components/crusade-sheet-styles";
+import type { Unit, Weapon } from "@/data/crusade";
+
+const stat_fields = [
+  { name: "stat_m", pattern: '\\d+"?', required: true },
+  { name: "stat_t", pattern: "\\d+", required: true },
+  { name: "stat_sv", pattern: "\\d+\\+?", required: true },
+  { name: "stat_svi", pattern: "\\d+\\+?", required: false }, // empty = no invulnerable save
+  { name: "stat_w", pattern: "\\d+", required: true },
+];
+
+const weapon_patterns: Record<string, string | undefined> = {
+  range: '\\d+"?|[Mm]elee',
+  skill: "\\d+\\+?",
+  strength: "\\d+",
+  armor_pen: "-?\\d+",
+};
+
+function text(data: FormData, name: string) {
+  return String(data.get(name) ?? "").trim();
+}
+
+function whole_number(value: string) {
+  return parseInt(value, 10);
+}
+
+function number_or_text(value: string) {
+  return /^\d+$/.test(value) ? Number(value) : value;
+}
+
+function list(value: string) {
+  return value.split(",").map((item) => item.trim()).filter(Boolean);
+}
+
+function form_to_unit(data: FormData): Omit<Unit, "id"> {
+  const [movement, toughness, save, save_invul, wounds] = stat_fields.map((field) => text(data, field.name));
+
+  const wargear: Weapon[] = [];
+  const weapon_name = text(data, "weapon_name");
+  if (weapon_name) {
+    const range = text(data, "weapon_range");
+    const abilities = list(text(data, "weapon_abilities"));
+    wargear.push({
+      name: weapon_name,
+      abilities: abilities.length > 0 ? abilities : null,
+      range: /^melee$/i.test(range) ? "Melee" : whole_number(range),
+      attacks: number_or_text(text(data, "weapon_attacks")),
+      skill: whole_number(text(data, "weapon_skill")),
+      strength: whole_number(text(data, "weapon_strength")),
+      armor_pen: -Math.abs(whole_number(text(data, "weapon_armor_pen"))),
+      damage: number_or_text(text(data, "weapon_damage")),
+    });
+  }
+
+  const ability_name = text(data, "ability_name");
+  const faction = text(data, "faction");
+  const models = text(data, "composition_models");
+  const leader = list(text(data, "leader"));
+  const orders = whole_number(text(data, "orders"));
+  const notes = text(data, "notes");
+
+  return {
+    name: text(data, "name"),
+    movement: whole_number(movement),
+    toughness: whole_number(toughness),
+    save: whole_number(save),
+    save_invul: save_invul ? whole_number(save_invul) : null,
+    wounds: whole_number(wounds),
+    composition: models
+      ? [{ models: whole_number(models), supply_limit: whole_number(text(data, "composition_supply")) }]
+      : [],
+    leader: leader.length > 0 ? leader : null,
+    ...(orders > 0 && { orders }),
+    keywords: list(text(data, "keywords")),
+    ...(notes && { notes }),
+    ...(wargear.length > 0 && { wargear }),
+    abilities: {
+      core: list(text(data, "core")),
+      faction: faction || null,
+      unit: ability_name ? [{ name: ability_name, desc: text(data, "ability_desc") }] : [],
+    },
+  };
+}
 
 const input_base = "min-w-0 rounded-sheet-input border-sheet-input bg-sheet-input px-sheet-input-x py-sheet-input-y text-sheet-input-foreground focus-visible:outline-2 focus-visible:outline-ring";
 
@@ -24,16 +106,24 @@ const styles = {
 
 const input = `${styles.input} ${sheet.stat_value}`;
 
-export default function AddUnitForm() {
-  const notes_id = useId();
+type AddUnitFormProps = {
+  on_submit: (unit: Omit<Unit, "id">) => void;
+};
 
-  const on_submit = (event: FormEvent<HTMLFormElement>) => {
+export default function AddUnitForm({ on_submit }: AddUnitFormProps) {
+  const notes_id = useId();
+  const [has_weapon, set_has_weapon] = useState(false);
+  const [has_ability, set_has_ability] = useState(false);
+  const [has_composition, set_has_composition] = useState({ models: false, supply: false });
+  const composition_required = has_composition.models || has_composition.supply;
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    // TODO: build a Unit and add it to the army
+    on_submit(form_to_unit(new FormData(event.currentTarget)));
   };
 
   return (
-    <form className={styles.form} onSubmit={on_submit}>
+    <form className={styles.form} onSubmit={submit}>
       <div className={styles.body}>
         <section className={styles.sheet} aria-label="New unit">
           {/* header row */}
@@ -50,15 +140,18 @@ export default function AddUnitForm() {
           {/* unit row */}
           <div className={sheet.row}>
             <div className={`${sheet.name} ${sheet.unit_name}`}>
-              <input name="name" aria-label="Unit name" className={input} />
+              <input name="name" aria-label="Unit name" required className={input} />
             </div>
             <span className={sheet.toggle_spacer} />
-            {stat_columns.map((col) => (
+            {stat_columns.map((col, i) => (
               <div key={col.label} className={`${sheet.stat} ${sheet.stat_cell} ${styles.cell_padding}`}>
                 <input
-                  name={`stat_${col.label.toLowerCase()}`}
+                  name={stat_fields[i].name}
                   aria-label={col.title}
                   inputMode="numeric"
+                  pattern={stat_fields[i].pattern}
+                  required={stat_fields[i].required}
+                  title="Whole number"
                   className={`${input} ${styles.input_center}`}
                 />
               </div>
@@ -91,11 +184,16 @@ export default function AddUnitForm() {
                   <tr>
                     <td className={sheet.td_name}>
                       <div className={styles.field_stack}>
-                        <input name="weapon_name" aria-label="Weapon name" className={styles.input} />
+                        <input
+                          name="weapon_name"
+                          aria-label="Weapon name"
+                          onChange={(e) => set_has_weapon(e.target.value.trim() !== "")}
+                          className={styles.input}
+                        />
                         <input
                           name="weapon_abilities"
                           aria-label="Weapon abilities"
-                          placeholder="Abilities"
+                          placeholder="Abilities, comma separated"
                           className={`${styles.input} ${sheet.weapon_abilities}`}
                         />
                       </div>
@@ -105,6 +203,8 @@ export default function AddUnitForm() {
                         <input
                           name={`weapon_${col.key}`}
                           aria-label={col.title}
+                          pattern={weapon_patterns[col.key]}
+                          required={has_weapon}
                           className={`${styles.input} ${styles.input_center}`}
                         />
                       </td>
@@ -121,7 +221,7 @@ export default function AddUnitForm() {
                 <li>
                   <label className={styles.field_row}>
                     <span className={sheet.label}>Core:</span>
-                    <input name="core" className={styles.input} />
+                    <input name="core" placeholder="Comma separated" className={styles.input} />
                   </label>
                 </li>
                 <li>
@@ -132,9 +232,14 @@ export default function AddUnitForm() {
                 </li>
                 <li>
                   <div className={styles.field_row}>
-                    <input name="ability_name" aria-label="Ability name" className={`${styles.input} ${sheet.label}`} />
+                    <input
+                      name="ability_name"
+                      aria-label="Ability name"
+                      onChange={(e) => set_has_ability(e.target.value.trim() !== "")}
+                      className={`${styles.input} ${sheet.label}`}
+                    />
                     <span className={sheet.label}>:</span>
-                    <input name="ability_desc" aria-label="Ability description" className={styles.input} />
+                    <input name="ability_desc" aria-label="Ability description" required={has_ability} className={styles.input} />
                   </div>
                 </li>
               </ul>
@@ -149,6 +254,9 @@ export default function AddUnitForm() {
                     name="composition_models"
                     aria-label="Number of models"
                     inputMode="numeric"
+                    pattern="\d+"
+                    required={composition_required}
+                    onChange={(e) => set_has_composition((c) => ({ ...c, models: e.target.value.trim() !== "" }))}
                     className={styles.input_inline}
                   />{" "}
                   models ={" "}
@@ -156,6 +264,9 @@ export default function AddUnitForm() {
                     name="composition_supply"
                     aria-label="Supply limit"
                     inputMode="numeric"
+                    pattern="\d+"
+                    required={composition_required}
+                    onChange={(e) => set_has_composition((c) => ({ ...c, supply: e.target.value.trim() !== "" }))}
                     className={styles.input_inline}
                   />{" "}
                   supply limit
@@ -169,7 +280,7 @@ export default function AddUnitForm() {
                 <h4 className={sheet.details_heading}>Leader: can lead</h4>
                 <ul className={sheet.details_list}>
                   <li>
-                    <input name="leader" aria-label="Units this leader can lead" className={styles.input} />
+                    <input name="leader" aria-label="Units this leader can lead" placeholder="Comma separated" className={styles.input} />
                   </li>
                 </ul>
               </div>
@@ -181,6 +292,7 @@ export default function AddUnitForm() {
                     name="orders"
                     aria-label="Number of orders"
                     inputMode="numeric"
+                    pattern="\d+"
                     className={styles.input_inline}
                   />{" "}
                   orders to regiment units.
@@ -192,7 +304,7 @@ export default function AddUnitForm() {
             <div className={sheet.section_divider}>
               <h4 className={sheet.details_heading}>Keywords</h4>
               <div className={sheet.details_body}>
-                <input name="keywords" aria-label="Keywords" className={styles.input} />
+                <input name="keywords" aria-label="Keywords" placeholder="Comma separated" className={styles.input} />
               </div>
             </div>
 

@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import AddUnitForm from "@/components/AddUnitForm";
+import type { Unit } from "@/data/crusade";
 
 const styles = {
   dialog: "noto-modal m-auto flex h-modal-height max-h-modal-max-height w-modal-width-mobile max-w-modal-width flex-col overflow-hidden rounded-modal border-modal bg-modal text-modal-foreground shadow-lg backdrop:bg-modal-backdrop/(--modal-backdrop-opacity) [&:not([open])]:hidden",
@@ -23,9 +24,10 @@ const styles = {
 type AddUnitModalProps = {
   open: boolean;
   on_discard: () => void;
+  on_submit: (unit: Omit<Unit, "id">) => void;
 };
 
-export default function AddUnitModal({ open, on_discard }: AddUnitModalProps) {
+export default function AddUnitModal({ open, on_discard, on_submit }: AddUnitModalProps) {
   const dialog_ref = useRef<HTMLDialogElement>(null);
   const confirm_ref = useRef<HTMLDialogElement>(null);
   const [confirming, set_confirming] = useState(false);
@@ -86,7 +88,7 @@ export default function AddUnitModal({ open, on_discard }: AddUnitModalProps) {
         </button>
       </div>
 
-      <AddUnitForm key={form_key} />
+      <AddUnitForm key={form_key} on_submit={on_submit} />
 
       <dialog
         ref={confirm_ref}
