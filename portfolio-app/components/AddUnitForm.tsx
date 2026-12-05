@@ -112,10 +112,12 @@ type AddUnitFormProps = {
 
 export default function AddUnitForm({ on_submit }: AddUnitFormProps) {
   const notes_id = useId();
-  const [has_weapon, set_has_weapon] = useState(false);
-  const [has_ability, set_has_ability] = useState(false);
-  const [has_composition, set_has_composition] = useState({ models: false, supply: false });
-  const composition_required = has_composition.models || has_composition.supply;
+  const [weapon_name, set_weapon_name] = useState("");
+  const has_weapon = weapon_name.trim() !== "";
+  const [ability_name, set_ability_name] = useState("");
+  const [composition, set_composition] = useState({ models: "", supply: "" });
+  const has_ability = ability_name.trim() !== "";
+  const composition_required = composition.models.trim() !== "" || composition.supply.trim() !== "";
 
   const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -187,7 +189,8 @@ export default function AddUnitForm({ on_submit }: AddUnitFormProps) {
                         <input
                           name="weapon_name"
                           aria-label="Weapon name"
-                          onChange={(e) => set_has_weapon(e.target.value.trim() !== "")}
+                          value={weapon_name}
+                          onChange={(e) => set_weapon_name(e.target.value)}
                           className={styles.input}
                         />
                         <input
@@ -235,7 +238,8 @@ export default function AddUnitForm({ on_submit }: AddUnitFormProps) {
                     <input
                       name="ability_name"
                       aria-label="Ability name"
-                      onChange={(e) => set_has_ability(e.target.value.trim() !== "")}
+                      value={ability_name}
+                      onChange={(e) => set_ability_name(e.target.value)}
                       className={`${styles.input} ${sheet.label}`}
                     />
                     <span className={sheet.label}>:</span>
@@ -256,7 +260,8 @@ export default function AddUnitForm({ on_submit }: AddUnitFormProps) {
                     inputMode="numeric"
                     pattern="\d+"
                     required={composition_required}
-                    onChange={(e) => set_has_composition((c) => ({ ...c, models: e.target.value.trim() !== "" }))}
+                    value={composition.models}
+                    onChange={(e) => set_composition((c) => ({ ...c, models: e.target.value }))}
                     className={styles.input_inline}
                   />{" "}
                   models ={" "}
@@ -266,7 +271,8 @@ export default function AddUnitForm({ on_submit }: AddUnitFormProps) {
                     inputMode="numeric"
                     pattern="\d+"
                     required={composition_required}
-                    onChange={(e) => set_has_composition((c) => ({ ...c, supply: e.target.value.trim() !== "" }))}
+                    value={composition.supply}
+                    onChange={(e) => set_composition((c) => ({ ...c, supply: e.target.value }))}
                     className={styles.input_inline}
                   />{" "}
                   supply limit

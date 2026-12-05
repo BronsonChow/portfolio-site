@@ -72,9 +72,5 @@ export function useDeletedUnits() {
     delete_unit_notes(deleted);
   }, []);
 
-  const restore_all = useCallback(() => {
-    write(EMPTY);
-  }, []);
-
-  return { deleted_ids, delete_units, restore_all };
+  return { deleted_ids, delete_units };
 }

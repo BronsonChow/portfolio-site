@@ -79,14 +79,10 @@ export function useCustomUnits() {
     return created;
   }, []);
 
-  const update_unit = useCallback((unit: Unit) => {
-    write(read().map((current) => (current.id === unit.id ? unit : current)));
-  }, []);
-
-  const remove_unit = useCallback((id: number) => {
-    write(read().filter((unit) => unit.id !== id));
-    delete_unit_notes([id]);
-  }, []);
+  // Kept for a future "edit unit" feature.
+  // const update_unit = useCallback((unit: Unit) => {
+  //   write(read().map((current) => (current.id === unit.id ? unit : current)));
+  // }, []);
 
   const remove_units = useCallback((ids: Iterable<number>) => {
     const removed = new Set(ids);
@@ -100,5 +96,5 @@ export function useCustomUnits() {
     delete_unit_notes(ids);
   }, []);
 
-  return { custom_units, add_unit, update_unit, remove_unit, remove_units, remove_all };
+  return { custom_units, add_unit, remove_units, remove_all };
 }
