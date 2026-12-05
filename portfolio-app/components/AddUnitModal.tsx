@@ -28,6 +28,7 @@ export default function AddUnitModal({ open, on_discard }: AddUnitModalProps) {
   const dialog_ref = useRef<HTMLDialogElement>(null);
   const confirm_ref = useRef<HTMLDialogElement>(null);
   const [confirming, set_confirming] = useState(false);
+  const [form_key, set_form_key] = useState(0);
   const title_id = useId();
   const confirm_id = useId();
 
@@ -60,6 +61,12 @@ export default function AddUnitModal({ open, on_discard }: AddUnitModalProps) {
         event.preventDefault();
         set_confirming(true);
       }}
+      
+      onClose={() => {
+        set_confirming(false);
+        set_form_key((key) => key + 1); // remount the body so anything typed is discarded
+        on_discard();
+      }}
     >
       <div className={styles.header}>
         <button
@@ -76,7 +83,7 @@ export default function AddUnitModal({ open, on_discard }: AddUnitModalProps) {
         </h2>
       </div>
 
-      <div className={styles.body}>{/* TODO */}</div>
+      <div key={form_key} className={styles.body}>{/* TODO */}</div>
 
       <dialog
         ref={confirm_ref}
@@ -87,6 +94,7 @@ export default function AddUnitModal({ open, on_discard }: AddUnitModalProps) {
           event.preventDefault();
           set_confirming(false);
         }}
+        onClose={() => set_confirming(false)}
       >
         <p id={confirm_id} className={styles.confirm_text}>
           Would you like to discard all changes?
