@@ -44,6 +44,12 @@
   --modal-header-border-width: 0.2rem;
   --modal-header-border-color: var(--default-border);
 
+  --modal-footer-border-width: 0.2rem;
+  --modal-footer-border-color: var(--default-border);
+
+  --sheet-input-border-width: 0.1rem;
+  --sheet-input-border-color: var(--default-border);
+
   --modal-close-radius-top-left: 0rem;
   --modal-close-radius-top-right: calc(var(--radius-modal) - var(--modal-border-width));
   --modal-close-radius-bottom-right: 0rem;
@@ -63,6 +69,7 @@
   --radius-sidebar-item: 0.4rem;
   --radius-notes: 0.4rem;
   --radius-modal: 1rem;
+  --radius-sheet-input: 0.2rem;
 }
 
 @utility border-navbar {
@@ -118,6 +125,12 @@
     var(--modal-close-radius-top-right)
     var(--modal-close-radius-bottom-right)
     var(--modal-close-radius-bottom-left);
+}
+@utility border-modal-footer {
+  border-top: var(--modal-footer-border-width) solid var(--modal-footer-border-color);
+}
+@utility border-sheet-input {
+  border: var(--sheet-input-border-width) solid var(--sheet-input-border-color);
 }
 @utility border-modal-header {
   border-bottom: var(--modal-header-border-width) solid var(--modal-header-border-color);

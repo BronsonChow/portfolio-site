@@ -75,11 +75,20 @@
   /* add unit modal */
   --spacing-modal-width: 39rem;
   --spacing-modal-width-mobile: 95%;
-  --spacing-modal-height: 30rem;
+  --spacing-modal-height: 40rem;
   --spacing-modal-max-height: 90dvh;
   --spacing-modal-padding: 0.4rem;
   --spacing-modal-close: 2.4rem;
   --spacing-modal-close-icon: 1.4rem;
+
+  --spacing-modal-submit-x: 1rem;
+  --spacing-modal-submit-y: 0.2rem;
+
+  /* add unit form inputs */
+  --spacing-sheet-input-x: 0.2rem;
+  --spacing-sheet-input-y: 0rem;
+  --spacing-form-gap: 0.2rem;
+  --spacing-form-inline-input: 3rem;
 
   /* discard changes prompt */
   --spacing-confirm-width: 22rem;

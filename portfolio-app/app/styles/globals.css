@@ -42,6 +42,10 @@
   --modal-backdrop: #021327;
   --modal-header: var(--accent);
   --modal-header-foreground: var(--accent-foreground);
+  
+  --add-unit-form: var(--modal);
+  --sheet-input: var(--navbar);
+  --sheet-input-foreground: var(--foreground);
 
   --hero-opacity: 60%;
   --sidebar-opacity: 20%;
@@ -112,6 +116,9 @@
   --color-modal-backdrop: var(--modal-backdrop);
   --color-modal-header: var(--modal-header);
   --color-modal-header-foreground: var(--modal-header-foreground);
+  --color-add-unit-form: var(--add-unit-form);
+  --color-sheet-input: var(--sheet-input);
+  --color-sheet-input-foreground: var(--sheet-input-foreground);
 
   --font-noto: var(--font-noto-sans), sans-serif;
   --font-cormorant: var(--font-cormorant_garamond), serif;

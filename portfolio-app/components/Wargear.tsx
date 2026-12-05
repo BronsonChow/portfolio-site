@@ -1,15 +1,5 @@
 import type { Note, Unit, Weapon } from "@/data/crusade";
-import { styles } from "@/components/crusade-sheet-styles";
-
-// width classes are written out in full so Tailwind can find them
-const weapon_columns = [
-  { label: "Range", title: "Range", width: "w-weapon-range-column" },
-  { label: "A", title: "Attacks", width: "w-weapon-a-column" },
-  { label: "BS/WS", title: "Ballistic / Weapon Skill", width: "w-weapon-bs-column" },
-  { label: "S", title: "Strength", width: "w-weapon-s-column" },
-  { label: "AP", title: "Armour Penetration", width: "w-weapon-ap-column" },
-  { label: "D", title: "Damage", width: "w-weapon-d-column" },
-];
+import { styles, weapon_columns } from "@/components/crusade-sheet-styles";
 
 function format_weapon(w: Weapon) {
   return [

@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import AddUnitForm from "@/components/AddUnitForm";
 
 const styles = {
   dialog: "noto-modal m-auto flex h-modal-height max-h-modal-max-height w-modal-width-mobile max-w-modal-width flex-col overflow-hidden rounded-modal border-modal bg-modal text-modal-foreground shadow-lg backdrop:bg-modal-backdrop/(--modal-backdrop-opacity) [&:not([open])]:hidden",
@@ -10,7 +11,6 @@ const styles = {
   title: "min-w-0 flex-1 truncate px-modal-padding font-modal text-modal-title text-modal-header-foreground noto-modal-title",
   close_button: "inline-flex size-modal-close shrink-0 items-center justify-center rounded-modal-close bg-icon-button text-icon-button-foreground transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
   close_icon: "size-modal-close-icon",
-  body: "min-h-0 flex-1 overflow-y-auto p-modal-padding",
 
   confirm: "noto-modal m-auto w-confirm-width-mobile max-w-confirm-width rounded-modal border-modal bg-modal p-confirm-padding text-modal-foreground shadow-lg backdrop:bg-modal-backdrop/(--modal-backdrop-opacity) [&:not([open])]:hidden",
   confirm_text: "font-modal text-confirm noto-confirm-text",
@@ -86,7 +86,7 @@ export default function AddUnitModal({ open, on_discard }: AddUnitModalProps) {
         </button>
       </div>
 
-      <div key={form_key} className={styles.body}>{/* TODO */}</div>
+      <AddUnitForm key={form_key} />
 
       <dialog
         ref={confirm_ref}

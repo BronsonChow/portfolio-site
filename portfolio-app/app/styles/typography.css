@@ -57,6 +57,7 @@
 
   /* add unit modal */
   --text-modal-title: 1.2rem;
+  --text-modal-submit: 1rem;
   --text-confirm: 1.2rem;
   --text-confirm-button: 1rem;
 
@@ -92,6 +93,8 @@
   --noto-width-modal: var(--noto-width);
   --noto-weight-modal-title: 600;
   --noto-width-modal-title: var(--noto-width-modal);
+  --noto-weight-modal-submit: 600;
+  --noto-width-modal-submit: var(--noto-width-modal);
   --noto-weight-confirm-text: 500;
   --noto-width-confirm-text: var(--noto-width-modal);
   --noto-weight-confirm-button: 600;
@@ -253,6 +256,10 @@
 @utility noto-modal-title {
   font-weight: var(--noto-weight-modal-title);
   font-stretch: var(--noto-width-modal-title);
+}
+@utility noto-modal-submit {
+  font-weight: var(--noto-weight-modal-submit);
+  font-stretch: var(--noto-width-modal-submit);
 }
 @utility noto-confirm-text {
   font-weight: var(--noto-weight-confirm-text);
