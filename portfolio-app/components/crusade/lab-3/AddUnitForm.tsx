@@ -98,7 +98,6 @@ const styles = {
   cell_padding: "p-cell-padding",
   field_row: "flex items-center gap-form-gap",
   field_stack: "flex flex-col gap-form-gap",
-  details_divider: "border-cell-t",
 
   footer: modal_styles.footer,
   submit: modal_styles.submit,
@@ -133,7 +132,7 @@ export default function AddUnitForm({ on_submit }: AddUnitFormProps) {
             <span className={sheet.name}>Name</span>
             <span className={sheet.toggle_spacer} />
             {stat_columns.map((col) => (
-              <abbr key={col.label} title={col.title} className={`${sheet.stat} no-underline`}>
+              <abbr key={col.label} title={col.title} className={`${sheet.stat} ${sheet.abbr}`}>
                 {col.label}
               </abbr>
             ))}
@@ -161,11 +160,11 @@ export default function AddUnitForm({ on_submit }: AddUnitFormProps) {
           </div>
 
           {/* details panel */}
-          <div className={`${sheet.details_inner} ${styles.details_divider}`}>
+          <div className={`${sheet.details_inner} ${sheet.section_divider}`}>
             {/* wargear */}
             <div className={sheet.table_wrap}>
               <table className={sheet.table}>
-                <caption className="sr-only">Wargear</caption>
+                <caption className={sheet.sr_only}>Wargear</caption>
                 <colgroup>
                   <col />
                   {weapon_columns.map((col) => (
@@ -177,7 +176,7 @@ export default function AddUnitForm({ on_submit }: AddUnitFormProps) {
                     <th scope="col" className={sheet.th_name}>Weapon</th>
                     {weapon_columns.map((col) => (
                       <th key={col.label} scope="col" className={sheet.th}>
-                        <abbr title={col.title} className="no-underline">{col.label}</abbr>
+                        <abbr title={col.title} className={sheet.abbr}>{col.label}</abbr>
                       </th>
                     ))}
                   </tr>

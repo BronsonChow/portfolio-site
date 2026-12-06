@@ -1,5 +1,10 @@
 export const styles = {
-  // hero
+  workspace_main: "flex min-w-0 flex-1 flex-col",
+  confirm_list: "list-disc pl-8",
+
+  abbr: "no-underline",
+  sr_only: "sr-only",
+
   hero: "noto-hero my-sheet-gutter w-full bg-background/(--hero-opacity) py-sheet-gutter text-center",
   hero_title: "px-content-inset font-hero-title text-hero-title leading-tight noto-hero-title tracking-tight",
   hero_subtitle: "px-content-inset font-hero-subtitle text-hero-subtitle leading-tight noto-hero-subtitle tracking-tight",

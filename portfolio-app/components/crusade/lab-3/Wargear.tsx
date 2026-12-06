@@ -20,7 +20,7 @@ export default function Wargear({ unit, weapons, notes }: WargearProps) {
       {weapons.length > 0 && (
         <div className={styles.table_wrap}>
           <table className={styles.table}>
-            <caption className="sr-only">Wargear for {unit.name}</caption>
+            <caption className={styles.sr_only}>Wargear for {unit.name}</caption>
             <colgroup>
               <col />
               {weapon_columns.map((col) => (
@@ -32,7 +32,7 @@ export default function Wargear({ unit, weapons, notes }: WargearProps) {
                 <th scope="col" className={styles.th_name}>Weapon</th>
                 {weapon_columns.map((col) => (
                   <th key={col.label} scope="col" className={styles.th}>
-                    <abbr title={col.title} className="no-underline">{col.label}</abbr>
+                    <abbr title={col.title} className={styles.abbr}>{col.label}</abbr>
                   </th>
                 ))}
               </tr>

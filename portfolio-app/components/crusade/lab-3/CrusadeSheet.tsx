@@ -32,7 +32,7 @@ export default function CrusadeSheet({ units, hidden_ids, delete_mode = false, s
           <span className={styles.name}>Name</span>
           <span className={styles.toggle_spacer} />
           {stat_columns.map((col) => (
-            <abbr key={col.label} title={col.title} className={`${styles.stat} no-underline`}>
+            <abbr key={col.label} title={col.title} className={`${styles.stat} ${styles.abbr}`}>
               {col.label}
             </abbr>
           ))}

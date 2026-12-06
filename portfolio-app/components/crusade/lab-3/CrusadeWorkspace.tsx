@@ -95,7 +95,7 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
         delete_mode={delete_mode}
         on_toggle_delete_mode={toggle_delete_mode}
       />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className={styles.workspace_main}>
         <CrusadeSheet
           units={units}
           hidden_ids={hidden_ids}
@@ -143,7 +143,7 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
         on_confirm={delete_selected}
         on_cancel={() => set_confirming_delete_selected(false)}
       >
-        <ul className="list-disc pl-8">
+        <ul className={styles.confirm_list}>
           {selected_units.map((unit) => (
             <li key={unit.id}>{unit.name}</li>
           ))}

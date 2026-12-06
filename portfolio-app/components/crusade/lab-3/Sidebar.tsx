@@ -31,10 +31,13 @@ const styles = {
   header: "flex justify-end p-sidebar-padding",
   collapse_button: "inline-flex size-sidebar-icon-box shrink-0 items-center justify-center rounded-sidebar-item transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring",
   collapse_icon: "size-sidebar-icon transition-transform duration-(--sidebar-duration)",
+  collapse_icon_closed: "rotate-180",
 
   list: "flex flex-col gap-sidebar-gap overflow-y-auto overflow-x-hidden px-sidebar-padding pb-sidebar-padding",
   tab: "flex w-full items-center gap-sidebar-gap rounded-sidebar-item text-left font-sidebar text-sidebar-tab whitespace-nowrap transition-colors enabled:hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring aria-expanded:bg-accent/50 disabled:cursor-not-allowed disabled:opacity-40",
   caret: "mr-sidebar-padding size-sidebar-caret shrink-0 transition-transform duration-(--sidebar-duration)",
+  caret_open: "rotate-180",
+  caret_hidden: "opacity-0",
 
   dropdown: "grid transition-[grid-template-rows] duration-(--sidebar-duration) ease-in-out",
   dropdown_open: "grid-rows-[1fr]",
@@ -160,7 +163,7 @@ export default function Sidebar({
           <SidebarTabContent {...tab} expanded={expanded} />
           <FontAwesomeIcon
             icon={faCaretDown}
-            className={`${styles.caret} ${visible ? "rotate-180" : ""} ${expanded ? "" : "opacity-0"}`}
+            className={`${styles.caret} ${visible ? styles.caret_open : ""} ${expanded ? "" : styles.caret_hidden}`}
           />
         </button>
 
@@ -210,7 +213,7 @@ export default function Sidebar({
         >
           <FontAwesomeIcon
             icon={faAnglesLeft}
-            className={`${styles.collapse_icon} ${expanded ? "" : "rotate-180"}`}
+            className={`${styles.collapse_icon} ${expanded ? "" : styles.collapse_icon_closed}`}
           />
         </button>
       </div>
