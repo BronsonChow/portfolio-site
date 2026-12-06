@@ -1,0 +1,66 @@
+"use client";
+
+import { useEffect, useId, useRef, type SubmitEvent } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import { modal_styles as styles } from "@/components/crusade/lab-3/styles";
+
+type SearchUnitModalProps = {
+  open: boolean;
+  on_close: () => void;
+  on_submit: () => void;
+};
+
+export default function SearchUnitModal({ open, on_close, on_submit }: SearchUnitModalProps) {
+  const dialog_ref = useRef<HTMLDialogElement>(null);
+  const title_id = useId();
+
+  useEffect(() => {
+    const dialog = dialog_ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
+  const submit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    on_submit();
+  };
+
+  return (
+    <dialog
+      ref={dialog_ref}
+      className={styles.dialog}
+      aria-labelledby={title_id}
+      onClose={(event) => {
+        if (event.target !== event.currentTarget) return;
+        on_close();
+      }}
+    >
+      <div className={styles.header}>
+        <h2 id={title_id} className={styles.title}>
+          Search And Add
+        </h2>
+        <button
+          type="button"
+          className={styles.close_button}
+          onClick={on_close}
+          aria-label="Close"
+          title="Close"
+        >
+          <FontAwesomeIcon icon={faXmark} className={styles.close_icon} />
+        </button>
+      </div>
+
+      <form className={styles.form} onSubmit={submit}>
+        <div className={styles.body} />
+
+        <div className={styles.footer}>
+          <button type="submit" className={styles.submit}>
+            Submit
+          </button>
+        </div>
+      </form>
+    </dialog>
+  );
+}

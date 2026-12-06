@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type SubmitEvent } from "react";
-import { stat_columns, styles as sheet, weapon_columns } from "@/components/crusade/lab-3/styles";
+import { modal_styles, stat_columns, styles as sheet, weapon_columns } from "@/components/crusade/lab-3/styles";
 import type { Unit, Weapon } from "@/components/crusade/lab-3/data";
 
 const stat_fields = [
@@ -88,8 +88,8 @@ function form_to_unit(data: FormData): Omit<Unit, "id"> {
 const input_base = "min-w-0 rounded-sheet-input border-sheet-input bg-sheet-input px-sheet-input-x py-sheet-input-y text-sheet-input-foreground focus-visible:outline-2 focus-visible:outline-ring";
 
 const styles = {
-  form: "flex min-h-0 flex-1 flex-col bg-add-unit-form",
-  body: "min-h-0 flex-1 overflow-y-auto p-modal-padding",
+  form: modal_styles.form,
+  body: modal_styles.body,
   sheet: "noto-sheet w-full border-sheet bg-navbar",
 
   input: `w-full ${input_base}`,
@@ -100,8 +100,8 @@ const styles = {
   field_stack: "flex flex-col gap-form-gap",
   details_divider: "border-cell-t",
 
-  footer: "flex shrink-0 justify-end border-modal-footer p-modal-padding",
-  submit: "rounded-icon-button bg-icon-button px-modal-submit-x py-modal-submit-y font-modal text-modal-submit text-icon-button-foreground noto-modal-submit transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring",
+  footer: modal_styles.footer,
+  submit: modal_styles.submit,
 };
 
 const input = `${styles.input} ${sheet.stat_value}`;

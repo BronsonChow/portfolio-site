@@ -6,6 +6,7 @@ import { faDumpster } from "@fortawesome/free-solid-svg-icons";
 import CrusadeSheet from "@/components/crusade/lab-3/CrusadeSheet";
 import Sidebar from "@/components/crusade/lab-3/Sidebar";
 import AddUnitModal from "@/components/crusade/lab-3/AddUnitModal";
+import SearchUnitModal from "@/components/crusade/lab-3/SearchUnitModal";
 import ConfirmDialog from "@/components/general/ConfirmDialog";
 import type { Unit } from "@/components/crusade/lab-3/data";
 import { styles } from "@/components/crusade/lab-3/styles";
@@ -34,6 +35,7 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
   );
   const [hidden_ids, set_hidden_ids] = useState<ReadonlySet<number>>(EMPTY_IDS);
   const [adding_unit, set_adding_unit] = useState(false);
+  const [searching_unit, set_searching_unit] = useState(false);
   const [confirming_delete_all, set_confirming_delete_all] = useState(false);
 
   const [delete_mode, set_delete_mode] = useState(false);
@@ -88,6 +90,7 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
         on_toggle_unit={toggle_unit}
         on_toggle_all={toggle_all}
         on_add_unit={() => set_adding_unit(true)}
+        on_search_unit={() => set_searching_unit(true)}
         on_delete_all={() => set_confirming_delete_all(true)}
         delete_mode={delete_mode}
         on_toggle_delete_mode={toggle_delete_mode}
@@ -122,6 +125,11 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
           add_unit(unit);
           set_adding_unit(false);
         }}
+      />
+      <SearchUnitModal
+        open={searching_unit}
+        on_close={() => set_searching_unit(false)}
+        on_submit={() => set_searching_unit(false)}
       />
       <ConfirmDialog
         open={confirming_delete_all}

@@ -54,6 +54,19 @@ export const styles = {
   weapon_abilities: "font-weapon-abilities text-weapon-abilities noto-weapon-abilities text-details-muted-foreground",
 };
 
+export const modal_styles = {
+  dialog: "noto-modal m-auto flex h-modal-height max-h-modal-max-height w-modal-width-mobile max-w-modal-width flex-col overflow-hidden rounded-modal border-modal bg-modal text-modal-foreground shadow-lg backdrop:bg-modal-backdrop/(--modal-backdrop-opacity) [&:not([open])]:hidden",
+  header: "flex shrink-0 items-center border-modal-header bg-modal-header",
+  title: "min-w-0 flex-1 truncate px-modal-padding font-modal text-modal-title text-modal-header-foreground noto-modal-title",
+  close_button: "inline-flex size-modal-close shrink-0 items-center justify-center rounded-modal-close bg-icon-button text-icon-button-foreground transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+  close_icon: "size-modal-close-icon",
+
+  form: "flex min-h-0 flex-1 flex-col bg-add-unit-form",
+  body: "min-h-0 flex-1 overflow-y-auto p-modal-padding",
+  footer: "flex shrink-0 justify-end border-modal-footer p-modal-padding",
+  submit: "rounded-icon-button bg-icon-button px-modal-submit-x py-modal-submit-y font-modal text-modal-submit text-icon-button-foreground noto-modal-submit transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring",
+};
+
 export const stat_columns = [
   { label: "M", title: "Movement" },
   { label: "T", title: "Toughness" },
