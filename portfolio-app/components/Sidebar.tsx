@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -79,6 +79,7 @@ type DropdownItem = {
   enabled: boolean;
   on_click?: () => void;
   active?: boolean;
+  tooltip?: string;
 };
 
 type SidebarProps = {
@@ -110,8 +111,6 @@ export default function Sidebar({
   const add_id = useId();
   const delete_id = useId();
 
-  const dropdown_visible = units_tab.enabled && expanded && units_open;
-
   const toggle_dropdown = (open: boolean, set_open: (open: boolean) => void) => {
     if (!expanded) {
       set_expanded(true);
@@ -140,6 +139,7 @@ export default function Sidebar({
     open: boolean,
     set_open: (open: boolean) => void,
     items: DropdownItem[],
+    extra?: ReactNode,
   ) => {
     const visible = tab.enabled && expanded && open;
     return (
@@ -175,12 +175,14 @@ export default function Sidebar({
                     onClick={item.on_click}
                     disabled={!item.enabled}
                     aria-pressed={item.active}
+                    title={item.tooltip}
                   >
                     <FontAwesomeIcon icon={item.icon} className={styles.dropdown_icon} />
                     {item.title}
                   </button>
                 </li>
               ))}
+              {extra}
             </ul>
           </div>
         </div>
@@ -210,72 +212,37 @@ export default function Sidebar({
       </div>
 
       <ul className={styles.list}>
-        <li>
-          <button
-            type="button"
-            className={styles.tab}
-            onClick={() => toggle_dropdown(units_open, set_units_open)}
-            disabled={!units_tab.enabled}
-            aria-expanded={dropdown_visible}
-            aria-controls={units_id}
-            title={expanded ? undefined : units_tab.title}
-          >
-            <SidebarTabContent {...units_tab} expanded={expanded} />
-            <FontAwesomeIcon
-              icon={faCaretDown}
-              className={`${styles.caret} ${dropdown_visible ? "rotate-180" : ""} ${expanded ? "" : "opacity-0"}`}
-            />
-          </button>
-
-          <div
-            id={units_id}
-            className={`${styles.dropdown} ${dropdown_visible ? styles.dropdown_open : styles.dropdown_closed}`}
-            inert={!dropdown_visible}
-          >
-            <div className={styles.dropdown_inner}>
-              <ul className={styles.dropdown_list}>
-                <li>
-                  <button
-                    type="button"
-                    className={`${styles.dropdown_item} ${styles.dropdown_item_shown} ${styles.dropdown_item_with_icon}`}
-                    onClick={on_toggle_all}
-                    disabled={units.length === 0}
-                    title={hidden_ids.size > 0 ? "Show all units" : "Hide all units"}
-                  >
-                    <FontAwesomeIcon icon={toggle_all.icon} className={styles.dropdown_icon} />
-                    {toggle_all.title}
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    className={`${styles.dropdown_item} ${styles.dropdown_item_shown} ${styles.dropdown_item_with_icon}`}
-                    disabled={!army_options.enabled}
-                  >
-                    <FontAwesomeIcon icon={army_options.icon} className={styles.dropdown_icon} />
-                    {army_options.title}
-                  </button>
-                </li>
-                {units.map((unit, i) => {
-                  const hidden = hidden_ids.has(unit.id);
-                  return (
-                    <li key={unit.id} className={i === 0 ? styles.dropdown_first_unit : undefined}>
-                      <button
-                        type="button"
-                        className={`${styles.dropdown_item} ${styles.dropdown_unit} ${hidden ? styles.dropdown_item_hidden : styles.dropdown_unit_shown}`}
-                        onClick={() => on_toggle_unit(unit.id)}
-                        aria-pressed={hidden}
-                        title={`${hidden ? "Show" : "Hide"} ${unit.name}`}
-                      >
-                        {unit.name}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
-        </li>
+        {render_dropdown_tab(
+          units_tab,
+          units_id,
+          units_open,
+          set_units_open,
+          [
+            {
+              ...toggle_all,
+              enabled: units.length > 0,
+              on_click: on_toggle_all,
+              tooltip: hidden_ids.size > 0 ? "Show all units" : "Hide all units",
+            },
+            army_options,
+          ],
+          units.map((unit, i) => {
+            const hidden = hidden_ids.has(unit.id);
+            return (
+              <li key={unit.id} className={i === 0 ? styles.dropdown_first_unit : undefined}>
+                <button
+                  type="button"
+                  className={`${styles.dropdown_item} ${styles.dropdown_unit} ${hidden ? styles.dropdown_item_hidden : styles.dropdown_unit_shown}`}
+                  onClick={() => on_toggle_unit(unit.id)}
+                  aria-pressed={hidden}
+                  title={`${hidden ? "Show" : "Hide"} ${unit.name}`}
+                >
+                  {unit.name}
+                </button>
+              </li>
+            );
+          }),
+        )}
 
         {render_dropdown_tab(add_tab, add_id, add_open, set_add_open, [
           { ...add_one, on_click: on_add_unit },

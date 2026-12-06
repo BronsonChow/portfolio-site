@@ -18,6 +18,13 @@ function without(ids: ReadonlySet<number>, removed: ReadonlySet<number>) {
   return new Set([...ids].filter((id) => !removed.has(id)));
 }
 
+function toggled(ids: ReadonlySet<number>, id: number) {
+  const next = new Set(ids);
+  if (next.has(id)) next.delete(id);
+  else next.add(id);
+  return next;
+}
+
 export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[] }) {
   const { custom_units, add_unit, remove_units, remove_all } = useCustomUnits();
   const { deleted_ids, delete_units } = useDeletedUnits();
@@ -45,14 +52,7 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
     else set_delete_mode(true);
   };
 
-  const toggle_selected = (id: number) => {
-    set_selected_ids((current) => {
-      const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
+  const toggle_selected = (id: number) => set_selected_ids((current) => toggled(current, id));
 
   const delete_selected = () => {
     const ids = new Set(selected_units.map((unit) => unit.id));
@@ -72,14 +72,7 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
     exit_delete_mode();
   };
 
-  const toggle_unit = (id: number) => {
-    set_hidden_ids((current) => {
-      const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
+  const toggle_unit = (id: number) => set_hidden_ids((current) => toggled(current, id));
 
   const toggle_all = () => {
     set_hidden_ids((current) =>
