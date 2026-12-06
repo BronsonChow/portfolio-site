@@ -129,7 +129,10 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
       <SearchUnitModal
         open={searching_unit}
         on_close={() => set_searching_unit(false)}
-        on_submit={() => set_searching_unit(false)}
+        on_submit={() => {
+          // TODO: map the chosen SheetUnit to a Unit and add_unit() it.
+          set_searching_unit(false);
+        }}
       />
       <ConfirmDialog
         open={confirming_delete_all}

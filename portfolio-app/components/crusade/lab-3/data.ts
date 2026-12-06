@@ -173,3 +173,13 @@ export const sample_units: Unit[] = [
     ],
   },
 ];
+
+export type SheetUnit = {
+  key: string;
+  name: string;
+  movement: string;
+  toughness: string;
+  save: string;
+  save_invul: string | null;
+  wounds: string;
+};

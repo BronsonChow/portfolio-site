@@ -84,6 +84,14 @@ export const search_unit_modal_styles = {
   dialog: `${modal_dialog} h-search-unit-modal-height max-h-search-unit-modal-max-height w-search-unit-modal-width-mobile max-w-search-unit-modal-width`,
   form: `${modal_form} bg-search-unit-form`,
   input: `w-full ${modal_styles.input}`,
+  submit: `${modal_styles.submit} disabled:cursor-not-allowed disabled:opacity-60`,
+  sr_only: "sr-only",
+
+  status: "mt-modal-padding p-cell-padding text-muted-foreground",
+  results: "mt-modal-padding border-sheet",
+  result: "flex cursor-pointer flex-wrap items-baseline justify-between gap-x-modal-padding p-cell-padding transition-colors not-first:border-cell-t hover:bg-accent has-checked:bg-accent has-checked:text-accent-foreground has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ring",
+  result_name: "min-w-0 font-unit-name noto-unit-name [overflow-wrap:anywhere]",
+  result_stats: "shrink-0 font-stat noto-stat",
 };
 
 export const stat_columns = [

@@ -1,22 +1,32 @@
 "use client";
 
-import { useEffect, useId, useRef, type SubmitEvent } from "react";
+import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type SubmitEvent } from "react";
+import Fuse from "fuse.js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import type { SheetUnit } from "@/components/crusade/lab-3/data";
 import { modal_styles, search_unit_modal_styles } from "@/components/crusade/lab-3/styles";
 
 const styles = { ...modal_styles, ...search_unit_modal_styles };
 
+const MAX_RESULTS = 25;
+
 type SearchUnitModalProps = {
   open: boolean;
   on_close: () => void;
-  on_submit: () => void;
+  on_submit: (unit: SheetUnit) => void;
 };
 
 export default function SearchUnitModal({ open, on_close, on_submit }: SearchUnitModalProps) {
   const dialog_ref = useRef<HTMLDialogElement>(null);
   const form_ref = useRef<HTMLFormElement>(null);
   const title_id = useId();
+
+  const [units, set_units] = useState<SheetUnit[] | null>(null);
+  const [load_error, set_load_error] = useState(false);
+  const [query, set_query] = useState("");
+  const [selected_key, set_selected_key] = useState<string | null>(null);
+  const deferred_query = useDeferredValue(query.trim());
 
   useEffect(() => {
     const dialog = dialog_ref.current;
@@ -25,10 +35,42 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
+  useEffect(() => {
+    if (!open || units || load_error) return;
+    let cancelled = false;
+    fetch("/api/csc-436/lab-3/units")
+      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+      .then((data: SheetUnit[]) => !cancelled && set_units(data))
+      .catch(() => !cancelled && set_load_error(true));
+    return () => {
+      cancelled = true;
+    };
+  }, [open, units, load_error]);
+
+  const fuse = useMemo(
+    () => units && new Fuse(units, { keys: ["name"], threshold: 0.3, ignoreLocation: true }),
+    [units],
+  );
+
+  const results = useMemo(
+    () => (fuse && deferred_query ? fuse.search(deferred_query, { limit: MAX_RESULTS }).map((result) => result.item) : []),
+    [fuse, deferred_query],
+  );
+
+  const selected = results.find((unit) => unit.key === selected_key) ?? null;
+
   const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    on_submit();
+    if (selected) on_submit(selected);
   };
+
+  const status = load_error
+    ? "Couldn't load units. Close and try again."
+    : !units
+      ? "Loading units..."
+      : deferred_query && results.length === 0
+        ? "No matching units."
+        : null;
 
   return (
     <dialog
@@ -38,6 +80,9 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
       onClose={(event) => {
         if (event.target !== event.currentTarget) return;
         form_ref.current?.reset();
+        set_query("");
+        set_selected_key(null);
+        set_load_error(false);
         on_close();
       }}
     >
@@ -66,11 +111,42 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
             autoComplete="off"
             autoFocus
             className={styles.input}
+            value={query}
+            onChange={(event) => set_query(event.target.value)}
           />
+
+          {status && (
+            <p className={styles.status} role="status">
+              {status}
+            </p>
+          )}
+
+          {results.length > 0 && (
+            <fieldset className={styles.results}>
+              <legend className={styles.sr_only}>Matching units</legend>
+              {results.map((unit) => (
+                <label key={unit.key} className={styles.result}>
+                  <input
+                    type="radio"
+                    name="unit"
+                    value={unit.key}
+                    checked={unit.key === selected_key}
+                    onChange={() => set_selected_key(unit.key)}
+                    className={styles.sr_only}
+                  />
+                  <span className={styles.result_name}>{unit.name}</span>
+                  <span className={styles.result_stats}>
+                    M {unit.movement} · T {unit.toughness} · Sv {unit.save}
+                    {unit.save_invul && ` (${unit.save_invul})`} · W {unit.wounds}
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+          )}
         </div>
 
         <div className={styles.footer}>
-          <button type="submit" className={styles.submit}>
+          <button type="submit" className={styles.submit} disabled={!selected}>
             Submit
           </button>
         </div>
