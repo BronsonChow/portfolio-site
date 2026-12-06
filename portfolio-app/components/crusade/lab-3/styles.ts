@@ -83,7 +83,7 @@ export const add_unit_modal_styles = {
 export const search_unit_modal_styles = {
   dialog: `${modal_dialog} h-search-unit-modal-height max-h-search-unit-modal-max-height w-search-unit-modal-width-mobile max-w-search-unit-modal-width`,
   form: `${modal_form} bg-search-unit-form`,
-  input: "w-full min-w-0 rounded-search-input border-search-input bg-search-input px-search-input-x py-search-input-y font-search-input text-search-query text-search-input-foreground noto-search-input placeholder:text-search-input-placeholder/(--search-input-placeholder-opacity) focus-visible:outline-2 focus-visible:outline-ring",
+  input: "w-full min-w-0 rounded-search-query border-search-query bg-search-query-background px-search-query-x py-search-query-y font-search-query text-search-query text-search-query-foreground noto-search-query placeholder:text-search-query-placeholder/(--search-query-placeholder-opacity) focus-visible:outline-2 focus-visible:outline-ring",
   submit: `${modal_styles.submit} disabled:cursor-not-allowed disabled:opacity-60`,
   sr_only: "sr-only",
 

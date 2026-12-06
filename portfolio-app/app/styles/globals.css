@@ -15,10 +15,10 @@
   --navbar: #FFFFFF;
   --foreground: #021327;
   --popover: var(--navbar);
-  --popover-foreground: #0954AE;
+  --popover-foreground: #021327;
   --accent: #DAEBFF;
-  --accent-foreground: #0954AE;
-  --muted-foreground: #021327;
+  --accent-foreground: #021327;
+  --muted-foreground: #0954AE;
   --ring: #8BBCF9;
 
   --icon-button: #3900BC;
@@ -31,7 +31,7 @@
   --sidebar-unit: #DAEBFF;
   --sidebar-unit-hover: #8BBCF9;
 
-  --details-background: #C5C5C5;
+  --details-background: #DAEBFF;
   --details-foreground: #021327;
   --details-muted-foreground: #0954AE;
   --notes-background: var(--navbar);
@@ -47,22 +47,23 @@
   --search-unit-form: var(--modal);
   --sheet-input: #FFFFFF;
   --sheet-input-foreground: var(--foreground);
-  --search-input: var(--sheet-input);
-  --search-input-foreground: var(--sheet-input-foreground);
-  --search-input-placeholder: var(--search-input-foreground);
+  --search-query-background: var(--sheet-input);
+  --search-query-foreground: var(--sheet-input-foreground);
+  --search-query-placeholder: var(--search-query-foreground);
 
   --delete: #FF0000;
   --delete-foreground: #FFFFFF;
   --delete-hover: #FF7070;
   --delete-hover-foreground: #021327;
 
+  /* opacities */
+  --bg-overlay-opacity: 39%;
   --hero-opacity: 60%;
-  --search-input-placeholder-opacity: 60%;
+  --hero-paragraph-opacity: 60%;
   --sidebar-opacity: 20%;
   --sidebar-unit-opacity: 60%;
-  --hero-paragraph-opacity: 60%;
-  --bg-overlay-opacity: 39%;
   --modal-backdrop-opacity: 60%;
+  --search-query-placeholder-opacity: 60%;
   --delete-selected-opacity: 39%;
 }
 
@@ -70,27 +71,23 @@
   --background: #010C18;
   --navbar: #021327;
   --foreground: #DAEBFF;
-  --popover: var(--navbar);
-  --popover-foreground: #8BBCF9;
+  --popover-foreground: #DAEBFF;
   --accent: #04254E;
-  --accent-foreground: #8BBCF9;
-  --muted-foreground: #DAEBFF;
+  --accent-foreground: #DAEBFF;
+  --muted-foreground: #8BBCF9;
   --ring: #063A74;
 
-  --sidebar: var(--navbar);
-  --sidebar-foreground: var(--foreground);
   --sidebar-unit: #031C3A;
   --sidebar-unit-hover: #04254E;
 
   --details-background: #021327;
   --details-foreground: #DAEBFF;
   --details-muted-foreground: #8BBCF9;
-  --notes-background: var(--navbar);
-  --notes-foreground: var(--foreground);
 
   --modal: var(--navbar);
-  --modal-foreground: var(--foreground);
   --modal-backdrop: #000000;
+
+  --sheet-input: #010C18;
 }
 
 @theme inline {
@@ -105,7 +102,6 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--default-border);
   --color-ring: var(--ring);
   --color-icon-button: var(--icon-button);
   --color-icon-button-foreground: var(--icon-button-foreground);
@@ -131,9 +127,9 @@
   --color-search-unit-form: var(--search-unit-form);
   --color-sheet-input: var(--sheet-input);
   --color-sheet-input-foreground: var(--sheet-input-foreground);
-  --color-search-input: var(--search-input);
-  --color-search-input-foreground: var(--search-input-foreground);
-  --color-search-input-placeholder: var(--search-input-placeholder);
+  --color-search-query-background: var(--search-query-background);
+  --color-search-query-foreground: var(--search-query-foreground);
+  --color-search-query-placeholder: var(--search-query-placeholder);
 
   --color-delete: var(--delete);
   --color-delete-foreground: var(--delete-foreground);

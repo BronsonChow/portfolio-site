@@ -12,7 +12,6 @@
   --text-subtitle: 1.4rem;
 
   --text-home-title: var(--text-title);
-  --text-lab-3-title: var(--text-title);
   --text-vocaloid-title: var(--text-title);
 
   /* crusade sheet */
@@ -55,18 +54,20 @@
 
   --font-sidebar: var(--font-noto);
 
-  /* add unit modal */
+  /* modals */
   --text-modal-title: 1.2rem;
   --text-modal-submit: 1rem;
+
+  --font-modal: var(--font-noto);
+
+  /* confirm dialog */
   --text-confirm: 1.2rem;
   --text-confirm-button: 1rem;
   --text-confirm-list: 1rem;
 
-  --font-modal: var(--font-noto);
-
-  /* search unit modal search bar */
+  /* search unit modal search box */
   --text-search-query: 1.2rem;
-  --font-search-input: var(--font-modal);
+  --font-search-query: var(--font-modal);
 
   /* delete selected units button */
   --text-delete-button: 1.4rem;
@@ -97,19 +98,23 @@
   --noto-weight-sidebar: 550;
   --noto-width-sidebar: var(--noto-width);
 
-  /* add unit modal */
+  /* modals */
   --noto-weight-modal: var(--noto-weight);
   --noto-width-modal: var(--noto-width);
   --noto-weight-modal-title: 600;
   --noto-width-modal-title: var(--noto-width-modal);
   --noto-weight-modal-submit: 600;
   --noto-width-modal-submit: var(--noto-width-modal);
+
+  /* search unit modal search box */
+  --noto-weight-search-query: var(--noto-weight-modal);
+  --noto-width-search-query: var(--noto-width-modal);
+
+  /* confirm dialog */
   --noto-weight-confirm-text: 500;
   --noto-width-confirm-text: var(--noto-width-modal);
   --noto-weight-confirm-button: 600;
   --noto-width-confirm-button: var(--noto-width-modal);
-  --noto-weight-search-input: var(--noto-weight-modal);
-  --noto-width-search-input: var(--noto-width-modal);
 
   /* delete selected units button */
   --noto-weight-delete-button: 600;
@@ -272,9 +277,9 @@
   font-weight: var(--noto-weight-modal-title);
   font-stretch: var(--noto-width-modal-title);
 }
-@utility noto-search-input {
-  font-weight: var(--noto-weight-search-input);
-  font-stretch: var(--noto-width-search-input);
+@utility noto-search-query {
+  font-weight: var(--noto-weight-search-query);
+  font-stretch: var(--noto-width-search-query);
 }
 @utility noto-modal-submit {
   font-weight: var(--noto-weight-modal-submit);

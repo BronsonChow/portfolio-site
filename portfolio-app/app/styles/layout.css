@@ -74,7 +74,7 @@
   --spacing-sidebar-unit-y: 0.1rem;
   --spacing-sidebar-units-gap: 0.4rem;
 
-  /* add unit modal */
+  /* modals */
   --spacing-modal-width: 39rem;
   --spacing-modal-width-mobile: 95%;
   --spacing-modal-height: 39rem;
@@ -86,21 +86,21 @@
   --spacing-modal-submit-x: 1rem;
   --spacing-modal-submit-y: 0.2rem;
 
-  /* search unit modal */
-  --spacing-search-unit-modal-width: 39rem;
-  --spacing-search-unit-modal-width-mobile: 95%;
-  --spacing-search-unit-modal-height: 39rem;
-  --spacing-search-unit-modal-max-height: 90dvh;
-  --spacing-search-input-x: var(--spacing-sheet-input-x);
-  --spacing-search-input-y: var(--spacing-sheet-input-y);
-
   /* add unit form inputs */
   --spacing-sheet-input-x: 0.2rem;
   --spacing-sheet-input-y: 0.2rem;
   --spacing-form-gap: 0.2rem;
   --spacing-form-inline-input: 3rem;
 
-  /* discard changes prompt */
+  /* search unit modal */
+  --spacing-search-unit-modal-width: 39rem;
+  --spacing-search-unit-modal-width-mobile: 95%;
+  --spacing-search-unit-modal-height: 39rem;
+  --spacing-search-unit-modal-max-height: 90dvh;
+  --spacing-search-query-x: var(--spacing-sheet-input-x);
+  --spacing-search-query-y: var(--spacing-sheet-input-y);
+
+  /* confirm dialog (discard changes, delete confirmations) */
   --spacing-confirm-width: 22rem;
   --spacing-confirm-width-mobile: 90%;
   --spacing-confirm-padding: 0.6rem;

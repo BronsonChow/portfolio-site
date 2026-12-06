@@ -1,6 +1,6 @@
 :root {
   --default-border: #8BBCF9;
-  --sidebar-border: #0954AE;
+  --sidebar-inner-border: #0954AE;
 
   --navbar-border-width: 0.2rem;
   --navbar-border-color: var(--default-border);
@@ -30,10 +30,10 @@
   --sidebar-border-color: var(--default-border);
 
   --sidebar-dropdown-border-width: 0.2rem;
-  --sidebar-dropdown-border-color: var(--sidebar-border);
+  --sidebar-dropdown-border-color: var(--sidebar-inner-border);
 
   --sidebar-unit-border-width: 0rem;
-  --sidebar-unit-border-color: var(--sidebar-border);
+  --sidebar-unit-border-color: var(--sidebar-inner-border);
 
   --notes-border-width: 0.1rem;
   --notes-border-color: var(--default-border);
@@ -50,8 +50,8 @@
   --sheet-input-border-width: 0.1rem;
   --sheet-input-border-color: var(--default-border);
 
-  --search-input-border-width: var(--sheet-input-border-width);
-  --search-input-border-color: var(--sheet-input-border-color);
+  --search-query-border-width: var(--sheet-input-border-width);
+  --search-query-border-color: var(--sheet-input-border-color);
 
   --modal-close-radius-top-left: 0rem;
   --modal-close-radius-top-right: calc(var(--radius-modal) - var(--modal-border-width));
@@ -73,7 +73,7 @@
   --radius-notes: 0.4rem;
   --radius-modal: 1rem;
   --radius-sheet-input: 0.2rem;
-  --radius-search-input: var(--radius-sheet-input);
+  --radius-search-query: var(--radius-sheet-input);
 }
 
 @utility border-navbar {
@@ -136,8 +136,8 @@
 @utility border-sheet-input {
   border: var(--sheet-input-border-width) solid var(--sheet-input-border-color);
 }
-@utility border-search-input {
-  border: var(--search-input-border-width) solid var(--search-input-border-color);
+@utility border-search-query {
+  border: var(--search-query-border-width) solid var(--search-query-border-color);
 }
 @utility border-modal-header {
   border-bottom: var(--modal-header-border-width) solid var(--modal-header-border-color);
