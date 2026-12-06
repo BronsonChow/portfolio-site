@@ -86,6 +86,12 @@
   --spacing-modal-submit-x: 1rem;
   --spacing-modal-submit-y: 0.2rem;
 
+  /* search unit modal */
+  --spacing-search-unit-modal-width: 39rem;
+  --spacing-search-unit-modal-width-mobile: 95%;
+  --spacing-search-unit-modal-height: 20rem;
+  --spacing-search-unit-modal-max-height: 90dvh;
+
   /* add unit form inputs */
   --spacing-sheet-input-x: 0.2rem;
   --spacing-sheet-input-y: 0rem;

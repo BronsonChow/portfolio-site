@@ -59,17 +59,31 @@ export const styles = {
   weapon_abilities: "font-weapon-abilities text-weapon-abilities noto-weapon-abilities text-details-muted-foreground",
 };
 
+const modal_dialog = "noto-modal m-auto flex flex-col overflow-hidden rounded-modal border-modal bg-modal text-modal-foreground shadow-lg backdrop:bg-modal-backdrop/(--modal-backdrop-opacity) [&:not([open])]:hidden";
+const modal_form = "flex min-h-0 flex-1 flex-col";
+
 export const modal_styles = {
-  dialog: "noto-modal m-auto flex h-modal-height max-h-modal-max-height w-modal-width-mobile max-w-modal-width flex-col overflow-hidden rounded-modal border-modal bg-modal text-modal-foreground shadow-lg backdrop:bg-modal-backdrop/(--modal-backdrop-opacity) [&:not([open])]:hidden",
   header: "flex shrink-0 items-center border-modal-header bg-modal-header",
   title: "min-w-0 flex-1 truncate px-modal-padding font-modal text-modal-title text-modal-header-foreground noto-modal-title",
   close_button: "inline-flex size-modal-close shrink-0 items-center justify-center rounded-modal-close bg-icon-button text-icon-button-foreground transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
   close_icon: "size-modal-close-icon",
 
-  form: "flex min-h-0 flex-1 flex-col bg-add-unit-form",
+  input: "min-w-0 rounded-sheet-input border-sheet-input bg-sheet-input px-sheet-input-x py-sheet-input-y text-sheet-input-foreground focus-visible:outline-2 focus-visible:outline-ring",
+
   body: "min-h-0 flex-1 overflow-y-auto p-modal-padding",
   footer: "flex shrink-0 justify-end border-modal-footer p-modal-padding",
   submit: "rounded-icon-button bg-icon-button px-modal-submit-x py-modal-submit-y font-modal text-modal-submit text-icon-button-foreground noto-modal-submit transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring",
+};
+
+export const add_unit_modal_styles = {
+  dialog: `${modal_dialog} h-modal-height max-h-modal-max-height w-modal-width-mobile max-w-modal-width`,
+  form: `${modal_form} bg-add-unit-form`,
+};
+
+export const search_unit_modal_styles = {
+  dialog: `${modal_dialog} h-search-unit-modal-height max-h-search-unit-modal-max-height w-search-unit-modal-width-mobile max-w-search-unit-modal-width`,
+  form: `${modal_form} bg-search-unit-form`,
+  input: `w-full ${modal_styles.input}`,
 };
 
 export const stat_columns = [

@@ -6,7 +6,9 @@ import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import AddUnitForm from "@/components/crusade/lab-3/AddUnitForm";
 import ConfirmDialog from "@/components/general/ConfirmDialog";
 import type { Unit } from "@/components/crusade/lab-3/data";
-import { modal_styles as styles } from "@/components/crusade/lab-3/styles";
+import { add_unit_modal_styles, modal_styles } from "@/components/crusade/lab-3/styles";
+
+const styles = { ...modal_styles, ...add_unit_modal_styles };
 
 type AddUnitModalProps = {
   open: boolean;

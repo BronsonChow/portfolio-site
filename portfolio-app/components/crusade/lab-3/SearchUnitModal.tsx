@@ -3,7 +3,9 @@
 import { useEffect, useId, useRef, type SubmitEvent } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
-import { modal_styles as styles } from "@/components/crusade/lab-3/styles";
+import { modal_styles, search_unit_modal_styles } from "@/components/crusade/lab-3/styles";
+
+const styles = { ...modal_styles, ...search_unit_modal_styles };
 
 type SearchUnitModalProps = {
   open: boolean;
@@ -13,6 +15,7 @@ type SearchUnitModalProps = {
 
 export default function SearchUnitModal({ open, on_close, on_submit }: SearchUnitModalProps) {
   const dialog_ref = useRef<HTMLDialogElement>(null);
+  const form_ref = useRef<HTMLFormElement>(null);
   const title_id = useId();
 
   useEffect(() => {
@@ -34,6 +37,7 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
       aria-labelledby={title_id}
       onClose={(event) => {
         if (event.target !== event.currentTarget) return;
+        form_ref.current?.reset();
         on_close();
       }}
     >
@@ -52,8 +56,18 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
         </button>
       </div>
 
-      <form className={styles.form} onSubmit={submit}>
-        <div className={styles.body} />
+      <form ref={form_ref} className={styles.form} onSubmit={submit}>
+        <div className={styles.body}>
+          <input
+            type="search"
+            name="query"
+            aria-label="Search units"
+            placeholder="Search units..."
+            autoComplete="off"
+            autoFocus
+            className={styles.input}
+          />
+        </div>
 
         <div className={styles.footer}>
           <button type="submit" className={styles.submit}>

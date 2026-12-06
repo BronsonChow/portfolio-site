@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type SubmitEvent } from "react";
-import { modal_styles, stat_columns, styles as sheet, weapon_columns } from "@/components/crusade/lab-3/styles";
+import { add_unit_modal_styles, modal_styles, stat_columns, styles as sheet, weapon_columns } from "@/components/crusade/lab-3/styles";
 import type { Unit, Weapon } from "@/components/crusade/lab-3/data";
 
 const stat_fields = [
@@ -85,10 +85,10 @@ function form_to_unit(data: FormData): Omit<Unit, "id"> {
   };
 }
 
-const input_base = "min-w-0 rounded-sheet-input border-sheet-input bg-sheet-input px-sheet-input-x py-sheet-input-y text-sheet-input-foreground focus-visible:outline-2 focus-visible:outline-ring";
+const input_base = modal_styles.input;
 
 const styles = {
-  form: modal_styles.form,
+  form: add_unit_modal_styles.form,
   body: modal_styles.body,
   sheet: "noto-sheet w-full border-sheet bg-navbar",
 

@@ -44,6 +44,7 @@
   --modal-header-foreground: var(--accent-foreground);
   
   --add-unit-form: var(--modal);
+  --search-unit-form: var(--modal);
   --sheet-input: var(--navbar);
   --sheet-input-foreground: var(--foreground);
 
@@ -123,6 +124,7 @@
   --color-modal-header: var(--modal-header);
   --color-modal-header-foreground: var(--modal-header-foreground);
   --color-add-unit-form: var(--add-unit-form);
+  --color-search-unit-form: var(--search-unit-form);
   --color-sheet-input: var(--sheet-input);
   --color-sheet-input-foreground: var(--sheet-input-foreground);
 
