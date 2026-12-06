@@ -50,6 +50,9 @@
   --sheet-input-border-width: 0.1rem;
   --sheet-input-border-color: var(--default-border);
 
+  --search-input-border-width: var(--sheet-input-border-width);
+  --search-input-border-color: var(--sheet-input-border-color);
+
   --modal-close-radius-top-left: 0rem;
   --modal-close-radius-top-right: calc(var(--radius-modal) - var(--modal-border-width));
   --modal-close-radius-bottom-right: 0rem;
@@ -70,6 +73,7 @@
   --radius-notes: 0.4rem;
   --radius-modal: 1rem;
   --radius-sheet-input: 0.2rem;
+  --radius-search-input: var(--radius-sheet-input);
 }
 
 @utility border-navbar {
@@ -131,6 +135,9 @@
 }
 @utility border-sheet-input {
   border: var(--sheet-input-border-width) solid var(--sheet-input-border-color);
+}
+@utility border-search-input {
+  border: var(--search-input-border-width) solid var(--search-input-border-color);
 }
 @utility border-modal-header {
   border-bottom: var(--modal-header-border-width) solid var(--modal-header-border-color);

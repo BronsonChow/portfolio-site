@@ -45,8 +45,11 @@
   
   --add-unit-form: var(--modal);
   --search-unit-form: var(--modal);
-  --sheet-input: var(--navbar);
+  --sheet-input: #FFFFFF;
   --sheet-input-foreground: var(--foreground);
+  --search-input: var(--sheet-input);
+  --search-input-foreground: var(--sheet-input-foreground);
+  --search-input-placeholder: var(--search-input-foreground);
 
   --delete: #FF0000;
   --delete-foreground: #FFFFFF;
@@ -54,6 +57,7 @@
   --delete-hover-foreground: #021327;
 
   --hero-opacity: 60%;
+  --search-input-placeholder-opacity: 60%;
   --sidebar-opacity: 20%;
   --sidebar-unit-opacity: 60%;
   --hero-paragraph-opacity: 60%;
@@ -127,6 +131,9 @@
   --color-search-unit-form: var(--search-unit-form);
   --color-sheet-input: var(--sheet-input);
   --color-sheet-input-foreground: var(--sheet-input-foreground);
+  --color-search-input: var(--search-input);
+  --color-search-input-foreground: var(--search-input-foreground);
+  --color-search-input-placeholder: var(--search-input-placeholder);
 
   --color-delete: var(--delete);
   --color-delete-foreground: var(--delete-foreground);

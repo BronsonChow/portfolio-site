@@ -5,9 +5,13 @@ import Fuse from "fuse.js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import type { SheetUnit } from "@/components/crusade/lab-3/data";
-import { modal_styles, search_unit_modal_styles } from "@/components/crusade/lab-3/styles";
+import { modal_styles, search_unit_modal_styles, stat_columns, styles as sheet_styles } from "@/components/crusade/lab-3/styles";
 
 const styles = { ...modal_styles, ...search_unit_modal_styles };
+
+function format_stats(unit: SheetUnit) {
+  return [unit.movement, unit.toughness, unit.save, unit.save_invul ?? "-", unit.wounds];
+}
 
 const MAX_RESULTS = 25;
 
@@ -124,8 +128,16 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
           {results.length > 0 && (
             <fieldset className={styles.results}>
               <legend className={styles.sr_only}>Matching units</legend>
+              <div className={sheet_styles.header_row} aria-hidden>
+                <span className={sheet_styles.name}>Name</span>
+                {stat_columns.map((col) => (
+                  <abbr key={col.label} title={col.title} className={`${sheet_styles.stat} ${sheet_styles.abbr}`}>
+                    {col.label}
+                  </abbr>
+                ))}
+              </div>
               {results.map((unit) => (
-                <label key={unit.key} className={styles.result}>
+                <label key={unit.key} className={`${sheet_styles.row} ${styles.result}`}>
                   <input
                     type="radio"
                     name="unit"
@@ -134,11 +146,16 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
                     onChange={() => set_selected_key(unit.key)}
                     className={styles.sr_only}
                   />
-                  <span className={styles.result_name}>{unit.name}</span>
-                  <span className={styles.result_stats}>
-                    M {unit.movement} · T {unit.toughness} · Sv {unit.save}
-                    {unit.save_invul && ` (${unit.save_invul})`} · W {unit.wounds}
-                  </span>
+                  <span className={`${sheet_styles.name} ${sheet_styles.unit_name}`}>{unit.name}</span>
+                  {format_stats(unit).map((value, i) => (
+                    <span
+                      key={stat_columns[i].label}
+                      className={`${sheet_styles.stat} ${sheet_styles.stat_cell} ${sheet_styles.stat_value}`}
+                    >
+                      <span className={styles.sr_only}>{stat_columns[i].title} </span>
+                      {value}
+                    </span>
+                  ))}
                 </label>
               ))}
             </fieldset>

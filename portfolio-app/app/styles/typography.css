@@ -64,6 +64,10 @@
 
   --font-modal: var(--font-noto);
 
+  /* search unit modal search bar */
+  --text-search-query: 1.2rem;
+  --font-search-input: var(--font-modal);
+
   /* delete selected units button */
   --text-delete-button: 1.4rem;
   --font-delete-button: var(--font-noto);
@@ -104,6 +108,8 @@
   --noto-width-confirm-text: var(--noto-width-modal);
   --noto-weight-confirm-button: 600;
   --noto-width-confirm-button: var(--noto-width-modal);
+  --noto-weight-search-input: var(--noto-weight-modal);
+  --noto-width-search-input: var(--noto-width-modal);
 
   /* delete selected units button */
   --noto-weight-delete-button: 600;
@@ -265,6 +271,10 @@
 @utility noto-modal-title {
   font-weight: var(--noto-weight-modal-title);
   font-stretch: var(--noto-width-modal-title);
+}
+@utility noto-search-input {
+  font-weight: var(--noto-weight-search-input);
+  font-stretch: var(--noto-width-search-input);
 }
 @utility noto-modal-submit {
   font-weight: var(--noto-weight-modal-submit);

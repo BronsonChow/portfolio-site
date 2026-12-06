@@ -91,10 +91,12 @@
   --spacing-search-unit-modal-width-mobile: 95%;
   --spacing-search-unit-modal-height: 39rem;
   --spacing-search-unit-modal-max-height: 90dvh;
+  --spacing-search-input-x: var(--spacing-sheet-input-x);
+  --spacing-search-input-y: var(--spacing-sheet-input-y);
 
   /* add unit form inputs */
   --spacing-sheet-input-x: 0.2rem;
-  --spacing-sheet-input-y: 0rem;
+  --spacing-sheet-input-y: 0.2rem;
   --spacing-form-gap: 0.2rem;
   --spacing-form-inline-input: 3rem;
 
