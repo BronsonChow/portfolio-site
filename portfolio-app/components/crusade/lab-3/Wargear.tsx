@@ -1,5 +1,5 @@
-import type { Note, Unit, Weapon } from "@/data/crusade";
-import { styles, weapon_columns } from "@/components/crusade-sheet-styles";
+import type { Note, Unit, Weapon } from "@/components/crusade/lab-3/data";
+import { styles, weapon_columns } from "@/components/crusade/lab-3/styles";
 
 function format_weapon(w: Weapon) {
   return [

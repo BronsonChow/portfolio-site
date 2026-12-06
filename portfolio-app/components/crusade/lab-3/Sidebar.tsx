@@ -19,8 +19,8 @@ import {
   faUserPlus,
   faUsersGear,
 } from "@fortawesome/free-solid-svg-icons";
-import type { Unit } from "@/data/crusade";
-import SidebarTabContent, { type Tab } from "@/components/SidebarTabContent";
+import type { Unit } from "@/components/crusade/lab-3/data";
+import SidebarTabContent, { type Tab } from "@/components/crusade/lab-3/SidebarTabContent";
 
 const styles = {
   aside: "noto-sidebar sticky top-sidebar-top flex h-sidebar-height shrink-0 flex-col overflow-hidden border-sidebar bg-sidebar/(--sidebar-opacity) text-sidebar-foreground transition-[width] duration-(--sidebar-duration) ease-in-out",

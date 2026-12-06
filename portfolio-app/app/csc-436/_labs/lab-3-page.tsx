@@ -1,7 +1,12 @@
+import CrusadeWorkspace from "@/components/crusade/lab-3/CrusadeWorkspace";
+import PageBackground from "@/components/general/PageBackground";
+import { sample_units } from "@/components/crusade/lab-3/data";
+
 export default function Lab3Page() {
   return (
-    <main className="mx-auto flex w-full max-w-content-width flex-1 items-center justify-center">
-      <h1 className="text-lab-3-title leading-tight font-semibold tracking-tight">Lab 3</h1>
+    <main className="flex flex-1">
+      <PageBackground src="/backgrounds/wh40k-gamewatcher-Filip-Galekovic.jpg" />
+      <CrusadeWorkspace units={sample_units} />
     </main>
   );
 }

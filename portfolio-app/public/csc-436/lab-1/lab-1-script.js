@@ -64,7 +64,7 @@ function displayArmy()
 {
     const matchedArmy = JSON.parse(localStorage.getItem("cachedUnits")) || [];
 
-    matchedArmy.forEach((row, index) => {
+    matchedArmy.forEach((row) => {
         const unitCard = document.createElement('article');
         unitCard.className = 'unit-card';
         // console.log(`Displaying data for row ${index}:`, row);

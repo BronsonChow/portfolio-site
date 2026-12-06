@@ -1,0 +1,112 @@
+import type { ReactNode } from "react";
+import { is_weapon, type Note, type Unit } from "@/components/crusade/lab-2/data";
+import PersonalNotes from "@/components/crusade/lab-2/PersonalNotes";
+import Wargear from "@/components/crusade/lab-2/Wargear";
+import { styles } from "@/components/crusade/lab-2/styles";
+
+export default function UnitDetails({ unit }: { unit: Unit }) {
+  const wargear = unit.wargear ?? [];
+  const weapons = wargear.filter(is_weapon);
+  const notes = wargear.filter((entry): entry is Note => !is_weapon(entry));
+  const core = unit.abilities?.core ?? [];
+  const faction = unit.abilities?.faction ?? null;
+  const unit_abilities = unit.abilities?.unit ?? [];
+  const leader = unit.leader ?? [];
+
+  const sections: { key: string; content: ReactNode }[] = [];
+
+  if (wargear.length > 0) {
+    sections.push({ key: "wargear", content: <Wargear unit={unit} weapons={weapons} notes={notes} /> });
+  }
+
+  if (core.length > 0 || faction || unit_abilities.length > 0) {
+    sections.push({
+      key: "abilities",
+      content: (
+        <>
+          <h4 className={styles.details_heading}>Abilities</h4>
+          <ul className={styles.details_list}>
+            {core.length > 0 && (
+              <li><span className={styles.label}>Core:</span> {core.join(", ")}</li>
+            )}
+            {faction && (
+              <li><span className={styles.label}>Faction:</span> {faction}</li>
+            )}
+            {unit_abilities.map((a) => (
+              <li key={a.name}><span className={styles.label}>{a.name}:</span> {a.desc}</li>
+            ))}
+          </ul>
+        </>
+      ),
+    });
+  }
+
+  if (unit.composition.length > 0) {
+    sections.push({
+      key: "composition",
+      content: (
+        <>
+          <h4 className={styles.details_heading}>Unit Composition</h4>
+          <ul className={styles.details_list}>
+            {unit.composition.map((c) => (
+              <li key={c.models}>
+                {c.models} {c.models === 1 ? "model" : "models"} = {c.supply_limit} supply limit
+              </li>
+            ))}
+          </ul>
+        </>
+      ),
+    });
+  }
+
+  const can_lead = leader.length > 0 && (
+    <div>
+      <h4 className={styles.details_heading}>Leader: can lead</h4>
+      <ul className={styles.details_list}>
+        {leader.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
+    </div>
+  );
+  const orders = unit.orders !== undefined && unit.orders > 0 && (
+    <div className={can_lead ? styles.split_right : undefined}>
+      <h4 className={styles.details_heading}>Orders</h4>
+      <p className={styles.details_body}>
+        This officer can issue {unit.orders} {unit.orders === 1 ? "order" : "orders"} to regiment units.
+      </p>
+    </div>
+  );
+
+  if (can_lead || orders) {
+    sections.push({
+      key: "leader",
+      content: (
+        <div className={can_lead && orders ? styles.split : undefined}>
+          {can_lead}
+          {orders}
+        </div>
+      ),
+    });
+  }
+
+  if (unit.keywords.length > 0) {
+    sections.push({
+      key: "keywords",
+      content: (
+        <>
+          <h4 className={styles.details_heading}>Keywords</h4>
+          <p className={styles.details_body}>{unit.keywords.join(", ")}</p>
+        </>
+      ),
+    });
+  }
+
+  sections.push({ key: "notes", content: <PersonalNotes unit={unit} /> });
+
+  return sections.map((s, i) => (
+    <div key={s.key} className={i > 0 ? styles.section_divider : undefined}>
+      {s.content}
+    </div>
+  ));
+}

@@ -1,8 +1,8 @@
 "use client";
 
-import type { Unit } from "@/data/crusade";
-import UnitRow from "@/components/UnitRow";
-import { stat_columns, styles } from "@/components/crusade-sheet-styles";
+import type { Unit } from "@/components/crusade/lab-3/data";
+import UnitRow from "@/components/crusade/lab-3/UnitRow";
+import { stat_columns, styles } from "@/components/crusade/lab-3/styles";
 
 type CrusadeSheetProps = {
   units: Unit[];

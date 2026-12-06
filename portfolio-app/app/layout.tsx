@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Sans, Cormorant_Garamond } from "next/font/google";
 import "./styles/globals.css";
 import { ThemeProvider } from "next-themes";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/general/Navbar";
 
 const noto_sans = Noto_Sans({
   variable: "--font-noto-sans",

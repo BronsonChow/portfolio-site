@@ -3,14 +3,14 @@
 import { useMemo, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDumpster } from "@fortawesome/free-solid-svg-icons";
-import CrusadeSheet from "@/components/CrusadeSheet";
-import Sidebar from "@/components/Sidebar";
-import AddUnitModal from "@/components/AddUnitModal";
-import ConfirmDialog from "@/components/ConfirmDialog";
-import type { Unit } from "@/data/crusade";
-import { styles } from "@/components/crusade-sheet-styles";
-import { useCustomUnits } from "@/hooks/use-custom-units";
-import { useDeletedUnits } from "@/hooks/use-deleted-units";
+import CrusadeSheet from "@/components/crusade/lab-3/CrusadeSheet";
+import Sidebar from "@/components/crusade/lab-3/Sidebar";
+import AddUnitModal from "@/components/crusade/lab-3/AddUnitModal";
+import ConfirmDialog from "@/components/general/ConfirmDialog";
+import type { Unit } from "@/components/crusade/lab-3/data";
+import { styles } from "@/components/crusade/lab-3/styles";
+import { useCustomUnits } from "@/components/crusade/lab-3/hooks/use-custom-units";
+import { useDeletedUnits } from "@/components/crusade/lab-3/hooks/use-deleted-units";
 
 const EMPTY_IDS: ReadonlySet<number> = new Set();
 

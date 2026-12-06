@@ -2,7 +2,7 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 
-const KEY_PREFIX = "crusade-notes:";
+const KEY_PREFIX = "crusade-notes-lab2:";
 const listeners = new Set<() => void>();
 const memory = new Map<string, string>();
 

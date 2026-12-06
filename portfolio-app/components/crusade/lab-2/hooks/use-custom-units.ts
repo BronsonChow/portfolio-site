@@ -1,13 +1,13 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import type { Unit } from "@/data/crusade";
-import { create_local_store } from "@/hooks/local-store";
-import { delete_unit_notes } from "@/hooks/use-unit-notes";
+import type { Unit } from "@/components/crusade/lab-2/data";
+import { create_local_store } from "@/lib/local-store";
+import { delete_unit_notes } from "@/components/crusade/lab-2/hooks/use-unit-notes";
 
 const EMPTY: Unit[] = [];
 
-const store = create_local_store<Unit[]>("crusade-custom-units", EMPTY, (data) =>
+const store = create_local_store<Unit[]>("crusade-custom-units-lab2", EMPTY, (data) =>
   Array.isArray(data) ? (data as Unit[]) : EMPTY,
 );
 

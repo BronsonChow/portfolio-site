@@ -3,9 +3,9 @@
 import { useId, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBook, faSquareMinus } from "@fortawesome/free-solid-svg-icons";
-import type { Unit } from "@/data/crusade";
-import UnitDetails from "@/components/UnitDetails";
-import { stat_columns, styles } from "@/components/crusade-sheet-styles";
+import type { Unit } from "@/components/crusade/lab-2/data";
+import UnitDetails from "@/components/crusade/lab-2/UnitDetails";
+import { stat_columns, styles } from "@/components/crusade/lab-2/styles";
 
 function format_stats(unit: Unit) {
   return [

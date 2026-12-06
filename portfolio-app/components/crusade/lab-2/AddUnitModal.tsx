@@ -3,9 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
-import AddUnitForm from "@/components/AddUnitForm";
-import ConfirmDialog from "@/components/ConfirmDialog";
-import type { Unit } from "@/data/crusade";
+import AddUnitForm from "@/components/crusade/lab-2/AddUnitForm";
+import ConfirmDialog from "@/components/general/ConfirmDialog";
+import type { Unit } from "@/components/crusade/lab-2/data";
 
 const styles = {
   dialog: "noto-modal m-auto flex h-modal-height max-h-modal-max-height w-modal-width-mobile max-w-modal-width flex-col overflow-hidden rounded-modal border-modal bg-modal text-modal-foreground shadow-lg backdrop:bg-modal-backdrop/(--modal-backdrop-opacity) [&:not([open])]:hidden",

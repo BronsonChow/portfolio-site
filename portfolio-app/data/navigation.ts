@@ -36,7 +36,7 @@ export const csc_436: NavItem[] = [
     href: "/csc-436/lab-3",
     description: "Async React",
     icon: "",
-    disabled: true,
+    disabled: false,
   },
   {
     title: "Lab 4",

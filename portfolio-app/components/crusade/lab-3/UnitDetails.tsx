@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { is_weapon, type Note, type Unit } from "@/data/crusade";
-import PersonalNotes from "@/components/PersonalNotes";
-import Wargear from "@/components/Wargear";
-import { styles } from "@/components/crusade-sheet-styles";
+import { is_weapon, type Note, type Unit } from "@/components/crusade/lab-3/data";
+import PersonalNotes from "@/components/crusade/lab-3/PersonalNotes";
+import Wargear from "@/components/crusade/lab-3/Wargear";
+import { styles } from "@/components/crusade/lab-3/styles";
 
 export default function UnitDetails({ unit }: { unit: Unit }) {
   const wargear = unit.wargear ?? [];

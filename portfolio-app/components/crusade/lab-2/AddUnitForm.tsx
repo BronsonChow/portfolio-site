@@ -1,8 +1,8 @@
 "use client";
 
 import { useId, useState, type SubmitEvent } from "react";
-import { stat_columns, styles as sheet, weapon_columns } from "@/components/crusade-sheet-styles";
-import type { Unit, Weapon } from "@/data/crusade";
+import { stat_columns, styles as sheet, weapon_columns } from "@/components/crusade/lab-2/styles";
+import type { Unit, Weapon } from "@/components/crusade/lab-2/data";
 
 const stat_fields = [
   { name: "stat_m", pattern: '\\d+"?', required: true },
