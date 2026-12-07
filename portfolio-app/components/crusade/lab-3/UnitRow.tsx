@@ -35,9 +35,9 @@ export default function UnitRow({ unit, delete_mode = false, selected = false, o
   ].join(" ");
 
   return (
-    <li>
+    <li className={styles.unit_item}>
       <div className={row_class} onClick={delete_mode ? on_toggle_select : undefined}>
-        <h3 className={`${styles.name} ${styles.unit_name}`}>{unit.name}</h3>
+        <h3 className={`${styles.name} ${styles.unit_name} ${styles.unit_name_color}`}>{unit.name}</h3>
         <button
           type="button"
           className={styles.toggle}
@@ -52,7 +52,7 @@ export default function UnitRow({ unit, delete_mode = false, selected = false, o
           <FontAwesomeIcon icon={faBook} className={styles.toggle_icon} />
         </button>
         {format_stats(unit).map((value, i) => (
-          <span key={stat_columns[i].label} className={`${styles.stat} ${styles.stat_cell} ${styles.stat_value}`}>
+          <span key={stat_columns[i].label} className={`${styles.stat} ${styles.stat_cell} ${styles.stat_value} ${styles.unit_stat_color}`}>
             {value}
           </span>
         ))}

@@ -20,6 +20,9 @@
   --accent-foreground: #021327;
   --muted-foreground: #0954AE;
   --ring: #8BBCF9;
+  --decal: #C8B1FF;
+  --decal-foreground: #3900BC;
+  --decal-background: #E1D4FF;
 
   --icon-button: #3900BC;
   --icon-button-foreground: #FFFFFF;
@@ -31,11 +34,28 @@
   --sidebar-unit: #DAEBFF;
   --sidebar-unit-hover: #8BBCF9;
 
-  --details-background: #DAEBFF;
-  --details-foreground: #021327;
-  --details-muted-foreground: #0954AE;
+  /* crusade sheet rows */
+  --sheet-header-row-background: var(--accent);
+  --sheet-header-row-foreground: var(--foreground);
+  --unit-row-background: var(--navbar);
+  --unit-row-foreground: var(--foreground);
+  --unit-name-foreground: var(--unit-row-foreground);
+  --unit-stat-foreground: var(--unit-row-foreground);
+
+  /* unit details panel */
+  --details-background: var(--decal-background);
+  --details-foreground: var(--foreground);
+  --details-muted-foreground: var(--decal-foreground);
   --notes-background: var(--navbar);
   --notes-foreground: var(--foreground);
+  --weapon-header-row-background: var(--decal);
+  --weapon-header-row-foreground: var(--decal-foreground);
+  --details-heading-foreground: var(--decal-foreground);
+  --ability-label-foreground: var(--decal-foreground);
+
+  /* titles */
+  --name-title-foreground: var(--sheet-header-row-foreground);
+  --weapon-title-foreground: var(--weapon-header-row-foreground);
 
   --modal: var(--default-border);
   --modal-foreground: var(--foreground);
@@ -76,13 +96,12 @@
   --accent-foreground: #DAEBFF;
   --muted-foreground: #8BBCF9;
   --ring: #063A74;
+  --decal: #2E1470;
+  --decal-foreground: #C8B1FF;
+  --decal-background: #1A0B3D;
 
   --sidebar-unit: #031C3A;
   --sidebar-unit-hover: #04254E;
-
-  --details-background: #021327;
-  --details-foreground: #DAEBFF;
-  --details-muted-foreground: #8BBCF9;
 
   --modal: var(--navbar);
   --modal-backdrop: #000000;
@@ -112,11 +131,25 @@
   --color-sidebar-unit: var(--sidebar-unit);
   --color-sidebar-unit-hover: var(--sidebar-unit-hover);
   
+  --color-sheet-header-row-background: var(--sheet-header-row-background);
+  --color-sheet-header-row-foreground: var(--sheet-header-row-foreground);
+  --color-unit-row-background: var(--unit-row-background);
+  --color-unit-row-foreground: var(--unit-row-foreground);
+  --color-unit-name-foreground: var(--unit-name-foreground);
+  --color-unit-stat-foreground: var(--unit-stat-foreground);
+
   --color-details-background: var(--details-background);
   --color-details-foreground: var(--details-foreground);
   --color-details-muted-foreground: var(--details-muted-foreground);
   --color-notes-background: var(--notes-background);
   --color-notes-foreground: var(--notes-foreground);
+  --color-weapon-header-row-background: var(--weapon-header-row-background);
+  --color-weapon-header-row-foreground: var(--weapon-header-row-foreground);
+  --color-details-heading-foreground: var(--details-heading-foreground);
+  --color-ability-label-foreground: var(--ability-label-foreground);
+
+  --color-name-title-foreground: var(--name-title-foreground);
+  --color-weapon-title-foreground: var(--weapon-title-foreground);
 
   --color-modal: var(--modal);
   --color-modal-foreground: var(--modal-foreground);

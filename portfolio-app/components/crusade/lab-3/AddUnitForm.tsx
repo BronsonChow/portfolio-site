@@ -129,7 +129,7 @@ export default function AddUnitForm({ on_submit }: AddUnitFormProps) {
         <section className={styles.sheet} aria-label="New unit">
           {/* header row */}
           <div className={sheet.header_row}>
-            <span className={sheet.name}>Name</span>
+            <span className={`${sheet.name} ${sheet.name_title}`}>Name</span>
             <span className={sheet.toggle_spacer} />
             {stat_columns.map((col) => (
               <abbr key={col.label} title={col.title} className={`${sheet.stat} ${sheet.abbr}`}>
@@ -222,13 +222,13 @@ export default function AddUnitForm({ on_submit }: AddUnitFormProps) {
               <ul className={sheet.details_list}>
                 <li>
                   <label className={styles.field_row}>
-                    <span className={sheet.label}>Core:</span>
+                    <span className={sheet.ability_label}>Core:</span>
                     <input name="core" placeholder="Comma separated" className={styles.input} />
                   </label>
                 </li>
                 <li>
                   <label className={styles.field_row}>
-                    <span className={sheet.label}>Faction:</span>
+                    <span className={sheet.ability_label}>Faction:</span>
                     <input name="faction" className={styles.input} />
                   </label>
                 </li>
@@ -241,7 +241,7 @@ export default function AddUnitForm({ on_submit }: AddUnitFormProps) {
                       onChange={(e) => set_ability_name(e.target.value)}
                       className={`${styles.input} ${sheet.label}`}
                     />
-                    <span className={sheet.label}>:</span>
+                    <span className={sheet.ability_label}>:</span>
                     <input name="ability_desc" aria-label="Ability description" required={has_ability} className={styles.input} />
                   </div>
                 </li>

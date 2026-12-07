@@ -29,7 +29,7 @@ export default function CrusadeSheet({ units, hidden_ids, delete_mode = false, s
         <h2 id="army-heading" className={styles.sheet_heading}>Local Army Datasheet</h2>
 
         <div className={styles.header_row}>
-          <span className={styles.name}>Name</span>
+          <span className={`${styles.name} ${styles.name_title}`}>Name</span>
           <span className={styles.toggle_spacer} />
           {stat_columns.map((col) => (
             <abbr key={col.label} title={col.title} className={`${styles.stat} ${styles.abbr}`}>

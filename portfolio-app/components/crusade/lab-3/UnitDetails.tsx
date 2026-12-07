@@ -27,13 +27,13 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
           <h4 className={styles.details_heading}>Abilities</h4>
           <ul className={styles.details_list}>
             {core.length > 0 && (
-              <li><span className={styles.label}>Core:</span> {core.join(", ")}</li>
+              <li><span className={styles.ability_label}>Core:</span> {core.join(", ")}</li>
             )}
             {faction && (
-              <li><span className={styles.label}>Faction:</span> {faction}</li>
+              <li><span className={styles.ability_label}>Faction:</span> {faction}</li>
             )}
             {unit_abilities.map((a) => (
-              <li key={a.name}><span className={styles.label}>{a.name}:</span> {a.desc}</li>
+              <li key={a.name}><span className={styles.ability_label}>{a.name}:</span> {a.desc}</li>
             ))}
           </ul>
         </>

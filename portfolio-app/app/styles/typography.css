@@ -21,6 +21,7 @@
   --text-sheet-heading: 1.4rem;
   --text-unit-name: 1.2rem;
   --text-stat: 1.2rem;
+  --text-name-title: var(--text-unit-name);
 
   --font-hero-title: var(--font-cormorant);
   --font-hero-subtitle: var(--font-noto);
@@ -28,14 +29,16 @@
   --font-sheet-heading: var(--font-noto);
   --font-unit-name: var(--font-noto);
   --font-stat: var(--font-noto);
+  --font-name-title: var(--font-unit-name);
 
   /* crusade sheet unit details panel */
   --text-details: 1rem;
-  --text-details-heading: 1rem;
-  --text-weapon-header: 1rem;
+  --text-details-heading: 1.2rem;
+  --text-weapon-header: 1.2rem;
   --text-weapon-name: 1rem;
   --text-weapon-stat: 1rem;
   --text-weapon-abilities: 0.8rem;
+  --text-weapon-title: var(--text-weapon-header);
 
   --font-details: var(--font-noto);
   --font-details-heading: var(--font-noto);
@@ -43,6 +46,7 @@
   --font-weapon-name: var(--font-noto);
   --font-weapon-stat: var(--font-noto);
   --font-weapon-abilities: var(--font-noto);
+  --font-weapon-title: var(--font-weapon-header);
 
   /* personal notes box */
   --text-notes: 1rem;
@@ -149,6 +153,8 @@
   --noto-width-unit-name: var(--noto-width-sheet);
   --noto-weight-stat: var(--noto-weight-sheet);
   --noto-width-stat: var(--noto-width-sheet);
+  --noto-weight-name-title: 600;
+  --noto-width-name-title: var(--noto-width-table-header);
 
   /* unit details panel */
   --noto-weight-details-heading: 600;
@@ -168,6 +174,8 @@
   --noto-weight-weapon-stat: var(--noto-weight-details);
   --noto-width-weapon-stat: var(--noto-width-details);
   --noto-weight-weapon-abilities: var(--noto-weight-details);
+  --noto-weight-weapon-title: var(--noto-weight-weapon-header);
+  --noto-width-weapon-title: var(--noto-width-weapon-header);
   --noto-width-weapon-abilities: var(--noto-width-details);
 }
 
@@ -237,6 +245,10 @@
   font-weight: var(--noto-weight-unit-name);
   font-stretch: var(--noto-width-unit-name);
 }
+@utility noto-name-title {
+  font-weight: var(--noto-weight-name-title);
+  font-stretch: var(--noto-width-name-title);
+}
 @utility noto-stat {
   font-weight: var(--noto-weight-stat);
   font-stretch: var(--noto-width-stat);
@@ -260,6 +272,10 @@
 @utility noto-weapon-header {
   font-weight: var(--noto-weight-weapon-header);
   font-stretch: var(--noto-width-weapon-header);
+}
+@utility noto-weapon-title {
+  font-weight: var(--noto-weight-weapon-title);
+  font-stretch: var(--noto-width-weapon-title);
 }
 @utility noto-weapon-name {
   font-weight: var(--noto-weight-weapon-name);

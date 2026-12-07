@@ -129,7 +129,7 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
             <fieldset className={styles.results}>
               <legend className={styles.sr_only}>Matching units</legend>
               <div className={sheet_styles.header_row} aria-hidden>
-                <span className={sheet_styles.name}>Name</span>
+                <span className={`${sheet_styles.name} ${sheet_styles.name_title}`}>Name</span>
                 {stat_columns.map((col) => (
                   <abbr key={col.label} title={col.title} className={`${sheet_styles.stat} ${sheet_styles.abbr}`}>
                     {col.label}
