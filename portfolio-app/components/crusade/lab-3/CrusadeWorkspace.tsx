@@ -8,7 +8,7 @@ import Sidebar from "@/components/crusade/lab-3/Sidebar";
 import AddUnitModal from "@/components/crusade/lab-3/AddUnitModal";
 import SearchUnitModal from "@/components/crusade/lab-3/SearchUnitModal";
 import ConfirmDialog from "@/components/general/ConfirmDialog";
-import type { Unit } from "@/components/crusade/lab-3/data";
+import { sheet_unit_to_unit, type Unit } from "@/components/crusade/lab-3/data";
 import { styles } from "@/components/crusade/lab-3/styles";
 import { useCustomUnits } from "@/components/crusade/lab-3/hooks/use-custom-units";
 import { useDeletedUnits } from "@/components/crusade/lab-3/hooks/use-deleted-units";
@@ -129,8 +129,8 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
       <SearchUnitModal
         open={searching_unit}
         on_close={() => set_searching_unit(false)}
-        on_submit={() => {
-          // TODO: map the chosen SheetUnit to a Unit and add_unit() it.
+        on_submit={(unit) => {
+          add_unit(sheet_unit_to_unit(unit));
           set_searching_unit(false);
         }}
       />

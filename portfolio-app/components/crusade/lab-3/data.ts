@@ -183,3 +183,22 @@ export type SheetUnit = {
   save_invul: string | null;
   wounds: string;
 };
+
+function sheet_number(value: string) {
+  const parsed = parseInt(value, 10);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+export function sheet_unit_to_unit(unit: SheetUnit): Omit<Unit, "id"> {
+  return {
+    name: unit.name,
+    movement: sheet_number(unit.movement),
+    toughness: sheet_number(unit.toughness),
+    save: sheet_number(unit.save),
+    save_invul: unit.save_invul === null ? null : sheet_number(unit.save_invul),
+    wounds: sheet_number(unit.wounds),
+    composition: [],
+    leader: null,
+    keywords: [],
+  };
+}
