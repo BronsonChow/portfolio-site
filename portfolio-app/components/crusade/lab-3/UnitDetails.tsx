@@ -58,16 +58,21 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
     });
   }
 
-  if (unit.composition.length > 0) {
+  const composition_desc = unit.composition_desc ?? [];
+  if (unit.composition.length > 0 || composition_desc.length > 0) {
     sections.push({
       key: "composition",
       content: (
         <>
           <h4 className={styles.details_heading}>Unit Composition</h4>
           <ul className={styles.details_list}>
-            {unit.composition.map((c) => (
-              <li key={c.models}>
-                {c.models} {c.models === 1 ? "model" : "models"} = {c.supply_limit} supply limit
+            {composition_desc.map((line, i) => (
+              <li key={`${i}-${line}`}>{line}</li>
+            ))}
+            {unit.composition.map((c, i) => (
+              <li key={i}>
+                {c.desc ?? `${c.models} ${c.models === 1 ? "model" : "models"}`} = {c.add_on && "+"}
+                {c.supply_limit} supply limit
               </li>
             ))}
           </ul>

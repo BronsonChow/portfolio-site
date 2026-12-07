@@ -1,18 +1,5 @@
 import type { Abilities, SheetAbilities, UnitAbility } from "@/components/crusade/lab-3/data";
-import { define_sheet, SheetQueryError } from "@/app/api/csc-436/lab-3/_sheets/google-sheets";
-
-function html_to_text(html: string) {
-  return html
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<li[^>]*>/gi, "\n• ")
-    .replace(/<\/?(div|ul)[^>]*>/gi, "\n")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/[ \t]*\n[ \t]*/g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .replace(/\n+• /g, "\n• ")
-    .trim();
-}
+import { define_sheet, html_to_text, SheetQueryError } from "@/app/api/csc-436/lab-3/_sheets/google-sheets";
 
 export const abilities = define_sheet({
   ranges: {

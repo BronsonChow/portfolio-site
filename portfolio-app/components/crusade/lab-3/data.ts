@@ -11,7 +11,14 @@ export type Weapon = {
 
 export type Note = { desc: string };
 export type UnitAbility = { name: string; desc: string };
-export type Composition = { models: number; supply_limit: number };
+export type Composition = {
+  models: number;
+  supply_limit: number;
+  // The sheet's wording when "N models" isn't enough, e.g. "1 Spanner and 4 Burna Boyz" or "Attack Bike".
+  desc?: string;
+  // An optional extra on top of another option (shown as "+55").
+  add_on?: boolean;
+};
 
 export type Abilities = {
   core: string[];
@@ -28,6 +35,8 @@ export type Unit = {
   save_invul: number | null;
   wounds: number;
   composition: Composition[];
+  // The sheet's composition lines (e.g. "1 Boss Nob", "9-19 Boyz") for units added from Search And Add.
+  composition_desc?: string[];
   leader: string[] | null;
   orders?: number;
   orders_desc?: string;
@@ -45,7 +54,7 @@ export function is_weapon(entry: Weapon | Note): entry is Weapon {
 export const sample_units: Unit[] = [
   {
     id: 2607,
-    name: "Cadian Castellan",
+    name: "Cadian Castellan (sample)",
     movement: 6,
     toughness: 3,
     save: 5,
@@ -166,7 +175,7 @@ export const sample_units: Unit[] = [
   },
   {
     id: 8002,
-    name: "Average guy",
+    name: "Average guy (sample)",
     movement: 2,
     toughness: 1,
     save: 6,
@@ -192,6 +201,10 @@ export type SheetAbilities = {
 export type SheetUnitDetails = SheetAbilities & {
   wargear: Weapon[];
   leader: string[];
+  composition: string[];
+  supply_limits: Composition[];
+  keywords: string[];
+  detachment_abilities: string[];
 };
 
 export type SheetUnit = {
@@ -210,7 +223,8 @@ function sheet_number(value: string) {
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
-export function sheet_unit_to_unit(unit: SheetUnit, { wargear, abilities, orders, leader }: SheetUnitDetails): Omit<Unit, "id"> {
+export function sheet_unit_to_unit(unit: SheetUnit, details: SheetUnitDetails): Omit<Unit, "id"> {
+  const { wargear, abilities, orders, leader, composition, supply_limits, keywords, detachment_abilities } = details;
   return {
     name: unit.name,
     movement: sheet_number(unit.movement),
@@ -218,11 +232,13 @@ export function sheet_unit_to_unit(unit: SheetUnit, { wargear, abilities, orders
     save: sheet_number(unit.save),
     save_invul: unit.save_invul === null ? null : sheet_number(unit.save_invul),
     wounds: sheet_number(unit.wounds),
-    composition: [],
+    composition: supply_limits,
+    ...(composition.length > 0 && { composition_desc: composition }),
     leader,
     ...(orders && { orders_desc: orders }),
-    keywords: [],
+    keywords,
     wargear,
     abilities: abilities ?? undefined,
+    det_abilities: detachment_abilities.length > 0 ? detachment_abilities : null,
   };
 }

@@ -38,6 +38,27 @@ export function define_sheet(sheet: SingleRangeSheet<unknown> | MultiRangeSheet<
   };
 }
 
+// The sheet's text is HTML; keep only the text, with line breaks and list bullets.
+export function html_to_text(html: string) {
+  return html
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<li[^>]*>/gi, "\n• ")
+    .replace(/<\/?(div|ul)[^>]*>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/[ \t]*\n[ \t]*/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/\n+• /g, "\n• ")
+    .trim();
+}
+
+// For sheets cached as { [datasheet_id]: list }: the list for this request's ?datasheet_id=, or [] if it has none.
+export function select_by_datasheet<T>(by_datasheet: Record<string, T[]>, params: URLSearchParams): T[] {
+  const datasheet_id = params.get("datasheet_id");
+  if (!datasheet_id) throw new SheetQueryError("datasheet_id query parameter is required");
+  return Object.hasOwn(by_datasheet, datasheet_id) ? by_datasheet[datasheet_id] : [];
+}
+
 export function sheet_config() {
   const spreadsheet_id = process.env.sheetID_GoogleSheet;
   if (!spreadsheet_id) throw new SheetConfigError("sheetID_GoogleSheet environment variable is not set");

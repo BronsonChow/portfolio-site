@@ -4,7 +4,7 @@ import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type Sub
 import Fuse from "fuse.js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
-import type { SheetAbilities, SheetUnit, SheetUnitDetails, Weapon } from "@/components/crusade/lab-3/data";
+import type { Composition, SheetAbilities, SheetUnit, SheetUnitDetails, Weapon } from "@/components/crusade/lab-3/data";
 import { modal_styles, search_unit_modal_styles, stat_columns, styles as sheet_styles } from "@/components/crusade/lab-3/styles";
 
 const styles = { ...modal_styles, ...search_unit_modal_styles };
@@ -85,12 +85,16 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
     };
 
     try {
-      const [wargear, { abilities, orders }, leader] = await Promise.all([
+      const [wargear, { abilities, orders }, leader, composition, supply_limits, keywords, detachment_abilities] = await Promise.all([
         fetch_details<Weapon[]>("wargear"),
         fetch_details<SheetAbilities>("abilities"),
         fetch_details<string[]>("leader"),
+        fetch_details<string[]>("composition"),
+        fetch_details<Composition[]>("supply_limits"),
+        fetch_details<string[]>("keywords"),
+        fetch_details<string[]>("detachment_abilities"),
       ]);
-      on_submit(selected, { wargear, abilities, orders, leader });
+      on_submit(selected, { wargear, abilities, orders, leader, composition, supply_limits, keywords, detachment_abilities });
     } catch {
       if (!controller.signal.aborted) set_add_error(true);
     } finally {
