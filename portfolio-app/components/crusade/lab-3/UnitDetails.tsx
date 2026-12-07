@@ -11,6 +11,7 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
   const core = unit.abilities?.core ?? [];
   const faction = unit.abilities?.faction ?? null;
   const unit_abilities = unit.abilities?.unit ?? [];
+  const det_abilities = unit.det_abilities ?? [];
   const leader = unit.leader ?? [];
 
   const sections: { key: string; content: ReactNode }[] = [];
@@ -34,6 +35,22 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
             )}
             {unit_abilities.map((a) => (
               <li key={a.name}><span className={styles.ability_label}>{a.name}:</span> {a.desc}</li>
+            ))}
+          </ul>
+        </>
+      ),
+    });
+  }
+
+  if (det_abilities.length > 0) {
+    sections.push({
+      key: "det_abilities",
+      content: (
+        <>
+          <h4 className={styles.details_heading}>Detachment Abilities</h4>
+          <ul className={styles.details_list}>
+            {det_abilities.map((name) => (
+              <li key={name}>{name}</li>
             ))}
           </ul>
         </>

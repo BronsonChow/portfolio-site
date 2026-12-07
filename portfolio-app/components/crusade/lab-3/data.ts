@@ -34,6 +34,7 @@ export type Unit = {
   notes?: string;
   wargear?: (Weapon | Note)[];
   abilities?: Abilities;
+  det_abilities?: string[] | null;
 };
 
 export function is_weapon(entry: Weapon | Note): entry is Weapon {
@@ -153,6 +154,14 @@ export const sample_units: Unit[] = [
         { name: "Get Back in the Fight", desc: "While this model is leading a unit, that unit is eligible to shoot in a turn in which it Fell Back." },
       ],
     },
+    det_abilities: [
+      "Only the Best",
+      "Artillery Support",
+      "Armoured Fist",
+      "Ruthless Discipline",
+      "Squadron Command",
+      "Get Down!",
+    ],
   },
   {
     id: 8002,
