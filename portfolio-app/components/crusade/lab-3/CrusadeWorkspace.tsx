@@ -129,8 +129,8 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
       <SearchUnitModal
         open={searching_unit}
         on_close={() => set_searching_unit(false)}
-        on_submit={(unit) => {
-          add_unit(sheet_unit_to_unit(unit));
+        on_submit={(unit, wargear) => {
+          add_unit(sheet_unit_to_unit(unit, wargear));
           set_searching_unit(false);
         }}
       />

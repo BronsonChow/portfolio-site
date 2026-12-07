@@ -3,9 +3,9 @@ import { styles, weapon_columns } from "@/components/crusade/lab-3/styles";
 
 function format_weapon(w: Weapon) {
   return [
-    w.range === "Melee" ? "Melee" : `${w.range}"`,
+    w.range === null ? "N/A" : w.range === "Melee" ? "Melee" : `${w.range}"`,
     `${w.attacks}`,
-    `${w.skill}+`,
+    w.skill === null ? "N/A" : `${w.skill}+`,
     `${w.strength}`,
     `${-Math.abs(w.armor_pen)}`,
     `${w.damage}`,
@@ -38,8 +38,8 @@ export default function Wargear({ unit, weapons, notes }: WargearProps) {
               </tr>
             </thead>
             <tbody>
-              {weapons.map((w) => (
-                <tr key={w.name}>
+              {weapons.map((w, row) => (
+                <tr key={`${row}-${w.name}`}>
                   <th scope="row" className={styles.td_name}>
                     {w.name} {w.abilities && w.abilities.length > 0 && (
                       <span className={styles.weapon_abilities}>[{w.abilities.join(", ")}]</span>

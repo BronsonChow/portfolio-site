@@ -1,10 +1,10 @@
 export type Weapon = {
   name: string;
   abilities: string[] | null;
-  range: number | "Melee";
+  range: number | "Melee" | null;
   attacks: number | string;
-  skill: number;
-  strength: number;
+  skill: number | null;
+  strength: number | string;
   armor_pen: number;
   damage: number | string;
 };
@@ -176,6 +176,7 @@ export const sample_units: Unit[] = [
 
 export type SheetUnit = {
   key: string;
+  datasheet_id: string;
   name: string;
   movement: string;
   toughness: string;
@@ -189,7 +190,7 @@ function sheet_number(value: string) {
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
-export function sheet_unit_to_unit(unit: SheetUnit): Omit<Unit, "id"> {
+export function sheet_unit_to_unit(unit: SheetUnit, wargear: Weapon[]): Omit<Unit, "id"> {
   return {
     name: unit.name,
     movement: sheet_number(unit.movement),
@@ -200,5 +201,6 @@ export function sheet_unit_to_unit(unit: SheetUnit): Omit<Unit, "id"> {
     composition: [],
     leader: null,
     keywords: [],
+    wargear,
   };
 }

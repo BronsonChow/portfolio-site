@@ -4,7 +4,7 @@ import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type Sub
 import Fuse from "fuse.js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
-import type { SheetUnit } from "@/components/crusade/lab-3/data";
+import type { SheetUnit, Weapon } from "@/components/crusade/lab-3/data";
 import { modal_styles, search_unit_modal_styles, stat_columns, styles as sheet_styles } from "@/components/crusade/lab-3/styles";
 
 const styles = { ...modal_styles, ...search_unit_modal_styles };
@@ -18,7 +18,7 @@ const MAX_RESULTS = 25;
 type SearchUnitModalProps = {
   open: boolean;
   on_close: () => void;
-  on_submit: (unit: SheetUnit) => void;
+  on_submit: (unit: SheetUnit, wargear: Weapon[]) => void;
 };
 
 export default function SearchUnitModal({ open, on_close, on_submit }: SearchUnitModalProps) {
@@ -30,6 +30,9 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
   const [load_error, set_load_error] = useState(false);
   const [query, set_query] = useState("");
   const [selected_key, set_selected_key] = useState<string | null>(null);
+  const [adding, set_adding] = useState(false);
+  const [add_error, set_add_error] = useState(false);
+  const add_request = useRef<AbortController | null>(null);
   const deferred_query = useDeferredValue(query.trim());
 
   useEffect(() => {
@@ -63,18 +66,44 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
 
   const selected = results.find((unit) => unit.key === selected_key) ?? null;
 
-  const submit = (event: SubmitEvent<HTMLFormElement>) => {
+  const submit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (selected) on_submit(selected);
+    if (!selected || adding) return;
+
+    const controller = new AbortController();
+    add_request.current = controller;
+    set_adding(true);
+    set_add_error(false);
+
+    try {
+      const response = await fetch(
+        `/api/csc-436/lab-3/wargear?datasheet_id=${encodeURIComponent(selected.datasheet_id)}`,
+        { signal: controller.signal },
+      );
+      if (!response.ok) throw new Error(`Wargear request failed: ${response.status}`);
+      const wargear: Weapon[] = await response.json();
+      on_submit(selected, wargear);
+    } catch {
+      if (!controller.signal.aborted) set_add_error(true);
+    } finally {
+      if (add_request.current === controller) {
+        add_request.current = null;
+        set_adding(false);
+      }
+    }
   };
 
   const status = load_error
     ? "Couldn't load units. Close and try again."
     : !units
       ? "Loading units..."
-      : deferred_query && results.length === 0
-        ? "No matching units."
-        : null;
+      : add_error
+        ? "Couldn't load this unit's wargear. Try again."
+        : adding
+          ? `Adding ${selected?.name ?? "unit"}...`
+          : deferred_query && results.length === 0
+            ? "No matching units."
+            : null;
 
   return (
     <dialog
@@ -84,6 +113,10 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
       onClose={(event) => {
         if (event.target !== event.currentTarget) return;
         form_ref.current?.reset();
+        add_request.current?.abort();
+        add_request.current = null;
+        set_adding(false);
+        set_add_error(false);
         set_query("");
         set_selected_key(null);
         set_load_error(false);
@@ -163,7 +196,7 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
         </div>
 
         <div className={styles.footer}>
-          <button type="submit" className={styles.submit} disabled={!selected}>
+          <button type="submit" className={styles.submit} disabled={!selected || adding}>
             Submit
           </button>
         </div>
