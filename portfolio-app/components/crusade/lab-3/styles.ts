@@ -93,7 +93,11 @@ export const search_unit_modal_styles = {
   submit: `${modal_styles.submit} disabled:cursor-not-allowed disabled:opacity-60`,
   sr_only: "sr-only",
 
-  status: "mt-modal-padding p-cell-padding text-muted-foreground",
+  status: "mt-modal-padding flex flex-wrap items-center gap-x-modal-padding gap-y-cell-padding p-cell-padding",
+  status_info: "text-muted-foreground",
+  status_error: "text-delete",
+  status_icon: "shrink-0",
+  retry_button: `${modal_styles.submit} inline-flex items-center gap-cell-padding`,
   results: "mt-modal-padding border-sheet bg-navbar",
   result: "cursor-pointer transition-colors hover:bg-accent has-checked:bg-accent has-checked:text-accent-foreground has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ring",
 };

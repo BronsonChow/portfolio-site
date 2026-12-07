@@ -3,11 +3,25 @@
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type SubmitEvent } from "react";
 import Fuse from "fuse.js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faRotateRight, faSpinner, faXmark } from "@fortawesome/free-solid-svg-icons";
 import type { Composition, SheetAbilities, SheetUnit, SheetUnitDetails, Weapon } from "@/components/crusade/lab-3/data";
 import { modal_styles, search_unit_modal_styles, stat_columns, styles as sheet_styles } from "@/components/crusade/lab-3/styles";
+import { useFetch } from "@/components/crusade/lab-3/hooks/use-fetch";
 
 const styles = { ...modal_styles, ...search_unit_modal_styles };
+
+const API = "/api/csc-436/lab-3";
+
+function is_broken(target: "units" | "details") {
+  const value = new URLSearchParams(window.location.search).get("broken");
+  return value === target || (target === "units" && value === "");
+}
+
+type Status = {
+  kind: "loading" | "error" | "info";
+  text: string;
+  retry?: "units" | "details";
+};
 
 function format_stats(unit: SheetUnit) {
   return [unit.movement, unit.toughness, unit.save, unit.save_invul ?? "-", unit.wounds];
@@ -25,9 +39,8 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
   const dialog_ref = useRef<HTMLDialogElement>(null);
   const form_ref = useRef<HTMLFormElement>(null);
   const title_id = useId();
-
-  const [units, set_units] = useState<SheetUnit[] | null>(null);
-  const [load_error, set_load_error] = useState(false);
+  const units_url = open ? `${API}/${is_broken("units") ? "broken" : "units"}` : null;
+  const { data: units, loading: units_loading, error: units_error, retry: retry_units } = useFetch<SheetUnit[]>(units_url);
   const [query, set_query] = useState("");
   const [selected_key, set_selected_key] = useState<string | null>(null);
   const [adding, set_adding] = useState(false);
@@ -41,18 +54,6 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
   }, [open]);
-
-  useEffect(() => {
-    if (!open || units || load_error) return;
-    let cancelled = false;
-    fetch("/api/csc-436/lab-3/units")
-      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
-      .then((data: SheetUnit[]) => !cancelled && set_units(data))
-      .catch(() => !cancelled && set_load_error(true));
-    return () => {
-      cancelled = true;
-    };
-  }, [open, units, load_error]);
 
   const fuse = useMemo(
     () => units && new Fuse(units, { keys: ["name"], threshold: 0.3, ignoreLocation: true }),
@@ -75,9 +76,10 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
     set_adding(true);
     set_add_error(false);
 
+    const broken = is_broken("details");
     const fetch_details = async <T,>(sheet: string): Promise<T> => {
       const response = await fetch(
-        `/api/csc-436/lab-3/${sheet}?datasheet_id=${encodeURIComponent(selected.datasheet_id)}`,
+        `${API}/${broken ? "broken" : sheet}?datasheet_id=${encodeURIComponent(selected.datasheet_id)}`,
         { signal: controller.signal },
       );
       if (!response.ok) throw new Error(`${sheet} request failed: ${response.status}`);
@@ -105,16 +107,16 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
     }
   };
 
-  const status = load_error
-    ? "Couldn't load units. Close and try again."
-    : !units
-      ? "Loading units..."
+  const status: Status | null = units_error
+    ? { kind: "error", text: "Couldn't load the unit list from Google Sheets.", retry: "units" }
+    : units_loading || !units
+      ? { kind: "loading", text: "Loading units..." }
       : add_error
-        ? "Couldn't load this unit's details. Try again."
+        ? { kind: "error", text: `Couldn't load ${selected?.name ?? "this unit"}'s details.`, retry: "details" }
         : adding
-          ? `Adding ${selected?.name ?? "unit"}...`
+          ? { kind: "loading", text: `Adding ${selected?.name ?? "unit"}...` }
           : deferred_query && results.length === 0
-            ? "No matching units."
+            ? { kind: "info", text: "No matching units." }
             : null;
 
   return (
@@ -127,11 +129,13 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
         form_ref.current?.reset();
         add_request.current?.abort();
         add_request.current = null;
+        
         set_adding(false);
         set_add_error(false);
         set_query("");
         set_selected_key(null);
-        set_load_error(false);
+
+        if (units_error) retry_units();
         on_close();
       }}
     >
@@ -165,9 +169,22 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
           />
 
           {status && (
-            <p className={styles.status} role="status">
-              {status}
-            </p>
+            <div
+              className={`${styles.status} ${status.kind === "error" ? styles.status_error : styles.status_info}`}
+              role={status.kind === "error" ? "alert" : "status"}
+            >
+              {status.kind === "loading" && (
+                <FontAwesomeIcon icon={faSpinner} spin className={styles.status_icon} aria-hidden />
+              )}
+              <span>{status.text}</span>
+              {status.retry && (
+                <button type="button" className={styles.retry_button} onClick={() => (status.retry === "units" ? retry_units() : form_ref.current?.requestSubmit())}
+                >
+                  <FontAwesomeIcon icon={faRotateRight} className={styles.status_icon} aria-hidden />
+                  Retry
+                </button>
+              )}
+            </div>
           )}
 
           {results.length > 0 && (
