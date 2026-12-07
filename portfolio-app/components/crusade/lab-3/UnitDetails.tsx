@@ -76,32 +76,33 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
     });
   }
 
-  const can_lead = leader.length > 0 && (
-    <div>
-      <h4 className={styles.details_heading}>Leader: can lead</h4>
-      <ul className={styles.details_list}>
-        {leader.map((name) => (
-          <li key={name}>{name}</li>
-        ))}
-      </ul>
-    </div>
-  );
-  const orders = unit.orders !== undefined && unit.orders > 0 && (
-    <div className={can_lead ? styles.split_right : undefined}>
-      <h4 className={styles.details_heading}>Orders</h4>
-      <p className={styles.details_body}>
-        This officer can issue {unit.orders} {unit.orders === 1 ? "order" : "orders"} to regiment units.
-      </p>
-    </div>
-  );
-
-  if (can_lead || orders) {
+  const orders = unit.orders ?? 0;
+  if (unit.leader != null || orders > 0 || unit.orders_desc) {
     sections.push({
       key: "leader",
       content: (
-        <div className={can_lead && orders ? styles.split : undefined}>
-          {can_lead}
-          {orders}
+        <div className={styles.split}>
+          <div>
+            <h4 className={styles.details_heading}>Leader: can lead</h4>
+            {leader.length > 0 ? (
+              <ul className={styles.details_list}>
+                {leader.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className={styles.details_body}>None</p>
+            )}
+          </div>
+          <div className={styles.split_right}>
+            <h4 className={styles.details_heading}>Orders</h4>
+            <p className={`${styles.details_body} ${styles.ability_item}`}>
+              {unit.orders_desc ??
+                (orders > 0
+                  ? `This officer can issue ${orders} ${orders === 1 ? "order" : "orders"} to regiment units.`
+                  : "None")}
+            </p>
+          </div>
         </div>
       ),
     });

@@ -30,6 +30,7 @@ export type Unit = {
   composition: Composition[];
   leader: string[] | null;
   orders?: number;
+  orders_desc?: string;
   keywords: string[];
   notes?: string;
   wargear?: (Weapon | Note)[];
@@ -183,6 +184,16 @@ export const sample_units: Unit[] = [
   },
 ];
 
+export type SheetAbilities = {
+  abilities: Abilities | null;
+  orders: string | null;
+};
+
+export type SheetUnitDetails = SheetAbilities & {
+  wargear: Weapon[];
+  leader: string[];
+};
+
 export type SheetUnit = {
   key: string;
   datasheet_id: string;
@@ -199,7 +210,7 @@ function sheet_number(value: string) {
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
-export function sheet_unit_to_unit(unit: SheetUnit, wargear: Weapon[], abilities: Abilities | null): Omit<Unit, "id"> {
+export function sheet_unit_to_unit(unit: SheetUnit, { wargear, abilities, orders, leader }: SheetUnitDetails): Omit<Unit, "id"> {
   return {
     name: unit.name,
     movement: sheet_number(unit.movement),
@@ -208,7 +219,8 @@ export function sheet_unit_to_unit(unit: SheetUnit, wargear: Weapon[], abilities
     save_invul: unit.save_invul === null ? null : sheet_number(unit.save_invul),
     wounds: sheet_number(unit.wounds),
     composition: [],
-    leader: null,
+    leader,
+    ...(orders && { orders_desc: orders }),
     keywords: [],
     wargear,
     abilities: abilities ?? undefined,

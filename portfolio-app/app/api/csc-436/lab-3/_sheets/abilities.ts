@@ -1,4 +1,4 @@
-import type { Abilities, UnitAbility } from "@/components/crusade/lab-3/data";
+import type { Abilities, SheetAbilities, UnitAbility } from "@/components/crusade/lab-3/data";
 import { define_sheet, SheetQueryError } from "@/app/api/csc-436/lab-3/_sheets/google-sheets";
 
 function html_to_text(html: string) {
@@ -27,6 +27,7 @@ export const abilities = define_sheet({
 
     const by_datasheet: Record<string, Abilities> = {};
     const factions: Record<string, string[]> = {};
+    const orders: Record<string, string[]> = {};
 
     for (const [datasheet_id, , ability_id, , name, description, type, parameter] of links) {
       if (!datasheet_id) continue;
@@ -40,6 +41,8 @@ export const abilities = define_sheet({
         } else {
           entry.core.push(parameter ? `${ability_name} ${parameter}` : ability_name);
         }
+      } else if (name?.trim().toUpperCase() === "ORDERS") {
+        (orders[datasheet_id] ??= []).push(html_to_text(description ?? ""));
       } else if (name?.trim()) {
         const ability: UnitAbility = { name: name.trim(), desc: html_to_text(description ?? "") };
         entry.unit.push(ability);
@@ -50,11 +53,14 @@ export const abilities = define_sheet({
       by_datasheet[datasheet_id].faction = list.join(", ");
     }
 
-    return by_datasheet;
+    return { by_datasheet, orders };
   },
-  select(by_datasheet, params) {
+  select({ by_datasheet, orders }, params): SheetAbilities {
     const datasheet_id = params.get("datasheet_id");
     if (!datasheet_id) throw new SheetQueryError("datasheet_id query parameter is required");
-    return Object.hasOwn(by_datasheet, datasheet_id) ? by_datasheet[datasheet_id] : null;
+    return {
+      abilities: Object.hasOwn(by_datasheet, datasheet_id) ? by_datasheet[datasheet_id] : null,
+      orders: Object.hasOwn(orders, datasheet_id) ? orders[datasheet_id].join("\n") : null,
+    };
   },
 });
