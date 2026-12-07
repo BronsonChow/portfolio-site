@@ -34,7 +34,7 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
               <li><span className={styles.ability_label}>Faction:</span> {faction}</li>
             )}
             {unit_abilities.map((a) => (
-              <li key={a.name}><span className={styles.ability_label}>{a.name}:</span> {a.desc}</li>
+              <li key={a.name} className={styles.ability_item}><span className={styles.ability_label}>{a.name}:</span> {a.desc}</li>
             ))}
           </ul>
         </>

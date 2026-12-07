@@ -199,7 +199,7 @@ function sheet_number(value: string) {
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
-export function sheet_unit_to_unit(unit: SheetUnit, wargear: Weapon[]): Omit<Unit, "id"> {
+export function sheet_unit_to_unit(unit: SheetUnit, wargear: Weapon[], abilities: Abilities | null): Omit<Unit, "id"> {
   return {
     name: unit.name,
     movement: sheet_number(unit.movement),
@@ -211,5 +211,6 @@ export function sheet_unit_to_unit(unit: SheetUnit, wargear: Weapon[]): Omit<Uni
     leader: null,
     keywords: [],
     wargear,
+    abilities: abilities ?? undefined,
   };
 }

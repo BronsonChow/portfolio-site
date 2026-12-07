@@ -4,7 +4,7 @@ import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type Sub
 import Fuse from "fuse.js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
-import type { SheetUnit, Weapon } from "@/components/crusade/lab-3/data";
+import type { Abilities, SheetUnit, Weapon } from "@/components/crusade/lab-3/data";
 import { modal_styles, search_unit_modal_styles, stat_columns, styles as sheet_styles } from "@/components/crusade/lab-3/styles";
 
 const styles = { ...modal_styles, ...search_unit_modal_styles };
@@ -18,7 +18,7 @@ const MAX_RESULTS = 25;
 type SearchUnitModalProps = {
   open: boolean;
   on_close: () => void;
-  on_submit: (unit: SheetUnit, wargear: Weapon[]) => void;
+  on_submit: (unit: SheetUnit, wargear: Weapon[], abilities: Abilities | null) => void;
 };
 
 export default function SearchUnitModal({ open, on_close, on_submit }: SearchUnitModalProps) {
@@ -75,14 +75,21 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
     set_adding(true);
     set_add_error(false);
 
-    try {
+    const fetch_details = async <T,>(sheet: string): Promise<T> => {
       const response = await fetch(
-        `/api/csc-436/lab-3/wargear?datasheet_id=${encodeURIComponent(selected.datasheet_id)}`,
+        `/api/csc-436/lab-3/${sheet}?datasheet_id=${encodeURIComponent(selected.datasheet_id)}`,
         { signal: controller.signal },
       );
-      if (!response.ok) throw new Error(`Wargear request failed: ${response.status}`);
-      const wargear: Weapon[] = await response.json();
-      on_submit(selected, wargear);
+      if (!response.ok) throw new Error(`${sheet} request failed: ${response.status}`);
+      return response.json();
+    };
+
+    try {
+      const [wargear, abilities] = await Promise.all([
+        fetch_details<Weapon[]>("wargear"),
+        fetch_details<Abilities | null>("abilities"),
+      ]);
+      on_submit(selected, wargear, abilities);
     } catch {
       if (!controller.signal.aborted) set_add_error(true);
     } finally {
@@ -98,7 +105,7 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
     : !units
       ? "Loading units..."
       : add_error
-        ? "Couldn't load this unit's wargear. Try again."
+        ? "Couldn't load this unit's details. Try again."
         : adding
           ? `Adding ${selected?.name ?? "unit"}...`
           : deferred_query && results.length === 0

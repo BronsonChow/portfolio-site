@@ -1,6 +1,6 @@
 import { connection, type NextRequest } from "next/server";
 import { cacheLife } from "next/cache";
-import { error_response, fetch_range, sheet_config } from "@/app/api/csc-436/lab-3/_sheets/google-sheets";
+import { error_response, fetch_ranges, sheet_config } from "@/app/api/csc-436/lab-3/_sheets/google-sheets";
 import { find_sheet } from "@/app/api/csc-436/lab-3/_sheets/registry";
 
 async function get_sheet_data(name: string, spreadsheet_id: string, api_key: string) {
@@ -9,7 +9,7 @@ async function get_sheet_data(name: string, spreadsheet_id: string, api_key: str
 
   const sheet = find_sheet(name);
   if (!sheet) throw new Error(`Unknown sheet: ${name}`);
-  return sheet.parse(await fetch_range(spreadsheet_id, api_key, sheet.range));
+  return sheet.parse(await fetch_ranges(spreadsheet_id, api_key, sheet.ranges));
 }
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ sheet: string }> }) {

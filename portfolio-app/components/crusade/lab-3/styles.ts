@@ -49,6 +49,7 @@ export const styles = {
   details_body: "px-details-padding pb-details-padding font-details text-details noto-details-text",
   
   label: "noto-details-label",
+  ability_item: "whitespace-pre-line",
   ability_label: "noto-details-label text-ability-label-foreground",
   split: "grid grid-cols-2",
   split_right: "border-cell-l",
