@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDumpster } from "@fortawesome/free-solid-svg-icons";
 import CrusadeSheet from "@/components/crusade/lab-5/CrusadeSheet";
@@ -9,10 +9,9 @@ import AddUnitModal from "@/components/crusade/lab-5/AddUnitModal";
 import SearchUnitModal from "@/components/crusade/lab-5/SearchUnitModal";
 import AddFromListModal from "@/components/crusade/lab-5/AddFromListModal";
 import ConfirmDialog from "@/components/general/ConfirmDialog";
-import { sheet_unit_to_unit, type Unit } from "@/components/crusade/lab-5/data";
+import { sheet_unit_to_unit } from "@/components/crusade/lab-5/data";
 import { styles } from "@/components/crusade/lab-5/styles";
 import { useCustomUnits } from "@/components/crusade/lab-5/hooks/use-custom-units";
-import { useDeletedUnits } from "@/components/crusade/lab-5/hooks/use-deleted-units";
 
 const EMPTY_IDS: ReadonlySet<number> = new Set();
 
@@ -27,13 +26,8 @@ function toggled(ids: ReadonlySet<number>, id: number) {
   return next;
 }
 
-export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[] }) {
-  const { custom_units, add_unit, add_units, remove_units, remove_all } = useCustomUnits();
-  const { deleted_ids, delete_units } = useDeletedUnits();
-  const units = useMemo(
-    () => [...sample_units.filter((unit) => !deleted_ids.has(unit.id)), ...custom_units],
-    [sample_units, deleted_ids, custom_units],
-  );
+export default function CrusadeWorkspace() {
+  const { custom_units: units, add_unit, add_units, remove_units, remove_all } = useCustomUnits();
   const [hidden_ids, set_hidden_ids] = useState<ReadonlySet<number>>(EMPTY_IDS);
   const [adding_unit, set_adding_unit] = useState(false);
   const [searching_unit, set_searching_unit] = useState(false);
@@ -60,16 +54,13 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
 
   const delete_selected = () => {
     const ids = new Set(selected_units.map((unit) => unit.id));
-    const sample_ids = new Set(sample_units.map((unit) => unit.id));
-    delete_units([...ids].filter((id) => sample_ids.has(id)));
-    remove_units([...ids].filter((id) => !sample_ids.has(id)));
+    remove_units(ids);
     set_hidden_ids((current) => without(current, ids));
     set_confirming_delete_selected(false);
     exit_delete_mode();
   };
 
   const delete_all = () => {
-    delete_units(sample_units.map((unit) => unit.id));
     remove_all();
     set_hidden_ids(EMPTY_IDS);
     set_confirming_delete_all(false);
