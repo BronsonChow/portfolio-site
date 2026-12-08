@@ -15,6 +15,10 @@ export function checkId(req, res, next) {
 // GET /api/units?name=gun&sort=wounds&order=desc&limit=5&offset=0
 // Every query value arrives as text, so each one is checked and turned into
 // the right type here. Anything wrong is a 400, never silently ignored.
+function queryProblem(query, allowed) {
+  const unknown = Object.keys(query).filter((key) => !allowed.includes(key));
+  if (unknown.length > 0) {
+    const takes = allowed.length > 0 ? `Allowed: ${allowed.join(", ")}` : "This path takes none";
     return `Unknown query parameter(s): ${unknown.join(", ")}. ${takes}`;
   }
   for (const [key, value] of Object.entries(query)) {
