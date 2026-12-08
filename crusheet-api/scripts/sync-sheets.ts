@@ -112,6 +112,19 @@ async function checkColumns(db: SupabaseClient, { tab, table, columns }: Prepare
         "Update db/sheets-schema.sql, run it, then regenerate types/database.types.ts.",
     );
   }
+
+  const { data, error: readError } = await db.from(table).select("*").limit(1);
+  if (readError) throw new Error(`${table}: reading a row to check its columns failed: ${readError.message}`);
+  if (data.length === 0) return;
+
+  const missing = Object.keys(data[0]).filter((column) => column !== "sheet_row" && !columns.includes(column));
+  if (missing.length > 0) {
+    throw new Error(
+      `${tab}: the ${table} table has ${missing.map((column) => `"${column}"`).join(", ")} but the sheet has no such header, ` +
+        "so those values would never update. Put the header back, or drop the column " +
+        `(alter table public.${table} drop column ...), update db/sheets-schema.sql, then regenerate types/database.types.ts.`,
+    );
+  }
 }
 
 async function writeTab(db: SupabaseClient, { table, rows, lastRow, blankRows }: PreparedTab) {
