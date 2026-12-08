@@ -45,4 +45,11 @@ export const csc_436: NavItem[] = [
     icon: "",
     disabled: false,
   },
+  {
+    title: "Lab 5",
+    href: "/csc-436/lab-5",
+    description: "Full-Stack Integration",
+    icon: "",
+    disabled: false,
+  },
 ];

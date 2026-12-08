@@ -5,11 +5,13 @@ import { Suspense } from "react";
 import Lab1Page from "../_labs/lab-1-page";
 import Lab2Page from "../_labs/lab-2-page";
 import Lab3Page from "../_labs/lab-3-page";
+import Lab5Page from "../_labs/lab-5-page";
 
 const labs = {
   "lab-1": Lab1Page,
   "lab-2": Lab2Page,
   "lab-3": Lab3Page,
+  "lab-5": Lab5Page,
 };
 
 type LabSlug = keyof typeof labs;
