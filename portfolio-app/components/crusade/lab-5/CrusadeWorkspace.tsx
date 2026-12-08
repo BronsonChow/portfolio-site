@@ -7,6 +7,7 @@ import CrusadeSheet from "@/components/crusade/lab-5/CrusadeSheet";
 import Sidebar from "@/components/crusade/lab-5/Sidebar";
 import AddUnitModal from "@/components/crusade/lab-5/AddUnitModal";
 import SearchUnitModal from "@/components/crusade/lab-5/SearchUnitModal";
+import AddFromListModal from "@/components/crusade/lab-5/AddFromListModal";
 import ConfirmDialog from "@/components/general/ConfirmDialog";
 import { sheet_unit_to_unit, type Unit } from "@/components/crusade/lab-5/data";
 import { styles } from "@/components/crusade/lab-5/styles";
@@ -27,7 +28,7 @@ function toggled(ids: ReadonlySet<number>, id: number) {
 }
 
 export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[] }) {
-  const { custom_units, add_unit, remove_units, remove_all } = useCustomUnits();
+  const { custom_units, add_unit, add_units, remove_units, remove_all } = useCustomUnits();
   const { deleted_ids, delete_units } = useDeletedUnits();
   const units = useMemo(
     () => [...sample_units.filter((unit) => !deleted_ids.has(unit.id)), ...custom_units],
@@ -36,6 +37,7 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
   const [hidden_ids, set_hidden_ids] = useState<ReadonlySet<number>>(EMPTY_IDS);
   const [adding_unit, set_adding_unit] = useState(false);
   const [searching_unit, set_searching_unit] = useState(false);
+  const [adding_from_list, set_adding_from_list] = useState(false);
   const [confirming_delete_all, set_confirming_delete_all] = useState(false);
 
   const [delete_mode, set_delete_mode] = useState(false);
@@ -90,6 +92,7 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
         on_toggle_unit={toggle_unit}
         on_toggle_all={toggle_all}
         on_add_unit={() => set_adding_unit(true)}
+        on_add_from_list={() => set_adding_from_list(true)}
         on_search_unit={() => set_searching_unit(true)}
         on_delete_all={() => set_confirming_delete_all(true)}
         delete_mode={delete_mode}
@@ -132,6 +135,14 @@ export default function CrusadeWorkspace({ units: sample_units }: { units: Unit[
         on_submit={(unit, details) => {
           add_unit(sheet_unit_to_unit(unit, details));
           set_searching_unit(false);
+        }}
+      />
+      <AddFromListModal
+        open={adding_from_list}
+        on_close={() => set_adding_from_list(false)}
+        on_submit={(new_units) => {
+          add_units(new_units);
+          set_adding_from_list(false);
         }}
       />
       <ConfirmDialog

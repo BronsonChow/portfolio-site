@@ -19,12 +19,15 @@ function next_id(units: Unit[]) {
 export function useCustomUnits() {
   const custom_units = useSyncExternalStore(store.subscribe, store.read, () => EMPTY);
 
-  const add_unit = useCallback((unit: Omit<Unit, "id">) => {
+  const add_units = useCallback((new_units: Omit<Unit, "id">[]) => {
     const units = store.read();
-    const created: Unit = { ...unit, id: next_id(units) };
-    store.write([...units, created]);
+    const first_id = next_id(units);
+    const created: Unit[] = new_units.map((unit, i) => ({ ...unit, id: first_id + i }));
+    store.write([...units, ...created]);
     return created;
   }, []);
+
+  const add_unit = useCallback((unit: Omit<Unit, "id">) => add_units([unit])[0], [add_units]);
 
   // Kept for a future "edit unit" feature.
   // const update_unit = useCallback((unit: Unit) => {
@@ -43,5 +46,5 @@ export function useCustomUnits() {
     delete_unit_notes(ids);
   }, []);
 
-  return { custom_units, add_unit, remove_units, remove_all };
+  return { custom_units, add_unit, add_units, remove_units, remove_all };
 }

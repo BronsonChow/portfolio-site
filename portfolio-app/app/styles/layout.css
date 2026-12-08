@@ -100,6 +100,9 @@
   --spacing-search-query-x: var(--spacing-sheet-input-x);
   --spacing-search-query-y: var(--spacing-sheet-input-y);
 
+  /* add from list modal (shares the search unit modal's size) */
+  --spacing-unit-list-input: 2.4rem;
+
   /* confirm dialog (discard changes, delete confirmations) */
   --spacing-confirm-width: 22rem;
   --spacing-confirm-width-mobile: 90%;

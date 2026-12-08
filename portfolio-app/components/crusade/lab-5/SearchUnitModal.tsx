@@ -4,28 +4,18 @@ import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type Sub
 import Fuse from "fuse.js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRotateRight, faSpinner, faXmark } from "@fortawesome/free-solid-svg-icons";
-import type { Composition, SheetAbilities, SheetUnit, SheetUnitDetails, Weapon } from "@/components/crusade/lab-5/data";
+import type { SheetUnit, SheetUnitDetails } from "@/components/crusade/lab-5/data";
 import { modal_styles, search_unit_modal_styles, stat_columns, styles as sheet_styles } from "@/components/crusade/lab-5/styles";
 import { useFetch } from "@/components/crusade/lab-5/hooks/use-fetch";
+import { fetch_unit_details, format_stats, units_url as get_units_url } from "@/components/crusade/lab-5/sheet-api";
 
 const styles = { ...modal_styles, ...search_unit_modal_styles };
-
-const API = "/api/csc-436/lab-3";
-
-function is_broken(target: "units" | "details") {
-  const value = new URLSearchParams(window.location.search).get("broken");
-  return value === target || (target === "units" && value === "");
-}
 
 type Status = {
   kind: "loading" | "error" | "info";
   text: string;
   retry?: "units" | "details";
 };
-
-function format_stats(unit: SheetUnit) {
-  return [unit.movement, unit.toughness, unit.save, unit.save_invul ?? "-", unit.wounds];
-}
 
 const MAX_RESULTS = 25;
 
@@ -39,7 +29,7 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
   const dialog_ref = useRef<HTMLDialogElement>(null);
   const form_ref = useRef<HTMLFormElement>(null);
   const title_id = useId();
-  const units_url = open ? `${API}/${is_broken("units") ? "broken" : "units"}` : null;
+  const units_url = open ? get_units_url() : null;
   const { data: units, loading: units_loading, error: units_error, retry: retry_units } = useFetch<SheetUnit[]>(units_url);
   const [query, set_query] = useState("");
   const [selected_key, set_selected_key] = useState<string | null>(null);
@@ -76,27 +66,8 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
     set_adding(true);
     set_add_error(false);
 
-    const broken = is_broken("details");
-    const fetch_details = async <T,>(sheet: string): Promise<T> => {
-      const response = await fetch(
-        `${API}/${broken ? "broken" : sheet}?datasheet_id=${encodeURIComponent(selected.datasheet_id)}`,
-        { signal: controller.signal },
-      );
-      if (!response.ok) throw new Error(`${sheet} request failed: ${response.status}`);
-      return response.json();
-    };
-
     try {
-      const [wargear, { abilities, orders }, leader, composition, supply_limits, keywords, detachment_abilities] = await Promise.all([
-        fetch_details<Weapon[]>("wargear"),
-        fetch_details<SheetAbilities>("abilities"),
-        fetch_details<string[]>("leader"),
-        fetch_details<string[]>("composition"),
-        fetch_details<Composition[]>("supply_limits"),
-        fetch_details<string[]>("keywords"),
-        fetch_details<string[]>("detachment_abilities"),
-      ]);
-      on_submit(selected, { wargear, abilities, orders, leader, composition, supply_limits, keywords, detachment_abilities });
+      on_submit(selected, await fetch_unit_details(selected, controller.signal));
     } catch {
       if (!controller.signal.aborted) set_add_error(true);
     } finally {

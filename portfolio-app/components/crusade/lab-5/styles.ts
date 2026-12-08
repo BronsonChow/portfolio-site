@@ -102,6 +102,14 @@ export const search_unit_modal_styles = {
   result: "cursor-pointer transition-colors hover:bg-accent has-checked:bg-accent has-checked:text-accent-foreground has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ring",
 };
 
+export const add_from_list_modal_styles = {
+  ...search_unit_modal_styles,
+  input: `${search_unit_modal_styles.input} block min-h-unit-list-input resize-y`,
+  hint: "mb-cell-padding text-muted-foreground",
+  entry: "block text-muted-foreground",
+  unmatched: "text-delete",
+};
+
 export const stat_columns = [
   { label: "M", title: "Movement" },
   { label: "T", title: "Toughness" },

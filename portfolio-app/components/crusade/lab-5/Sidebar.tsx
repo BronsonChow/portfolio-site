@@ -62,8 +62,8 @@ const army_options = { title: "Advanced Army Options", icon: faSliders, enabled:
 
 const add_tab = { title: "Add Units", icon: faPlus, enabled: true };
 const add_one = { title: "Add One Manually", icon: faUserPlus, enabled: true };
+const add_many = { title: "Add From List", icon: faClipboardUser, enabled: true };
 const add_search = { title: "Search And Add", icon: faMagnifyingGlassPlus, enabled: true };
-const import_list = { title: "Import From List", icon: faClipboardUser, enabled: false }; // placeholder
 
 const delete_tab = { title: "Delete Units", icon: faMinus, enabled: true };
 const delete_select = { title: "Select Units to Delete", icon: faTrash, enabled: true };
@@ -93,6 +93,7 @@ type SidebarProps = {
   on_toggle_unit: (id: number) => void;
   on_toggle_all: () => void;
   on_add_unit: () => void;
+  on_add_from_list: () => void;
   on_search_unit: () => void;
   on_delete_all: () => void;
   delete_mode: boolean;
@@ -105,6 +106,7 @@ export default function Sidebar({
   on_toggle_unit,
   on_toggle_all,
   on_add_unit,
+  on_add_from_list,
   on_search_unit,
   on_delete_all,
   delete_mode,
@@ -253,8 +255,8 @@ export default function Sidebar({
 
         {render_dropdown_tab(add_tab, add_id, add_open, set_add_open, [
           { ...add_one, on_click: on_add_unit },
+          { ...add_many, on_click: on_add_from_list },
           { ...add_search, on_click: on_search_unit },
-          import_list,
         ])}
 
         {tabs_after_add.map(render_tab)}
