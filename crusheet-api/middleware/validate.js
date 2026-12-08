@@ -15,6 +15,32 @@ export function checkId(req, res, next) {
 // GET /api/units?name=gun&sort=wounds&order=desc&limit=5&offset=0
 // Every query value arrives as text, so each one is checked and turned into
 // the right type here. Anything wrong is a 400, never silently ignored.
+    return `Unknown query parameter(s): ${unknown.join(", ")}. ${takes}`;
+  }
+  for (const [key, value] of Object.entries(query)) {
+    if (typeof value !== "string") return `${key} can only be given once, as plain text`;
+  }
+  return null;
+}
+
+export function checkNoQuery(req, res, next) {
+  const problem = queryProblem(req.query ?? {}, []);
+  if (problem) return res.status(400).json({ error: problem });
+  next();
+}
+
+export function checkDatasheetQuery(req, res, next) {
+  const query = req.query ?? {};
+  const problem = queryProblem(query, ["datasheet_id"]);
+  if (problem) return res.status(400).json({ error: problem });
+
+  const datasheetId = query.datasheet_id?.trim();
+  if (!datasheetId) return res.status(400).json({ error: "datasheet_id query parameter is required" });
+  if (datasheetId.length > 50) return res.status(400).json({ error: "datasheet_id must be 50 characters or fewer" });
+
+  req.datasheetId = datasheetId;
+  next();
+}
 
 export const SORTABLE = ["id", "name", "movement", "toughness", "save", "wounds"];
 export const MAX_LIMIT = 100;

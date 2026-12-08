@@ -10,6 +10,7 @@ import { config } from "./config/env.js";
 import { logger } from "./middleware/logger.js";
 import { notFound, errorHandler } from "./middleware/errors.js";
 import unitsRouter from "./routes/units.js";
+import sheetsRouter from "./routes/sheets.js";
 
 const app = express();
 
@@ -25,7 +26,7 @@ app.use(express.json());
 
 // 4. Routes.
 app.get("/", (req, res) => {
-  res.json({ name: "Crusade Sheet API", tryThese: ["/api/health", "/api/units"] });
+  res.json({ name: "Crusade Sheet API", tryThese: ["/api/health", "/api/units", "/api/sheets/units"] });
 });
 
 // The health check. Open it first after EVERY deploy.
@@ -43,6 +44,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/units", unitsRouter);
+app.use("/api/sheets", sheetsRouter);
 
 // 5. Nothing matched.
 app.use(notFound);

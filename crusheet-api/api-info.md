@@ -17,6 +17,8 @@ Link : [crusheet-api.vercel.app](https://crusheet-api.vercel.app)
 | `PATCH` | /api/units/{id}/wargear/{index} | Need login, changes fields of a wargear |
 | `PATCH` | /api/units/{id}/abilities/{index} | Need login, changes fields of an ability |
 | `DELETE` | /api/units/{id} | Need login, deletes a unit |
+| `GET` | /api/sheets/units | Lists every unit profile from the Google Sheet |
+| `GET` | /api/sheets/{sheet}?datasheet_id={id} | One datasheet's wargear, abilities, leader, composition, supply_limits, keywords or detachment_abilities |
 
 ---
 
@@ -474,6 +476,73 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
   - **Response :** `204 No Content`, with an empty body
 </details>
 
+<details>
+  <summary>GET sheet data</summary>
+
+  ### Where the data comes from
+
+  - A copy of the Google Sheet, kept in the `sheet_*` tables in Supabase (`db/sheets-schema.sql`).
+  - The copy only changes when `npm run sync:sheets` is run in `crusheet-api`. Edits in the sheet show up after the next sync.
+  - Anyone can read it, no login needed.
+
+  ### All units
+
+  **PowerShell :**
+  ```powershell
+  Invoke-RestMethod "$API/api/sheets/units"
+  ```
+
+  **Git Bash :**
+  ```sh
+  curl "$API/api/sheets/units"
+  ```
+
+  - **Path :** `GET /api/sheets/units` (takes no query parameters)
+  - **Body :** none
+  - **Response :** `200 OK`, every unit profile. Profiles repeated with the same stats are listed once. Stats are text, as the sheet writes them
+  ```json
+  [
+    {
+      "key": "1-1",
+      "datasheet_id": "1",
+      "name": "Warboss",
+      "movement": "6\"", "toughness": "5", "save": "4+", "save_invul": "5+", "wounds": "6"
+    }
+  ]
+  ```
+
+  ### One datasheet's details
+
+  Use a unit's `datasheet_id` from the list above. `datasheet_id` is required, and is the only query parameter allowed.
+
+  | Sheet | Response |
+  | :--- | :--- |
+  | `wargear` | List of weapons: `name`, `abilities`, `range`, `attacks`, `skill`, `strength`, `armor_pen`, `damage` |
+  | `abilities` | `{ "abilities": { "core": [...], "faction": "...", "unit": [{ "name", "desc" }] }, "orders": "..." }` |
+  | `leader` | Names of the units this unit can lead |
+  | `composition` | Lines like `"1 Boss Nob"`, `"9-19 Boyz"` |
+  | `supply_limits` | `[{ "models": 10, "supply_limit": 80 }]`, plus `desc` and `add_on` when needed |
+  | `keywords` | Keyword list |
+  | `detachment_abilities` | Detachment ability names |
+
+  **PowerShell :**
+  ```powershell
+  Invoke-RestMethod "$API/api/sheets/keywords?datasheet_id=1"
+  ```
+
+  **Git Bash :**
+  ```sh
+  curl "$API/api/sheets/keywords?datasheet_id=1"
+  ```
+
+  - **Path :** `GET /api/sheets/keywords?datasheet_id=1`
+  - **Body :** none
+  - **Response :** `200 OK`. An id the sheet doesn't have is not an error: it gets `[]`, or `{ "abilities": null, "orders": null }` for `abilities`
+  ```json
+  ["Orks", "Character", "Grenades", "Infantry", "Warboss"]
+  ```
+</details>
+
 ---
 
 ## Common issues
@@ -493,6 +562,9 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 | 404 | `Unit 12 has no wargear entry 3` | The index is past the end of the list. Indexes start at 0, GET the unit to check the index. |
 | 404 | `Nothing at PATCH /api/units/...` | The live API isn't updated. |
 | 500 | `Login needs Supabase...` | Add `SUPABASE_URL` and `SUPABASE_SECRET_KEY` locally in `crusheet-api/.env` and restart. |
+| 400 | `datasheet_id query parameter is required` | Add `?datasheet_id=...` to a `/api/sheets/...` path (all but `units`). |
+| 503 | `The sheet data needs Supabase...` | Same fix as above, then run `npm run sync:sheets`. |
+| 200 | `[]` from every `/api/sheets/...` path | The `sheet_*` tables are empty. Run `npm run sync:sheets`. |
 
 **Seeing error bodies in PowerShell 5.1:** `Invoke-RestMethod` throws on 4xx/5xx and hides the JSON. Either use `curl.exe -i ...`, or catch the error:
 

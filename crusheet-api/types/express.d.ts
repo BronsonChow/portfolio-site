@@ -9,6 +9,7 @@
 //   validateUnitPatch -> req.changes
 //   checkEntryChanges -> req.entryChanges
 //   validateListQuery -> req.listOptions
+//   checkDatasheetQuery -> req.datasheetId
 
 import type { User } from "@supabase/supabase-js";
 import type { TablesInsert, TablesUpdate } from "./database.types.js";
@@ -32,6 +33,7 @@ declare global {
       changes?: TablesUpdate<"units">;
       entryChanges?: Record<string, unknown>;
       listOptions?: ListOptions;
+      datasheetId?: string;
     }
   }
 }
