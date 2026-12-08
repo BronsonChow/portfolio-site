@@ -14,6 +14,319 @@ export type Database = {
   }
   public: {
     Tables: {
+      sheet_abilities: {
+        Row: {
+          description: string | null
+          faction_id: string | null
+          id: string | null
+          legend: string | null
+          name: string | null
+          sheet_row: number
+        }
+        ComputedFields: never
+        Insert: {
+          description?: string | null
+          faction_id?: string | null
+          id?: string | null
+          legend?: string | null
+          name?: string | null
+          sheet_row: number
+        }
+        Update: {
+          description?: string | null
+          faction_id?: string | null
+          id?: string | null
+          legend?: string | null
+          name?: string | null
+          sheet_row?: number
+        }
+        Relationships: []
+      }
+      sheet_datasheets_abilities: {
+        Row: {
+          ability_id: string | null
+          datasheet_id: string | null
+          description: string | null
+          line: string | null
+          model: string | null
+          name: string | null
+          parameter: string | null
+          sheet_row: number
+          type: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ability_id?: string | null
+          datasheet_id?: string | null
+          description?: string | null
+          line?: string | null
+          model?: string | null
+          name?: string | null
+          parameter?: string | null
+          sheet_row: number
+          type?: string | null
+        }
+        Update: {
+          ability_id?: string | null
+          datasheet_id?: string | null
+          description?: string | null
+          line?: string | null
+          model?: string | null
+          name?: string | null
+          parameter?: string | null
+          sheet_row?: number
+          type?: string | null
+        }
+        Relationships: []
+      }
+      sheet_datasheets_detachment_abilities: {
+        Row: {
+          datasheet_id: string | null
+          detachment_ability_id: string | null
+          sheet_row: number
+        }
+        ComputedFields: never
+        Insert: {
+          datasheet_id?: string | null
+          detachment_ability_id?: string | null
+          sheet_row: number
+        }
+        Update: {
+          datasheet_id?: string | null
+          detachment_ability_id?: string | null
+          sheet_row?: number
+        }
+        Relationships: []
+      }
+      sheet_datasheets_keywords: {
+        Row: {
+          datasheet_id: string | null
+          is_faction_keyword: string | null
+          keyword: string | null
+          model: string | null
+          sheet_row: number
+        }
+        ComputedFields: never
+        Insert: {
+          datasheet_id?: string | null
+          is_faction_keyword?: string | null
+          keyword?: string | null
+          model?: string | null
+          sheet_row: number
+        }
+        Update: {
+          datasheet_id?: string | null
+          is_faction_keyword?: string | null
+          keyword?: string | null
+          model?: string | null
+          sheet_row?: number
+        }
+        Relationships: []
+      }
+      sheet_datasheets_leader: {
+        Row: {
+          attached_id: string | null
+          leader_id: string | null
+          sheet_row: number
+        }
+        ComputedFields: never
+        Insert: {
+          attached_id?: string | null
+          leader_id?: string | null
+          sheet_row: number
+        }
+        Update: {
+          attached_id?: string | null
+          leader_id?: string | null
+          sheet_row?: number
+        }
+        Relationships: []
+      }
+      sheet_datasheets_models: {
+        Row: {
+          base_size: string | null
+          base_size_descr: string | null
+          datasheet_id: string | null
+          inv_sv: string | null
+          inv_sv_descr: string | null
+          ld: string | null
+          line: string | null
+          m: string | null
+          name: string | null
+          oc: string | null
+          sheet_row: number
+          sv: string | null
+          t: string | null
+          w: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          base_size?: string | null
+          base_size_descr?: string | null
+          datasheet_id?: string | null
+          inv_sv?: string | null
+          inv_sv_descr?: string | null
+          ld?: string | null
+          line?: string | null
+          m?: string | null
+          name?: string | null
+          oc?: string | null
+          sheet_row: number
+          sv?: string | null
+          t?: string | null
+          w?: string | null
+        }
+        Update: {
+          base_size?: string | null
+          base_size_descr?: string | null
+          datasheet_id?: string | null
+          inv_sv?: string | null
+          inv_sv_descr?: string | null
+          ld?: string | null
+          line?: string | null
+          m?: string | null
+          name?: string | null
+          oc?: string | null
+          sheet_row?: number
+          sv?: string | null
+          t?: string | null
+          w?: string | null
+        }
+        Relationships: []
+      }
+      sheet_datasheets_models_cost: {
+        Row: {
+          cost: string | null
+          datasheet_id: string | null
+          description: string | null
+          line: string | null
+          sheet_row: number
+        }
+        ComputedFields: never
+        Insert: {
+          cost?: string | null
+          datasheet_id?: string | null
+          description?: string | null
+          line?: string | null
+          sheet_row: number
+        }
+        Update: {
+          cost?: string | null
+          datasheet_id?: string | null
+          description?: string | null
+          line?: string | null
+          sheet_row?: number
+        }
+        Relationships: []
+      }
+      sheet_datasheets_unit_composition: {
+        Row: {
+          datasheet_id: string | null
+          description: string | null
+          line: string | null
+          sheet_row: number
+        }
+        ComputedFields: never
+        Insert: {
+          datasheet_id?: string | null
+          description?: string | null
+          line?: string | null
+          sheet_row: number
+        }
+        Update: {
+          datasheet_id?: string | null
+          description?: string | null
+          line?: string | null
+          sheet_row?: number
+        }
+        Relationships: []
+      }
+      sheet_datasheets_wargear: {
+        Row: {
+          a: string | null
+          ap: string | null
+          bs_ws: string | null
+          d: string | null
+          datasheet_id: string | null
+          description: string | null
+          dice: string | null
+          line: string | null
+          line_in_wargear: string | null
+          name: string | null
+          range: string | null
+          s: string | null
+          sheet_row: number
+          type: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          a?: string | null
+          ap?: string | null
+          bs_ws?: string | null
+          d?: string | null
+          datasheet_id?: string | null
+          description?: string | null
+          dice?: string | null
+          line?: string | null
+          line_in_wargear?: string | null
+          name?: string | null
+          range?: string | null
+          s?: string | null
+          sheet_row: number
+          type?: string | null
+        }
+        Update: {
+          a?: string | null
+          ap?: string | null
+          bs_ws?: string | null
+          d?: string | null
+          datasheet_id?: string | null
+          description?: string | null
+          dice?: string | null
+          line?: string | null
+          line_in_wargear?: string | null
+          name?: string | null
+          range?: string | null
+          s?: string | null
+          sheet_row?: number
+          type?: string | null
+        }
+        Relationships: []
+      }
+      sheet_detachment_abilities: {
+        Row: {
+          description: string | null
+          detachment: string | null
+          detachment_id: string | null
+          faction_id: string | null
+          id: string | null
+          legend: string | null
+          name: string | null
+          sheet_row: number
+        }
+        ComputedFields: never
+        Insert: {
+          description?: string | null
+          detachment?: string | null
+          detachment_id?: string | null
+          faction_id?: string | null
+          id?: string | null
+          legend?: string | null
+          name?: string | null
+          sheet_row: number
+        }
+        Update: {
+          description?: string | null
+          detachment?: string | null
+          detachment_id?: string | null
+          faction_id?: string | null
+          id?: string | null
+          legend?: string | null
+          name?: string | null
+          sheet_row?: number
+        }
+        Relationships: []
+      }
       units: {
         Row: {
           abilities: NonNullable<Json>
