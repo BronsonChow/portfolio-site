@@ -95,7 +95,7 @@ export function sheet_unit_to_unit(unit: SheetUnit, details: SheetUnitDetails): 
     leader: leader.length > 0 ? leader : null,
     ...(orders && { orders_desc: orders }),
     keywords,
-    wargear,
+    ...(wargear.length > 0 && { wargear }),
     abilities: abilities ?? undefined,
     det_abilities: detachment_abilities.length > 0 ? detachment_abilities : null,
   };
