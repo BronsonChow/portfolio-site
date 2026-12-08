@@ -41,6 +41,8 @@ if (supabaseSecretKey && !supabaseUrl) {
 export const config = Object.freeze({
   supabaseUrl,
   supabaseSecretKey,
+  googleSheetId: read("GOOGLE_SHEET_ID"),
+  googleSheetsApiKey: read("GOOGLE_SHEETS_API_KEY"),
   // No Supabase keys? The API still works, using the sample_units from data/crusade.js.
   useSupabase: Boolean(supabaseUrl && supabaseSecretKey),
   port: Number(read("PORT") ?? 4000),
