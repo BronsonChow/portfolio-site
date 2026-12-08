@@ -3,11 +3,10 @@ Link : https://bchow.vercel.app/csc-436/lab-2
 
 ## Overview
 
-As with lab 1, this project was created because whenever I play tabletop 40k, I have many tabs open of all of the units in my army.
-Unfortunately I do not have all of their stats 100% loaded into my head.
-At first, I created a large spreadsheet in Google Sheets that held all of my unit data.
-But as I built it, I found more limitations and constraints.
-I figured that a website that I can edit to my exact preferences is what I needed, so this project idea was born.
+Lab 2 was more focused on ReactJS implementation of the project in lab 1.
+The main logic of this lab was split into components; AddUnitForm, AddUnitModal, CrusadeSheet, CrusadeWorkspace, PersonalNotes, UnitDetails, UnitRow, Wargear.
+The biggest QoL change would be the Sidebar component.
+It allows you to add/delete units to the localStorage and toggle visibility on units.
 
 ## Running locally
 
