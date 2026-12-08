@@ -82,7 +82,7 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
   }
 
   const orders = unit.orders ?? 0;
-  if (unit.leader != null || orders > 0 || unit.orders_desc) {
+  if (leader.length > 0 || orders > 0 || unit.orders_desc) {
     sections.push({
       key: "leader",
       content: (

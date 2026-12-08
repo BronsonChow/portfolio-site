@@ -92,7 +92,7 @@ export function sheet_unit_to_unit(unit: SheetUnit, details: SheetUnitDetails): 
     wounds: sheet_number(unit.wounds),
     composition: supply_limits,
     ...(composition.length > 0 && { composition_desc: composition }),
-    leader,
+    leader: leader.length > 0 ? leader : null,
     ...(orders && { orders_desc: orders }),
     keywords,
     wargear,
