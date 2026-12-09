@@ -483,6 +483,7 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 
   - A copy of the Google Sheet, kept in the `sheet_*` tables in Supabase (`db/sheets-schema.sql`).
   - The copy only changes when `npm run sync:sheets` is run in `crusheet-api`. Edits in the sheet show up after the next sync.
+  - Successful responses carry `Cache-Control: private, max-age=300`, so a browser may reuse one for up to 5 minutes. After a sync, a browser can take that long to see the change. Errors are never cached.
   - Anyone can read it, no login needed.
 
   ### All units

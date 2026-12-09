@@ -24,6 +24,17 @@ import {
 
 const router = Router();
 
+// The data only changes when someone runs the sync, so a browser may reuse a response for 5 minutes
+// (reopening the modal, picking the same unit again) instead of asking again.
+//   private:     only the user's own browser keeps it, never Vercel's CDN or any shared cache.
+//   max-age=300: for 300 seconds. After that the browser asks again; Express's ETag lets
+//                the reply be a short "304 Not Modified" when nothing changed.
+// Only the success path calls this, so errors (400, 404, 500, 503) are never cached.
+function sendCached(res: Response, data: unknown) {
+  res.set("Cache-Control", "private, max-age=300");
+  res.json(data);
+}
+
 // There are no sample sheets to fall back on, unlike /api/units.
 router.use((req, res, next) => {
   if (!config.useSupabase) {
@@ -36,7 +47,7 @@ router.use((req, res, next) => {
 
 // GET /api/sheets/units
 router.get("/units", checkNoQuery, async (req, res) => {
-  res.json(await listSheetUnits());
+  sendCached(res, await listSheetUnits());
 });
 
 // GET /api/sheets/<name>?datasheet_id=1
@@ -53,7 +64,7 @@ const byDatasheet: Record<string, (datasheetId: string) => Promise<unknown>> = {
 
 for (const [name, get] of Object.entries(byDatasheet)) {
   router.get(`/${name}`, checkDatasheetQuery, async (req: Request, res: Response) => {
-    res.json(await get(req.datasheetId!));
+    sendCached(res, await get(req.datasheetId!));
   });
 }
 
