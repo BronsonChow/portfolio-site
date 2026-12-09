@@ -11,6 +11,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSun, faMoon, faCaretDown } from "@fortawesome/free-solid-svg-icons";
 import {
   site_projects,
+  ext_projects,
   csc_436,
   type NavItem,
 } from "@/data/navigation";
@@ -131,6 +132,26 @@ export default function Navbar() {
 
               <NavigationMenu.Item>
                 <NavigationMenu.Trigger className={styles.trigger} {...click_only_trigger}>
+                  External Projects <FontAwesomeIcon icon={faCaretDown} className={styles.caret} />
+                </NavigationMenu.Trigger>
+                <NavigationMenu.Content className={styles.content} {...click_only_panel}>
+                  <ul className={styles.dropdown_grid}>
+                    {ext_projects.map((item) => (
+                      <li key={item.title}>
+                        <ListItem {...item} />
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="p-dropdown-padding">
+                    <p className={styles.dropdown_note}>
+                      Completion time: Heat Death of the Universe
+                    </p>
+                  </div>
+                </NavigationMenu.Content>
+              </NavigationMenu.Item>
+
+              <NavigationMenu.Item>
+                <NavigationMenu.Trigger className={styles.trigger} {...click_only_trigger}>
                   CSC 436 <FontAwesomeIcon icon={faCaretDown} className={styles.caret} />
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content className={styles.content} {...click_only_panel}>
@@ -178,6 +199,12 @@ export default function Navbar() {
             {site_projects.map((item) => (
               <ListItem key={item.title} {...item} />
             ))}
+
+            <span className={styles.mobile_menu_label}>External Projects</span>
+            {ext_projects.map((item) => (
+              <ListItem key={item.title} {...item} />
+            ))}
+
             <span className={styles.mobile_menu_label}>CSC 436</span>
             {csc_436.map((item) => (
               <ListItem key={item.title} {...item} />
@@ -237,9 +264,15 @@ function ListItem({ title, description, href, disabled }: NavItem) {
     );
   }
 
+  const external = href.startsWith("http");
+
   return (
     <NavigationMenu.Link asChild>
-      <Link href={href} className={styles.menu_item}>
+      <Link
+        href={href}
+        className={styles.menu_item}
+        {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+      >
         {content}
       </Link>
     </NavigationMenu.Link>

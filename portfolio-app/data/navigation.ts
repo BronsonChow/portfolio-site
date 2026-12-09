@@ -16,6 +16,16 @@ export const site_projects: NavItem[] = [
   },
 ];
 
+export const ext_projects: NavItem[] = [
+  {
+    title: "FFXIV Raid Buddy",
+    href: "https://xiv-raid.vercel.app/",
+    description: "For all of your raiding needs!",
+    icon: "",
+    disabled: false,
+  },
+];
+
 export const csc_436: NavItem[] = [
   {
     title: "Lab 1",
