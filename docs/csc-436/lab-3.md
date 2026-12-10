@@ -14,8 +14,10 @@ Error handling was also taken care of as well as a spinner loading icon.
 ---
 config:
   theme: base
+  themeCSS: "background-color: #ffffff;"
   themeVariables:
     fontFamily: "Noto Sans, Segoe UI, Arial, sans-serif"
+    background: "#ffffff"
     primaryColor: "#e0f2fe"
     primaryBorderColor: "#0284c7"
     primaryTextColor: "#0c4a6e"
@@ -134,8 +136,10 @@ flowchart TD
 ---
 config:
   theme: base
+  themeCSS: "background-color: #ffffff;"
   themeVariables:
     fontFamily: "Noto Sans, Segoe UI, Arial, sans-serif"
+    background: "#ffffff"
     primaryColor: "#e0f2fe"
     primaryBorderColor: "#0284c7"
     primaryTextColor: "#0c4a6e"
