@@ -57,6 +57,8 @@ const styles = {
   // dark-mode & mobile dropdown button
   icon_button:
     "inline-flex size-nav-button shrink-0 items-center justify-center rounded-icon-button border-icon-button bg-icon-button text-icon-button-foreground transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+  login_button:
+    "inline-flex h-nav-button shrink-0 items-center justify-center rounded-login-button border-login-button bg-login-button px-login-button-padding-x text-login text-login-button-foreground noto-login-button transition-colors hover:bg-login-button-hover hover:text-login-button-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
   hamburger_line:
     "absolute left-0 h-0.5 w-full rounded-full bg-current transition-all duration-300",
 
@@ -178,6 +180,9 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-icon-button-gap">
+          <Link href="/login" className={styles.login_button}>
+            Log in
+          </Link>
           <ThemeToggle />
           <button
             type="button"

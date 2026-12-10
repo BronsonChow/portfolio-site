@@ -1,6 +1,9 @@
 import type { Composition, SheetAbilities, SheetUnit, SheetUnitDetails, Weapon } from "@/components/crusade/lab-5/data";
 
-const API_ORIGIN = (process.env.NEXT_PUBLIC_CRUSHEET_API_URL || "https://crusheet-api.vercel.app").replace(/\/+$/, "");
+const API_URL = process.env.NEXT_PUBLIC_CRUSHEET_API_URL;
+if (!API_URL) throw new Error("NEXT_PUBLIC_CRUSHEET_API_URL is not set");
+
+const API_ORIGIN = API_URL.replace(/\/+$/, "");
 
 export const API = `${API_ORIGIN}/api/sheets`;
 
