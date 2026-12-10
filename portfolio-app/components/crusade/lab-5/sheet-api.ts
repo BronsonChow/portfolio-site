@@ -1,6 +1,8 @@
 import type { Composition, SheetAbilities, SheetUnit, SheetUnitDetails, Weapon } from "@/components/crusade/lab-5/data";
 
-export const API = "/api/csc-436/lab-3";
+const API_ORIGIN = (process.env.NEXT_PUBLIC_CRUSHEET_API_URL || "https://crusheet-api.vercel.app").replace(/\/+$/, "");
+
+export const API = `${API_ORIGIN}/api/sheets`;
 
 export function is_broken(target: "units" | "details") {
   const value = new URLSearchParams(window.location.search).get("broken");

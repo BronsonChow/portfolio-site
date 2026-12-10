@@ -22,6 +22,20 @@ Link : [crusheet-api.vercel.app](https://crusheet-api.vercel.app)
 
 ---
 
+## Limits
+
+| Limit | Applies to | Over the limit |
+| :--- | :--- | :--- |
+| 500 requests per minute, per IP address | Every `/api/units` and `/api/sheets` request | `429`, with a `Retry-After` header giving the seconds to wait |
+| 50 changes per minute, per user | `POST`, `PATCH` and `DELETE` on `/api/units` | `429`, with a `Retry-After` header |
+| 500 units per user | Creating a unit, through the API or straight through Supabase | `403` |
+
+- Each minute starts fresh on the whole minute, so a `429` lasts until the clock reaches the next minute.
+- The request limits are set in `middleware/rate-limit.ts`. The unit limit is set in `db/limits.sql`.
+- Seeded units (no owner) don't count towards anyone's 500.
+
+---
+
 ## Examples of endpoint usage
 
 Each section shows the command for both PowerShell and Git Bash
@@ -566,6 +580,8 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 | 400 | `datasheet_id query parameter is required` | Add `?datasheet_id=...` to a `/api/sheets/...` path (all but `units`). |
 | 503 | `The sheet data needs Supabase...` | Same fix as above, then run `npm run sync:sheets`. |
 | 200 | `[]` from every `/api/sheets/...` path | The `sheet_*` tables are empty. Run `npm run sync:sheets`. |
+| 429 | `Too many requests. Try again in ... seconds.` | Over a rate limit. Wait the seconds given. See [Limits](#limits). |
+| 403 | `You can have at most 500 units...` | Delete one of your units before adding another. |
 
 **Seeing error bodies in PowerShell 5.1:** `Invoke-RestMethod` throws on 4xx/5xx and hides the JSON. Either use `curl.exe -i ...`, or catch the error:
 

@@ -9,6 +9,7 @@ import cors from "cors";
 import { config } from "./config/env.js";
 import { logger } from "./middleware/logger.js";
 import { notFound, errorHandler } from "./middleware/errors.js";
+import { limitReads } from "./middleware/rate-limit.js";
 import unitsRouter from "./routes/units.js";
 import sheetsRouter from "./routes/sheets.js";
 
@@ -43,8 +44,11 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-app.use("/api/units", unitsRouter);
-app.use("/api/sheets", sheetsRouter);
+// limitReads counts every request per IP address (middleware/rate-limit.ts).
+// It runs after cors(), so a 429 still carries the CORS headers and the browser can read it.
+// / and /api/health are left out: they never touch the database.
+app.use("/api/units", limitReads, unitsRouter);
+app.use("/api/sheets", limitReads, sheetsRouter);
 
 // 5. Nothing matched.
 app.use(notFound);

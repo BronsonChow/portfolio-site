@@ -11,6 +11,11 @@ export function errorHandler(err, req, res, next) {
   if (err.type === "entity.parse.failed") {
     return res.status(400).json({ error: "The request body is not valid JSON" });
   }
+  // The database refused a new unit: the user already has the most allowed (db/limits.sql).
+  // Its message already says so in plain words, e.g. "You can have at most 500 units. ..."
+  if (err.code === "UL001") {
+    return res.status(403).json({ error: err.message });
+  }
   console.error("[error]", err.message ?? err);
   res.status(500).json({ error: "Something went wrong on the server. Check the logs." });
 }

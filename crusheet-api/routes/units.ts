@@ -18,6 +18,7 @@ import {
   mergeAbilityEntry,
 } from "../middleware/validate.js";
 import { requireAuth } from "../middleware/require-auth.js";
+import { limitWrites } from "../middleware/rate-limit.js";
 import { listUnits, getUnit, createUnit, updateUnit, deleteUnit } from "../services/units.js";
 import type { Json } from "../types/database.types.js";
 
@@ -39,13 +40,13 @@ router.get("/:id", checkId, async (req, res) => {
 
 // POST /api/units   (login required)
 // The owner comes from the TOKEN (req.user), never from the body.
-router.post("/", requireAuth, validateUnit, async (req, res) => {
+router.post("/", requireAuth, limitWrites, validateUnit, async (req, res) => {
   res.status(201).json(await createUnit({ ...req.unit!, user_id: req.user!.id }));
 });
 
 // PATCH /api/units/3   (login required, and it has to be yours)
 // Send only the fields to change, e.g. { "wounds": 12 }.
-router.patch("/:id", requireAuth, checkId, validateUnitPatch, async (req, res) => {
+router.patch("/:id", requireAuth, limitWrites, checkId, validateUnitPatch, async (req, res) => {
   const unit = await updateUnit(req.unitId!, req.user!.id, req.changes!);
   if (!unit) return res.status(404).json({ error: "Unit not found" });
   res.json(unit);
@@ -93,12 +94,12 @@ function patchListEntry(listName: ListColumn, merge: MergeEntry) {
   };
 }
 
-const entryChecks = [requireAuth, checkId, checkIndex, checkEntryChanges];
+const entryChecks = [requireAuth, limitWrites, checkId, checkIndex, checkEntryChanges];
 router.patch("/:id/wargear/:index", ...entryChecks, patchListEntry("wargear", mergeWargearEntry));
 router.patch("/:id/abilities/:index", ...entryChecks, patchListEntry("abilities", mergeAbilityEntry));
 
 // DELETE /api/units/3   (login required, and it has to be yours)
-router.delete("/:id", requireAuth, checkId, async (req, res) => {
+router.delete("/:id", requireAuth, limitWrites, checkId, async (req, res) => {
   const deleted = await deleteUnit(req.unitId!, req.user!.id);
   if (!deleted) return res.status(404).json({ error: "Unit not found" });
   res.status(204).end();
