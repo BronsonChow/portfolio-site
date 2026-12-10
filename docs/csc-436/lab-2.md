@@ -8,6 +8,84 @@ The main logic of this lab was split into components; AddUnitForm, AddUnitModal,
 The biggest QoL change would be the Sidebar component.
 It allows you to add/delete units to the localStorage and toggle visibility on units.
 
+## System Architecture Diagram
+
+The units shown are `sample_units`
+
+```mermaid
+flowchart TD
+    Page["Lab2Page<br/>/csc-436/lab-2"] --> BG["PageBackground"]
+    Page -->|"sample_units from data.ts"| WS["CrusadeWorkspace<br/>hidden_ids · delete_mode · selected_ids"]
+
+    WS --> SB["Sidebar"]
+    SB --> STC["SidebarTabContent"]
+    SB -.->|"toggle · add · delete events"| WS
+
+    WS --> CS["CrusadeSheet"]
+    CS --> UR["UnitRow"]
+    UR --> UD["UnitDetails"]
+    UD --> WG["Wargear"]
+    UD --> PN["PersonalNotes"]
+
+    WS --> AUM["AddUnitModal"]
+    AUM --> AUF["AddUnitForm"]
+    WS --> CD["ConfirmDialog<br/>delete all · delete selected"]
+
+    subgraph Hooks["Custom hooks"]
+        UCU["useCustomUnits"]
+        UDU["useDeletedUnits"]
+        UUN["useUnitNotes"]
+    end
+
+    WS --> UCU
+    WS --> UDU
+    PN --> UUN
+
+    subgraph LS["localStorage"]
+        K1[("crusade-custom-units-lab2")]
+        K2[("crusade-deleted-unit-ids-lab2")]
+        K3[("crusade-notes-lab2:{unit id}")]
+    end
+
+    UCU <--> K1
+    UDU <--> K2
+    UUN <--> K3
+    UCU -.->|"delete_unit_notes"| K3
+    UDU -.->|"delete_unit_notes"| K3
+```
+
+### Data flow
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant WS as CrusadeWorkspace
+    participant H as useCustomUnits<br/>useDeletedUnits
+    participant N as useUnitNotes
+    participant LS as localStorage
+
+    WS->>H: Subscribe on page load
+    H->>LS: Read custom units and deleted IDs
+    LS-->>H: Stored values, or empty
+    H-->>WS: custom_units and deleted_ids
+    WS->>WS: sample_units minus deleted_ids, plus custom_units
+
+    alt Add a unit
+        U->>WS: Submit AddUnitForm
+        WS->>H: add_unit
+        H->>LS: Write crusade-custom-units-lab2
+    else Delete selected or delete all
+        U->>WS: Confirm in ConfirmDialog
+        WS->>H: delete_units for sample IDs, remove_units or remove_all for custom IDs
+        H->>LS: Write crusade-deleted-unit-ids-lab2 and crusade-custom-units-lab2
+        H->>LS: Remove crusade-notes-lab2:{unit id} for each deleted unit
+    else Edit notes
+        U->>N: Type in PersonalNotes
+        N->>LS: Write crusade-notes-lab2:{unit id}
+    end
+    H-->>WS: Store notifies subscribers, list re-renders
+```
+
 ## Running locally
 
 <details>

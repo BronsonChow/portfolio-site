@@ -9,6 +9,52 @@ At first, I created a large spreadsheet in Google Sheets that held all of my uni
 But as I built it, I found more limitations and constraints.
 I figured that a website that I can edit to my exact preferences is what I needed, so this project idea was born.
 
+## System Architecture Diagram
+
+```mermaid
+flowchart LR
+    subgraph Browser["Browser"]
+        Page["Next.js page<br/>/csc-436/lab-1"] -->|iframe| HTML["lab-1.html<br/>lab-1-style.css"]
+        HTML --> Script["lab-1-script.js<br/>customArmy list"]
+        Script <-->|"cachedUnits<br/>cachedArmyKey"| LS[("localStorage")]
+        Script -->|"render unit cards"| DOM["Card container"]
+    end
+
+    subgraph Server["Next.js server"]
+        Route["GET /api/csc-436/lab-1/units"]
+        Env[".env<br/>generalGoogleSheet"]
+    end
+
+    User(["User"]) --> Page
+    Script -->|"fetch on cache miss"| Route
+    Env -.->|"API key"| Route
+    Route -->|"Datasheets_models!A1:M"| GS[("Google Sheets API")]
+    DOM -.->|"View on Wahapedia link"| Waha["wahapedia.ru"]
+```
+
+### Data flow
+
+```mermaid
+sequenceDiagram
+    participant S as lab-1-script.js
+    participant LS as localStorage
+    participant API as /api/csc-436/lab-1/units
+    participant GS as Google Sheets API
+
+    S->>LS: Read cachedUnits and cachedArmyKey
+    alt Cache valid, army key matches customArmy
+        LS-->>S: Cached unit rows
+    else Cache missing or out of date
+        S->>API: GET
+        API->>GS: values.get with API key
+        GS-->>API: All datasheet rows
+        API-->>S: JSON rows
+        S->>S: Keep rows whose id is in customArmy
+        S->>LS: Save cachedUnits and cachedArmyKey
+    end
+    S->>S: displayArmy renders one card per unit
+```
+
 ## Running locally
 
 <details>
