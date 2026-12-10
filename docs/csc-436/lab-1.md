@@ -11,82 +11,7 @@ I figured that a website that I can edit to my exact preferences is what I neede
 
 ## System Architecture Diagram
 
-```mermaid
----
-config:
-  theme: base
-  themeCSS: "background-color: #ffffff;"
-  themeVariables:
-    fontFamily: "Noto Sans, Segoe UI, Arial, sans-serif"
-    background: "#ffffff"
-    primaryColor: "#e0f2fe"
-    primaryBorderColor: "#0284c7"
-    primaryTextColor: "#0c4a6e"
-    lineColor: "#64748b"
-    edgeLabelBackground: "#ffffff"
-    clusterBkg: "#f8fafc"
-    clusterBorder: "#94a3b8"
-    titleColor: "#334155"
-    actorBkg: "#e0f2fe"
-    actorBorder: "#0284c7"
-    actorTextColor: "#0c4a6e"
-    actorLineColor: "#94a3b8"
-    signalColor: "#64748b"
-    signalTextColor: "#64748b"
-    labelBoxBkgColor: "#fef3c7"
-    labelBoxBorderColor: "#d97706"
-    labelTextColor: "#78350f"
-    loopTextColor: "#64748b"
-    noteBkgColor: "#fef3c7"
-    noteBorderColor: "#d97706"
-    sequenceNumberColor: "#ffffff"
-  flowchart:
-    curve: basis
-    nodeSpacing: 40
-    rankSpacing: 50
-    wrappingWidth: 320
-  sequence:
-    mirrorActors: false
----
-flowchart TD
-    User(["User"]):::user
-
-    subgraph Browser["Browser"]
-        Page["Next.js page<br/>/csc-436/lab-1"]:::ui
-        HTML["lab-1.html<br/>lab-1-style.css"]:::ui
-        Script("lab-1-script.js<br/>customArmy list"):::logic
-        DOM["Unit cards"]:::ui
-        LS[("localStorage<br/>cachedUnits · cachedArmyKey")]:::store
-    end
-
-    subgraph Server["Next.js server"]
-        Route["GET /api/csc-436/lab-1/units"]:::server
-        Env[".env<br/>generalGoogleSheet"]:::config
-    end
-
-    subgraph External["External services"]
-        GS{{"Google Sheets API"}}:::external
-        Waha{{"wahapedia.ru"}}:::external
-    end
-
-    User --> Page
-    Page -->|"iframe"| HTML
-    HTML --> Script
-    Script <-->|"read · write cache"| LS
-    Script -->|"render"| DOM
-    Script -->|"fetch on cache miss"| Route
-    Env -.->|"API key"| Route
-    Route -->|"Datasheets_models!A1:M"| GS
-    DOM -.->|"View on Wahapedia"| Waha
-
-    classDef user fill:#f1f5f9,stroke:#475569,color:#0f172a
-    classDef ui fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    classDef logic fill:#ede9fe,stroke:#7c3aed,color:#3b0764
-    classDef server fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef store fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef external fill:#f1f5f9,stroke:#64748b,color:#334155,stroke-dasharray:4 3
-    classDef config fill:#ffffff,stroke:#94a3b8,color:#334155,stroke-dasharray:2 2
-```
+![Lab 1 system architecture diagram](../../portfolio-app/public/csc-436/diagrams/lab-1-architecture.png)
 
 **Legend**
 
@@ -105,71 +30,7 @@ flowchart TD
 
 ### Data flow
 
-```mermaid
----
-config:
-  theme: base
-  themeCSS: "background-color: #ffffff;"
-  themeVariables:
-    fontFamily: "Noto Sans, Segoe UI, Arial, sans-serif"
-    background: "#ffffff"
-    primaryColor: "#e0f2fe"
-    primaryBorderColor: "#0284c7"
-    primaryTextColor: "#0c4a6e"
-    lineColor: "#64748b"
-    edgeLabelBackground: "#ffffff"
-    clusterBkg: "#f8fafc"
-    clusterBorder: "#94a3b8"
-    titleColor: "#334155"
-    actorBkg: "#e0f2fe"
-    actorBorder: "#0284c7"
-    actorTextColor: "#0c4a6e"
-    actorLineColor: "#94a3b8"
-    signalColor: "#64748b"
-    signalTextColor: "#64748b"
-    labelBoxBkgColor: "#fef3c7"
-    labelBoxBorderColor: "#d97706"
-    labelTextColor: "#78350f"
-    loopTextColor: "#64748b"
-    noteBkgColor: "#fef3c7"
-    noteBorderColor: "#d97706"
-    sequenceNumberColor: "#ffffff"
-  flowchart:
-    curve: basis
-    nodeSpacing: 40
-    rankSpacing: 50
-    wrappingWidth: 320
-  sequence:
-    mirrorActors: false
----
-sequenceDiagram
-    autonumber
-    actor U as User
-    box rgba(148,163,184,0.12) Browser
-        participant S as lab-1-script.js
-        participant LS as localStorage
-    end
-    box rgba(148,163,184,0.12) Next.js server
-        participant API as GET /api/csc-436/lab-1/units
-    end
-    box rgba(148,163,184,0.12) External services
-        participant GS as Google Sheets API
-    end
-
-    U->>S: Open /csc-436/lab-1
-    S->>LS: Read cachedUnits and cachedArmyKey
-    alt Cache valid, army key matches customArmy
-        LS-->>S: Cached unit rows
-    else Cache missing or out of date
-        S->>API: GET
-        API->>GS: values.get with API key
-        GS-->>API: All datasheet rows
-        API-->>S: JSON rows
-        S->>S: Keep rows whose id is in customArmy
-        S->>LS: Save cachedUnits and cachedArmyKey
-    end
-    S-->>U: displayArmy renders one card per unit
-```
+![Lab 1 data flow diagram](../../portfolio-app/public/csc-436/diagrams/lab-1-data-flow.png)
 
 ## Running locally
 

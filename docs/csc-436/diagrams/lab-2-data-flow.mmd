@@ -1,0 +1,68 @@
+---
+config:
+  theme: base
+  themeCSS: "background-color: #FFFFFF;"
+  themeVariables:
+    fontFamily: "Segoe UI"
+    background: "#FFFFFF"
+    primaryColor: "#E0F2FE"
+    primaryBorderColor: "#0284C7"
+    primaryTextColor: "#0C4A6E"
+    lineColor: "#64748B"
+    edgeLabelBackground: "#FFFFFF"
+    clusterBkg: "#F8FAFC"
+    clusterBorder: "#94A3B8"
+    titleColor: "#334155"
+    actorBkg: "#E0F2FE"
+    actorBorder: "#0284C7"
+    actorTextColor: "#0C4A6E"
+    actorLineColor: "#94A3B8"
+    signalColor: "#64748B"
+    signalTextColor: "#64748B"
+    labelBoxBkgColor: "#FEF3C7"
+    labelBoxBorderColor: "#D97706"
+    labelTextColor: "#78350F"
+    loopTextColor: "#64748B"
+    noteBkgColor: "#FEF3C7"
+    noteBorderColor: "#D97706"
+    sequenceNumberColor: "#FFFFFF"
+  flowchart:
+    curve: basis
+    nodeSpacing: 40
+    rankSpacing: 50
+    wrappingWidth: 320
+  sequence:
+    mirrorActors: false
+---
+sequenceDiagram
+    autonumber
+    actor U as User
+    box rgba(148,163,184,0.12) Browser
+        participant WS as CrusadeWorkspace
+        participant H as useCustomUnits<br/>useDeletedUnits
+        participant N as useUnitNotes
+        participant LS as localStorage
+    end
+
+    U->>WS: Open /csc-436/lab-2
+    WS->>H: Subscribe on page load
+    H->>LS: Read custom units and deleted IDs
+    LS-->>H: Stored values, or empty
+    H-->>WS: custom_units and deleted_ids
+    WS->>WS: sample_units minus deleted_ids, plus custom_units
+
+    alt Add a unit
+        U->>WS: Submit AddUnitForm
+        WS->>H: add_unit
+        H->>LS: Write crusade-custom-units-lab2
+    else Delete selected or delete all
+        U->>WS: Confirm in ConfirmDialog
+        WS->>H: delete_units for sample IDs, remove_units or remove_all for custom IDs
+        H->>LS: Write crusade-deleted-unit-ids-lab2 and crusade-custom-units-lab2
+        H->>LS: Remove crusade-notes-lab2:{unit id} for each deleted unit
+    else Edit notes
+        U->>N: Type in PersonalNotes
+        N->>LS: Write crusade-notes-lab2:{unit id}
+    end
+    H-->>WS: Store notifies subscribers
+    WS-->>U: List re-renders

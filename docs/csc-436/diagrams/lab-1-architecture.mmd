@@ -1,0 +1,78 @@
+---
+config:
+  theme: base
+  themeCSS: "background-color: #FFFFFF;"
+  themeVariables:
+    fontFamily: "Segoe UI"
+    background: "#FFFFFF"
+    primaryColor: "#E0F2FE"
+    primaryBorderColor: "#0284C7"
+    primaryTextColor: "#0C4A6E"
+    lineColor: "#64748B"
+    edgeLabelBackground: "#FFFFFF"
+    clusterBkg: "#F8FAFC"
+    clusterBorder: "#94A3B8"
+    titleColor: "#334155"
+    actorBkg: "#E0F2FE"
+    actorBorder: "#0284C7"
+    actorTextColor: "#0C4A6E"
+    actorLineColor: "#94A3B8"
+    signalColor: "#64748B"
+    signalTextColor: "#64748B"
+    labelBoxBkgColor: "#FEF3C7"
+    labelBoxBorderColor: "#D97706"
+    labelTextColor: "#78350F"
+    loopTextColor: "#64748B"
+    noteBkgColor: "#FEF3C7"
+    noteBorderColor: "#D97706"
+    sequenceNumberColor: "#FFFFFF"
+  flowchart:
+    useMaxWidth: false
+    curve: basis
+    nodeSpacing: 40
+    rankSpacing: 50
+    wrappingWidth: 320
+  sequence:
+    mirrorActors: false
+---
+flowchart LR
+    User(["User"]):::user
+
+    subgraph Browser["Browser"]
+        direction TB
+        Page["Next.js page<br/>/csc-436/lab-1"]:::ui
+        HTML["lab-1.html<br/>lab-1-style.css"]:::ui
+        Script("lab-1-script.js<br/>customArmy list"):::logic
+        DOM["Unit cards"]:::ui
+        LS[("localStorage<br/>cachedUnits · cachedArmyKey")]:::store
+        Page -->|"iframe"| HTML
+        HTML --> Script
+        Script <-->|"read · write cache"| LS
+        Script -->|"render"| DOM
+    end
+
+    subgraph Server["Next.js server"]
+        direction TB
+        Env[".env<br/>generalGoogleSheet"]:::config
+        Route["GET /api/csc-436/lab-1/units"]:::server
+        Env -.->|"API key"| Route
+    end
+
+    subgraph External["External services"]
+        direction TB
+        GS{{"Google Sheets API"}}:::external
+        Waha{{"wahapedia.ru"}}:::external
+    end
+
+    User --> Browser
+    Browser -->|"lab-1-script.js<br/>fetch on cache miss"| Server
+    Server -->|"Datasheets_models!A1:M<br/>to Google Sheets API"| External
+    Browser -.->|"Unit cards link<br/>View on Wahapedia"| External
+
+    classDef user fill:#F1F5F9,stroke:#475569,color:#0F172A
+    classDef ui fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
+    classDef logic fill:#EDE9FE,stroke:#7C3AED,color:#3B0764
+    classDef server fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef store fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef external fill:#F1F5F9,stroke:#64748B,color:#334155,stroke-dasharray:4 3
+    classDef config fill:#FFFFFF,stroke:#94A3B8,color:#334155,stroke-dasharray:2 2

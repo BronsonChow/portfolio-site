@@ -1,0 +1,103 @@
+---
+config:
+  theme: base
+  themeCSS: "background-color: #FFFFFF;"
+  themeVariables:
+    fontFamily: "Segoe UI"
+    background: "#FFFFFF"
+    primaryColor: "#E0F2FE"
+    primaryBorderColor: "#0284C7"
+    primaryTextColor: "#0C4A6E"
+    lineColor: "#64748B"
+    edgeLabelBackground: "#FFFFFF"
+    clusterBkg: "#F8FAFC"
+    clusterBorder: "#94A3B8"
+    titleColor: "#334155"
+    actorBkg: "#E0F2FE"
+    actorBorder: "#0284C7"
+    actorTextColor: "#0C4A6E"
+    actorLineColor: "#94A3B8"
+    signalColor: "#64748B"
+    signalTextColor: "#64748B"
+    labelBoxBkgColor: "#FEF3C7"
+    labelBoxBorderColor: "#D97706"
+    labelTextColor: "#78350F"
+    loopTextColor: "#64748B"
+    noteBkgColor: "#FEF3C7"
+    noteBorderColor: "#D97706"
+    sequenceNumberColor: "#FFFFFF"
+  flowchart:
+    useMaxWidth: false
+    curve: basis
+    nodeSpacing: 40
+    rankSpacing: 50
+    wrappingWidth: 320
+  sequence:
+    mirrorActors: false
+---
+flowchart LR
+    User(["User"]):::user
+
+    subgraph Browser["Browser"]
+        direction TB
+        Page["Lab3Page<br/>/csc-436/lab-3"]:::ui
+        BG["PageBackground"]:::ui
+        WS["CrusadeWorkspace"]:::ui
+        SB["Sidebar<br/>SidebarTabContent"]:::ui
+        CS["CrusadeSheet<br/>UnitRow · UnitDetails<br/>Wargear · PersonalNotes"]:::ui
+        AUM["AddUnitModal<br/>AddUnitForm"]:::ui
+        SUM["SearchUnitModal<br/>Fuse.js fuzzy search"]:::ui
+
+            UCU("useCustomUnits"):::logic
+            UDU("useDeletedUnits"):::logic
+            UUN("useUnitNotes"):::logic
+            UF("useFetch<br/>loading · error · retry"):::logic
+
+        LS[("localStorage<br/>crusade-custom-units-lab3<br/>crusade-deleted-unit-ids-lab3<br/>crusade-notes-lab3:{unit id}")]:::store
+
+        Page --> BG
+        Page -->|"sample_units"| WS
+        WS --> SB
+        SB -.->|"add · search · delete"| WS
+        WS --> CS
+        WS --> AUM
+        WS --> SUM
+        WS --> UCU
+        WS --> UDU
+        CS --> UUN
+        SUM --> UF
+        UCU <--> LS
+        UDU <--> LS
+        UUN <--> LS
+    end
+
+    subgraph Server["Next.js server"]
+        direction TB
+        Route["GET /api/csc-436/lab-3/[sheet]"]:::server
+        Reg("registry.ts<br/>find_sheet"):::logic
+        Defs("Sheet definitions<br/>units · wargear · abilities · leader<br/>composition · supply_limits<br/>keywords · detachment_abilities"):::logic
+        Cache[("use cache<br/>cacheLife hours")]:::store
+        GSH("google-sheets.ts<br/>fetch_ranges · error_response"):::logic
+        Env[".env<br/>generalGoogleSheet<br/>sheetID_GoogleSheet"]:::config
+        Route --> Reg
+        Reg --> Defs
+        Route --> Cache
+        Cache -->|"on miss"| GSH
+        Env -.->|"API key · sheet ID"| GSH
+    end
+
+    subgraph External["External services"]
+        GS{{"Google Sheets API"}}:::external
+    end
+
+    User --> Browser
+    Browser -->|"SearchUnitModal<br/>GET /units via useFetch<br/>7 parallel GETs<br/>?datasheet_id="| Server
+    Server -->|"google-sheets.ts<br/>values:batchGet"| External
+
+    classDef user fill:#F1F5F9,stroke:#475569,color:#0F172A
+    classDef ui fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
+    classDef logic fill:#EDE9FE,stroke:#7C3AED,color:#3B0764
+    classDef server fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef store fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef external fill:#F1F5F9,stroke:#64748B,color:#334155,stroke-dasharray:4 3
+    classDef config fill:#FFFFFF,stroke:#94A3B8,color:#334155,stroke-dasharray:2 2
