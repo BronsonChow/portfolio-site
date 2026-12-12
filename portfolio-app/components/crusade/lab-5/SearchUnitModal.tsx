@@ -1,9 +1,10 @@
 "use client";
 
-import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type SubmitEvent } from "react";
+import { useDeferredValue, useMemo, useRef, useState, type SubmitEvent } from "react";
 import Fuse from "fuse.js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faRotateRight, faSpinner, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faRotateRight, faSpinner } from "@fortawesome/free-solid-svg-icons";
+import Modal from "@/components/general/Modal";
 import type { SheetUnit, SheetUnitDetails } from "@/components/crusade/lab-5/data";
 import { modal_styles, search_unit_modal_styles, stat_columns, styles as sheet_styles } from "@/components/crusade/lab-5/styles";
 import { useFetch } from "@/components/crusade/lab-5/hooks/use-fetch";
@@ -26,9 +27,7 @@ type SearchUnitModalProps = {
 };
 
 export default function SearchUnitModal({ open, on_close, on_submit }: SearchUnitModalProps) {
-  const dialog_ref = useRef<HTMLDialogElement>(null);
   const form_ref = useRef<HTMLFormElement>(null);
-  const title_id = useId();
   const units_url = open ? get_units_url() : null;
   const { data: units, loading: units_loading, error: units_error, retry: retry_units } = useFetch<SheetUnit[]>(units_url);
   const [query, set_query] = useState("");
@@ -37,13 +36,6 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
   const [add_error, set_add_error] = useState(false);
   const add_request = useRef<AbortController | null>(null);
   const deferred_query = useDeferredValue(query.trim());
-
-  useEffect(() => {
-    const dialog = dialog_ref.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
 
   const fuse = useMemo(
     () => units && new Fuse(units, { keys: ["name"], threshold: 0.3, ignoreLocation: true }),
@@ -91,16 +83,16 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
             : null;
 
   return (
-    <dialog
-      ref={dialog_ref}
-      className={styles.dialog}
-      aria-labelledby={title_id}
-      onClose={(event) => {
-        if (event.target !== event.currentTarget) return;
+    <Modal
+      open={open}
+      title="Search And Add"
+      size="search"
+      on_request_close={on_close}
+      on_closed={() => {
         form_ref.current?.reset();
         add_request.current?.abort();
         add_request.current = null;
-        
+
         set_adding(false);
         set_add_error(false);
         set_query("");
@@ -110,21 +102,6 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
         on_close();
       }}
     >
-      <div className={styles.header}>
-        <h2 id={title_id} className={styles.title}>
-          Search And Add
-        </h2>
-        <button
-          type="button"
-          className={styles.close_button}
-          onClick={on_close}
-          aria-label="Close"
-          title="Close"
-        >
-          <FontAwesomeIcon icon={faXmark} className={styles.close_icon} />
-        </button>
-      </div>
-
       <form ref={form_ref} className={styles.form} onSubmit={submit}>
         <div className={styles.body}>
           <input
@@ -201,6 +178,6 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
           </button>
         </div>
       </form>
-    </dialog>
+    </Modal>
   );
 }

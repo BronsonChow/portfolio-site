@@ -1,9 +1,10 @@
 "use client";
 
-import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type SubmitEvent } from "react";
+import { useDeferredValue, useId, useMemo, useRef, useState, type SubmitEvent } from "react";
 import Fuse from "fuse.js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faRotateRight, faSpinner, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faRotateRight, faSpinner } from "@fortawesome/free-solid-svg-icons";
+import Modal from "@/components/general/Modal";
 import { sheet_unit_to_unit, type SheetUnit, type SheetUnitDetails, type Unit } from "@/components/crusade/lab-5/data";
 import { add_from_list_modal_styles, modal_styles, stat_columns, styles as sheet_styles } from "@/components/crusade/lab-5/styles";
 import { useFetch } from "@/components/crusade/lab-5/hooks/use-fetch";
@@ -41,9 +42,7 @@ type AddFromListModalProps = {
 };
 
 export default function AddFromListModal({ open, on_close, on_submit }: AddFromListModalProps) {
-  const dialog_ref = useRef<HTMLDialogElement>(null);
   const form_ref = useRef<HTMLFormElement>(null);
-  const title_id = useId();
   const hint_id = useId();
   const units_url = open ? get_units_url() : null;
   const { data: units, loading: units_loading, error: units_error, retry: retry_units } = useFetch<SheetUnit[]>(units_url);
@@ -52,13 +51,6 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
   const [add_error, set_add_error] = useState(false);
   const add_request = useRef<AbortController | null>(null);
   const deferred_text = useDeferredValue(text);
-
-  useEffect(() => {
-    const dialog = dialog_ref.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
 
   const lookup = useMemo(() => {
     if (!units) return null;
@@ -126,12 +118,12 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
             : null;
 
   return (
-    <dialog
-      ref={dialog_ref}
-      className={styles.dialog}
-      aria-labelledby={title_id}
-      onClose={(event) => {
-        if (event.target !== event.currentTarget) return;
+    <Modal
+      open={open}
+      title="Add From List"
+      size="search"
+      on_request_close={on_close}
+      on_closed={() => {
         form_ref.current?.reset();
         add_request.current?.abort();
         add_request.current = null;
@@ -144,21 +136,6 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
         on_close();
       }}
     >
-      <div className={styles.header}>
-        <h2 id={title_id} className={styles.title}>
-          Add From List
-        </h2>
-        <button
-          type="button"
-          className={styles.close_button}
-          onClick={on_close}
-          aria-label="Close"
-          title="Close"
-        >
-          <FontAwesomeIcon icon={faXmark} className={styles.close_icon} />
-        </button>
-      </div>
-
       <form ref={form_ref} className={styles.form} onSubmit={submit}>
         <div className={styles.body}>
           <p id={hint_id} className={styles.hint}>
@@ -244,6 +221,6 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
           </button>
         </div>
       </form>
-    </dialog>
+    </Modal>
   );
 }
