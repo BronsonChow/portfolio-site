@@ -29,6 +29,10 @@
   --icon-button-hover: #9B70FF;
   --icon-button-hover-foreground: #021327;
 
+  --user-button: var(--icon-button);
+  --user-button-foreground: var(--icon-button-foreground);
+  --user-button-hover-brightness: 100%;
+
   --sidebar: var(--navbar);
   --sidebar-foreground: var(--foreground);
   --sidebar-unit: #DAEBFF;
@@ -126,6 +130,8 @@
   --color-icon-button-foreground: var(--icon-button-foreground);
   --color-icon-button-hover: var(--icon-button-hover);
   --color-icon-button-hover-foreground: var(--icon-button-hover-foreground);
+  --color-user-button: var(--user-button);
+  --color-user-button-foreground: var(--user-button-foreground);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-unit: var(--sidebar-unit);

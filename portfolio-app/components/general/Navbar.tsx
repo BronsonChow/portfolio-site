@@ -15,8 +15,8 @@ import {
   csc_436,
   type NavItem,
 } from "@/data/navigation";
-import GoogleButton from "@/components/general/GoogleButton";
-import LoginModal, { open_login_modal } from "@/components/general/LoginModal";
+import LoginModal from "@/components/general/LoginModal";
+import UserMenu from "@/components/general/UserMenu";
 
 // Font Awesome's CSS is loaded in globals.css instead of being injected at runtime
 config.autoAddCss = false;
@@ -180,7 +180,7 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-icon-button-gap">
-          <GoogleButton variant="icon" label="Log in with Google" onClick={open_login_modal} />
+          <UserMenu />
           <ThemeToggle />
           <button
             type="button"

@@ -1,6 +1,8 @@
 :root {
   --default-border: #8BBCF9;
   --sidebar-inner-border: #0954AE;
+  --login-button-border: #3900BC;
+  --login-button-border-hover: #9B70FF;
 
   --navbar-border-width: 0.2rem;
   --navbar-border-color: var(--default-border);
@@ -13,6 +15,10 @@
 
   --icon-button-border-width: 0rem;
   --icon-button-border-color: var(--default-border);
+
+  --user-button-border-width: 0.2rem;
+  --user-button-border-color: var(--login-button-border);
+  --user-button-border-hover-color: var(--login-button-border-hover);
 
   --icon-box-border-width: 0rem;
   --icon-box-border-color: var(--default-border);
@@ -66,6 +72,7 @@
 @theme {
   --radius-nav-button: 0.4rem;
   --radius-icon-button: 0.4rem;
+  --radius-user-button: 9999px;
   --radius-google-button: 0.28rem; /* SVG radius */
   --radius-dropdown: 1rem;
   --radius-menu-item: 0.4rem;
@@ -88,6 +95,9 @@
 }
 @utility border-icon-button {
   border: var(--icon-button-border-width) solid var(--icon-button-border-color);
+}
+@utility border-user-button {
+  border: var(--user-button-border-width) solid var(--user-button-border-color);
 }
 @utility border-icon-box {
   border: var(--icon-box-border-width) solid var(--icon-box-border-color);

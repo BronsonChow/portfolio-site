@@ -25,6 +25,8 @@
   --spacing-dropdown-offset: 0.4rem;
   --spacing-dropdown-padding: 0.4rem;
   --spacing-dropdown-gap: 0.4rem;
+  --spacing-user-menu-width: 22rem;
+  --spacing-user-button: var(--spacing-nav-button);
 
   /* menu items (dropdowns and mobile menu) */
   --spacing-menu-item-padding: 0.4rem;

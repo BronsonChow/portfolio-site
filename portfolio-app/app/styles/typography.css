@@ -131,6 +131,8 @@
   /* navbar */
   --noto-weight-nav-button: 500;
   --noto-width-nav-button: var(--noto-width-navbar);
+  --noto-weight-user-button: var(--noto-weight-nav-button);
+  --noto-width-user-button: var(--noto-width-nav-button);
   --noto-weight-menu-title: 500;
   --noto-width-menu-title: var(--noto-width-navbar);
   --noto-weight-menu-link: 500;
@@ -212,6 +214,10 @@
 @utility noto-nav-button {
   font-weight: var(--noto-weight-nav-button);
   font-stretch: var(--noto-width-nav-button);
+}
+@utility noto-user-button {
+  font-weight: var(--noto-weight-user-button);
+  font-stretch: var(--noto-width-user-button);
 }
 @utility noto-menu-title {
   font-weight: var(--noto-weight-menu-title);
