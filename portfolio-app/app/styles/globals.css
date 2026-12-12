@@ -29,11 +29,6 @@
   --icon-button-hover: #9B70FF;
   --icon-button-hover-foreground: #021327;
 
-  --login-button: var(--icon-button);
-  --login-button-foreground: var(--icon-button-foreground);
-  --login-button-hover: var(--icon-button-hover);
-  --login-button-hover-foreground: var(--icon-button-hover-foreground);
-
   --sidebar: var(--navbar);
   --sidebar-foreground: var(--foreground);
   --sidebar-unit: #DAEBFF;
@@ -131,10 +126,6 @@
   --color-icon-button-foreground: var(--icon-button-foreground);
   --color-icon-button-hover: var(--icon-button-hover);
   --color-icon-button-hover-foreground: var(--icon-button-hover-foreground);
-  --color-login-button: var(--login-button);
-  --color-login-button-foreground: var(--login-button-foreground);
-  --color-login-button-hover: var(--login-button-hover);
-  --color-login-button-hover-foreground: var(--login-button-hover-foreground);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-unit: var(--sidebar-unit);

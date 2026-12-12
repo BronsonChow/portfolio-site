@@ -9,6 +9,7 @@ const dialog_base = "noto-modal m-auto flex flex-col overflow-hidden rounded-mod
 const size_styles = {
   form: "h-modal-height max-h-modal-max-height w-modal-width-mobile max-w-modal-width",
   search: "h-search-unit-modal-height max-h-search-unit-modal-max-height w-search-unit-modal-width-mobile max-w-search-unit-modal-width",
+  login: "max-h-modal-max-height w-login-modal-width-mobile max-w-login-modal-width",
 };
 
 export type ModalSize = keyof typeof size_styles;

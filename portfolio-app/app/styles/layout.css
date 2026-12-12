@@ -17,7 +17,6 @@
   --spacing-nav-button-padding-y: 0rem;
   --spacing-nav-button-gap: 0;
   --spacing-icon-button-gap: 0.4rem;
-  --spacing-login-button-padding-x: 1rem;
   --spacing-icon: 1.4rem;
   --spacing-caret: 1.2rem;
 
@@ -103,6 +102,14 @@
 
   /* add from list modal (shares the search unit modal's size) */
   --spacing-unit-list-input: 2.4rem;
+
+  /* Google sign-in button in the login modal (Google's images are 40px tall) */
+  --spacing-google-button: 2.8rem;
+
+  /* login modal (height fits its content) */
+  --spacing-login-modal-width: 24rem;
+  --spacing-login-modal-width-mobile: 95%;
+  --spacing-login-modal-gap: 0.6rem;
 
   /* confirm dialog (discard changes, delete confirmations) */
   --spacing-confirm-width: 22rem;

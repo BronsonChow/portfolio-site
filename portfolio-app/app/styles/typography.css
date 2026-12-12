@@ -2,7 +2,6 @@
   /* navbar */
   --text-brand: 1.4rem;
   --text-nav: 1.2rem;
-  --text-login: 1.2rem;
   --text-menu-title: 1.2rem;
   --text-menu-description: 1rem;
   --text-menu-note: 1rem;
@@ -132,8 +131,6 @@
   /* navbar */
   --noto-weight-nav-button: 500;
   --noto-width-nav-button: var(--noto-width-navbar);
-  --noto-weight-login-button: 500;
-  --noto-width-login-button: var(--noto-width-navbar);
   --noto-weight-menu-title: 500;
   --noto-width-menu-title: var(--noto-width-navbar);
   --noto-weight-menu-link: 500;
@@ -215,10 +212,6 @@
 @utility noto-nav-button {
   font-weight: var(--noto-weight-nav-button);
   font-stretch: var(--noto-width-nav-button);
-}
-@utility noto-login-button {
-  font-weight: var(--noto-weight-login-button);
-  font-stretch: var(--noto-width-login-button);
 }
 @utility noto-menu-title {
   font-weight: var(--noto-weight-menu-title);
