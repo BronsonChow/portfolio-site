@@ -33,6 +33,14 @@
   --user-button-foreground: var(--icon-button-foreground);
   --user-button-hover-brightness: 100%;
 
+  /* cloud sync status chip (lab 5, bottom-right corner) */
+  --sync-status-background: var(--popover);
+  --sync-status-foreground: var(--popover-foreground);
+  --sync-status-icon: var(--sync-status-foreground);
+  --sync-status-error: var(--delete);
+  --sync-status-link: var(--sync-status-foreground);
+  --sync-status-link-hover: var(--accent-foreground);
+
   --sidebar: var(--navbar);
   --sidebar-foreground: var(--foreground);
   --sidebar-unit: #DAEBFF;
@@ -132,6 +140,12 @@
   --color-icon-button-hover-foreground: var(--icon-button-hover-foreground);
   --color-user-button: var(--user-button);
   --color-user-button-foreground: var(--user-button-foreground);
+  --color-sync-status-background: var(--sync-status-background);
+  --color-sync-status-foreground: var(--sync-status-foreground);
+  --color-sync-status-icon: var(--sync-status-icon);
+  --color-sync-status-error: var(--sync-status-error);
+  --color-sync-status-link: var(--sync-status-link);
+  --color-sync-status-link-hover: var(--sync-status-link-hover);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-unit: var(--sidebar-unit);

@@ -20,6 +20,9 @@
   --user-button-border-color: var(--login-button-border);
   --user-button-border-hover-color: var(--login-button-border-hover);
 
+  --sync-status-border-width: var(--navbar-border-width);
+  --sync-status-border-color: var(--navbar-border-color);
+
   --icon-box-border-width: 0rem;
   --icon-box-border-color: var(--default-border);
 
@@ -75,6 +78,7 @@
   --radius-user-button: 9999px;
   --radius-google-button: 0.28rem; /* SVG radius */
   --radius-dropdown: 1rem;
+  --radius-sync-status: var(--radius-dropdown);
   --radius-menu-item: 0.4rem;
   --radius-icon-box: 0.4rem;
   --radius-sidebar-item: 0.4rem;
@@ -98,6 +102,9 @@
 }
 @utility border-user-button {
   border: var(--user-button-border-width) solid var(--user-button-border-color);
+}
+@utility border-sync-status {
+  border: var(--sync-status-border-width) solid var(--sync-status-border-color);
 }
 @utility border-icon-box {
   border: var(--icon-box-border-width) solid var(--icon-box-border-color);

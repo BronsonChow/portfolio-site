@@ -8,6 +8,7 @@ import Sidebar from "@/components/crusade/lab-5/Sidebar";
 import AddUnitModal from "@/components/crusade/lab-5/AddUnitModal";
 import SearchUnitModal from "@/components/crusade/lab-5/SearchUnitModal";
 import AddFromListModal from "@/components/crusade/lab-5/AddFromListModal";
+import SyncStatus from "@/components/crusade/lab-5/SyncStatus";
 import ConfirmDialog from "@/components/general/ConfirmDialog";
 import { sheet_unit_to_unit } from "@/components/crusade/lab-5/data";
 import { styles } from "@/components/crusade/lab-5/styles";
@@ -112,6 +113,7 @@ export default function CrusadeWorkspace() {
           </div>
         )}
       </div>
+      <SyncStatus />
       <AddUnitModal
         open={adding_unit}
         on_discard={() => set_adding_unit(false)}

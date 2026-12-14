@@ -128,6 +128,12 @@
   --spacing-delete-button-y: 0.4rem;
   --spacing-delete-button-gap: 0.4rem;
   --spacing-delete-button-icon: 2rem;
+
+  /* cloud sync status chip (lab 5, pinned to the bottom-right corner) */
+  --spacing-sync-status-offset: var(--spacing-navbar-padding);
+  --spacing-sync-status-x: var(--spacing-menu-item-padding);
+  --spacing-sync-status-y: var(--spacing-cell-padding);
+  --spacing-sync-status-gap: var(--spacing-cell-padding);
 }
 
 :root {
