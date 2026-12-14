@@ -90,8 +90,6 @@ export default function LoginModal() {
       }}
     >
       <div className={styles.body}>
-        {/* <p className={styles.text}>Sign in with Google.</p> */}
-
         {message && (
           <p className={styles.error} role="alert">
             {message}

@@ -36,11 +36,6 @@ export function useCustomUnits() {
 
   const add_unit = useCallback((unit: Omit<Unit, "id">) => add_units([unit])[0], [add_units]);
 
-  // Kept for a future "edit unit" feature.
-  // const update_unit = useCallback((unit: Unit) => {
-  //   store.write(store.read().map((current) => (current.id === unit.id ? unit : current)));
-  // }, []);
-
   const remove_units = useCallback((ids: Iterable<number>) => {
     const removed = new Set(ids);
     store.write(store.read().filter((unit) => !removed.has(unit.id)));

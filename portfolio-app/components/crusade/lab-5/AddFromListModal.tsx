@@ -106,7 +106,7 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
   };
 
   const status: Status | null = units_error
-    ? { kind: "error", text: "Couldn't load the unit list from Google Sheets.", retry: "units" }
+    ? { kind: "error", text: "Couldn't load the unit list.", retry: "units" }
     : units_loading || !units
       ? { kind: "loading", text: "Loading units..." }
       : add_error
