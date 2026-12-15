@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDragon, faLock, faShrimp, faStar, faUnlock } from "@fortawesome/free-solid-svg-icons";
 import type { User } from "@supabase/supabase-js";
 import { open_login_modal } from "@/components/general/LoginModal";
-import { locked_shrimp_store, random_shrimp, shrimp_count_store } from "@/lib/shrimp-colors";
+import { locked_shrimp_store, random_shrimp, shrimp_count_store, type Shrimp } from "@/lib/shrimp-colors";
 import { create_browser_supabase } from "@/lib/supabase/client";
 import { useUser } from "@/lib/supabase/use-user";
 
@@ -18,7 +18,10 @@ const styles = {
   avatar_button: "inline-flex size-user-button shrink-0 items-center justify-center overflow-hidden rounded-user-button user-button-border transition-[filter,border-color] hover:border-(--user-button-border-hover-color) hover:brightness-(--user-button-hover-brightness) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
   avatar_icon: "size-user-button-icon",
   star: "pointer-events-none absolute top-0 right-0 size-user-button-star user-button-star-border",
-  menu: "absolute top-full right-0 z-50 mt-dropdown-offset flex w-user-menu-width flex-col overflow-hidden rounded-modal modal-border bg-popover text-popover-foreground shadow-lg animate-in fade-in slide-in-from-top-2",
+  roll_result: "pointer-events-none absolute inset-y-0 right-full mr-icon-button-gap flex w-max max-w-roll-result-width-mobile items-center text-right text-roll-result-mobile noto-menu-title text-balance max-md:bg-navbar md:max-w-roll-result-width md:text-roll-result",
+  word: "inline-block whitespace-nowrap",
+  letter: "inline-block bounce-letter",
+  menu: "absolute top-full right-0 max-md:fixed max-md:top-navbar-height max-md:right-navbar-padding z-50 mt-dropdown-offset flex w-user-menu-width max-w-user-menu-width-mobile flex-col overflow-hidden rounded-modal modal-border bg-popover text-popover-foreground shadow-lg animate-in fade-in slide-in-from-top-2",
   header: "flex min-h-modal-close min-w-0 flex-col justify-center modal-header-border bg-modal-header px-modal-padding",
   title: "truncate font-modal text-modal-title text-modal-header-foreground noto-modal-title",
   email: "truncate text-menu-description text-muted-foreground",
@@ -58,6 +61,7 @@ function AccountMenu({ user }: { user: User }) {
   const locked = locked_shrimp !== null;
   const shrimp = locked_shrimp ?? unlocked_shrimp;
   const shrimp_counts = useSyncExternalStore(shrimp_count_store.subscribe, shrimp_count_store.read, shrimp_count_store.read);
+  const [result, set_result] = useState<Shrimp["result"]>(null);
   const [open, set_open] = useState(false);
   const [signing_out, set_signing_out] = useState(false);
   const wrapper_ref = useRef<HTMLDivElement>(null);
@@ -82,9 +86,17 @@ function AccountMenu({ user }: { user: User }) {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!result) return;
+    const timer = setTimeout(() => set_result(null), result.bounce_ms);
+    return () => clearTimeout(timer);
+  }, [result]);
+
   const randomize = () => {
     const counts = shrimp_count_store.read();
-    set_shrimp(random_shrimp());
+    const next = random_shrimp();
+    set_shrimp(next);
+    set_result(next.result);
     shrimp_count_store.write({ ...counts, [user.id]: (counts[user.id] ?? 0) + 1 });
   };
 
@@ -118,6 +130,12 @@ function AccountMenu({ user }: { user: User }) {
       {shrimp.star && <FontAwesomeIcon icon={faStar} className={styles.star} style={shrimp.star} />}
 
       {open && (
+        <p role="status" className={styles.roll_result}>
+          {result && <BouncingText text={result.text} />}
+        </p>
+      )}
+
+      {open && (
         <div id={menu_id} className={styles.menu}>
           <div className={styles.header}>
             <span className={styles.title}>{name}</span>
@@ -125,7 +143,7 @@ function AccountMenu({ user }: { user: User }) {
           </div>
           <div className={styles.body}>
             <div className={styles.shrimp_row}>
-              <button type="button" className={styles.menu_item} onClick={randomize} disabled={locked}>
+              <button type="button" className={styles.menu_item} onClick={randomize} disabled={locked || result !== null}>
                 Randomize my shrimp
                 <span className={styles.shrimp_count}>{shrimp_counts[user.id] ?? 0}</span>
               </button>
@@ -147,5 +165,31 @@ function AccountMenu({ user }: { user: User }) {
         </div>
       )}
     </div>
+  );
+}
+
+function BouncingText({ text }: { text: string }) {
+  const words = text.split(" ");
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden>
+        {words.map((word, w) => {
+          const start = words.slice(0, w).join(" ").length;
+          return (
+            <Fragment key={w}>
+              {w > 0 && " "}
+              <span className={styles.word}>
+                {[...word].map((letter, i) => (
+                  <span key={i} className={styles.letter} style={{ animationDelay: `${(start + i - text.length) * 40}ms` }}>
+                    {letter}
+                  </span>
+                ))}
+              </span>
+            </Fragment>
+          );
+        })}
+      </span>
+    </>
   );
 }

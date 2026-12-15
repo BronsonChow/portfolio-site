@@ -76,6 +76,12 @@
   --text-text-field: 1.2rem;
   --font-text-field: var(--font-modal);
 
+  /* shrimp gamble text next to the user button */
+  --text-roll-result: 1.2rem;
+  --text-roll-result--line-height: 1.1;
+  --text-roll-result-mobile: 0.9rem;
+  --text-roll-result-mobile--line-height: 1.1;
+
   /* login modal (text below the log in button) */
   --text-login-text: 1.2rem;
   --text-login-link: var(--text-login-text);
@@ -333,4 +339,19 @@
 @utility noto-delete-button {
   font-weight: var(--noto-weight-delete-button);
   font-stretch: var(--noto-width-delete-button);
+}
+
+@utility bounce-letter {
+  animation: bounce-letter 139ms ease-out infinite alternate;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@keyframes bounce-letter {
+  from {
+    transform: translateY(0.2rem);
+  }
+  to {
+    transform: translateY(-0.2rem);
+  }
 }

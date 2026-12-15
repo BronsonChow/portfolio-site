@@ -1,20 +1,36 @@
 import { create_local_store } from "@/lib/local-store";
 
 type Rgb = [number, number, number];
-type Shrimp = {
+export type Shrimp = {
   colors: { color: string; backgroundColor: string };
   star: { color: string; stroke?: string } | null;
   is_dragon: boolean;
+  result: { text: string; bounce_ms: number } | null;
 };
 
 const max_chroma = 0.3;
 const min_contrast = 3;
 const dragon_chance = 0.01;
 
+const bounce_ms = 2000;
+const roll_texts = {
+  star: "Nice! You got a star!",
+  dragon: "Woah!! You got a dragon!",
+  star_dragon: "Absolute cinema!!! You got a STAR DRAGON!",
+};
+
 const star_colors = [
   { hex: "#000000", match_percent: 0.999, star_hex: "#C4C4C4", star_border_hex: "#021327" },
   { hex: "#FFFFFF", match_percent: 0.99, star_hex: "#FFD700", star_border_hex: "#7F6921" },
-  { hex: "#3900BC", match_percent: 0.999, star_hex: "#2AE4CC", star_border_hex: "#FFD700" },
+  {
+    hex: "#3900BC",
+    match_percent: 0.999,
+    star_hex: "#2AE4CC",
+    star_border_hex: "#FFD700",
+    bounce_ms: 5000,
+    star_text: "No shot!!!! You got the LEGENDARY STAR!",
+    star_dragon_text: "You just rolled a 1 in 74 million odds!!!!!",
+  },
 ];
 
 function seeded_random(seed: number) {
@@ -84,10 +100,17 @@ export function random_shrimp(): Shrimp {
   const [star] = shown.flatMap((color) =>
     star_colors.filter(({ hex, match_percent }) => color_match(color, hex_to_rgb(hex)) >= match_percent),
   );
+  const is_dragon = Math.random() < dragon_chance;
+  const star_text = is_dragon ? (star?.star_dragon_text ?? roll_texts.star_dragon) : (star?.star_text ?? roll_texts.star);
   return {
     colors,
     star: star ? { color: star.star_hex, stroke: star.star_border_hex } : null,
-    is_dragon: Math.random() < dragon_chance,
+    is_dragon,
+    result: star
+      ? { text: star_text, bounce_ms: star.bounce_ms ?? bounce_ms }
+      : is_dragon
+        ? { text: roll_texts.dragon, bounce_ms }
+        : null,
   };
 }
 
@@ -98,6 +121,7 @@ function parse_shrimp(data: unknown): Shrimp | null {
     colors: { color: colors.color, backgroundColor: colors.backgroundColor },
     star: typeof star?.color === "string" ? { color: star.color, stroke: star.stroke } : null,
     is_dragon: is_dragon === true,
+    result: null,
   };
 }
 
