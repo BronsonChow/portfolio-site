@@ -501,7 +501,7 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 
   Lab 5 keeps each signed-in user's units and notes here. The owner always comes from the token, so you can only ever read or replace your own.
   The API queries `user_data` as you (the publishable key plus your token), so Supabase's row level security enforces this too.
-  The only key so far is `crusade-lab5`.
+  The keys are `crusade-lab5` (below) and `profile-icon` (the navbar shrimp).
 
   ### Load
 
@@ -553,6 +553,20 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
   - **Response :** `200 OK`, the new save time. The database sets it, so it works as a version number
   ```json
   { "updated_at": "2026-12-14T21:03:11.482791+00:00" }
+  ```
+
+  ### Profile icon
+
+  Loads and saves the same way at `/api/user-data/profile-icon`, with its own body. `locked` is the shrimp to keep showing, or `null` when it's unlocked. `count` is how many times it was randomized.
+  ```json
+  {
+    "locked": {
+      "colors": { "color": "oklch(0.9 0.1 140)", "backgroundColor": "oklch(0.1 0.1 320)" },
+      "star": { "color": "#FFD700", "stroke": "#7F6921" },
+      "is_dragon": false
+    },
+    "count": 12
+  }
   ```
 </details>
 

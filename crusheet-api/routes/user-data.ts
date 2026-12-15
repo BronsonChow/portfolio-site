@@ -1,8 +1,8 @@
-// routes/user-data.ts: each user's saved documents, e.g. lab 5's units and notes.
+// routes/user-data.ts: each user's saved documents
 // Login is required for everything here, and the owner always comes from the token.
 
 import { Router } from "express";
-import { checkDataKey, validateSnapshot } from "../middleware/validate.js";
+import { checkDataKey, validateSavedData } from "../middleware/validate.js";
 import { requireAuth } from "../middleware/require-auth.js";
 import { limitWrites } from "../middleware/rate-limit.js";
 import { getUserData, saveUserData } from "../services/user-data.js";
@@ -15,7 +15,8 @@ router.get("/:key", requireAuth, checkDataKey, async (req, res) => {
 });
 
 // PUT /api/user-data/crusade-lab5   { units: [...], notes: {...} } -> { updated_at }
-router.put("/:key", requireAuth, limitWrites, checkDataKey, validateSnapshot, async (req, res) => {
+// PUT /api/user-data/profile-icon   { locked: {...} or null, count: 12 } -> { updated_at }
+router.put("/:key", requireAuth, limitWrites, checkDataKey, validateSavedData, async (req, res) => {
   res.json(await saveUserData(req.token!, req.user!.id, req.dataKey!, req.snapshot!));
 });
 

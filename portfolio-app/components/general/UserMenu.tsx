@@ -1,11 +1,12 @@
 "use client";
 
-import { Fragment, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDragon, faLock, faShrimp, faStar, faUnlock } from "@fortawesome/free-solid-svg-icons";
 import type { User } from "@supabase/supabase-js";
 import { open_login_modal } from "@/components/general/LoginModal";
-import { locked_shrimp_store, random_shrimp, shrimp_count_store, type Shrimp } from "@/lib/shrimp-colors";
+import { useProfileIcon } from "@/lib/profile-icon";
+import { random_shrimp, type Shrimp } from "@/lib/shrimp-colors";
 import { create_browser_supabase } from "@/lib/supabase/client";
 import { useUser } from "@/lib/supabase/use-user";
 
@@ -57,10 +58,9 @@ export default function UserMenu() {
 function AccountMenu({ user }: { user: User }) {
   const { name, email } = profile(user);
   const [unlocked_shrimp, set_shrimp] = useState(random_shrimp);
-  const locked_shrimp = useSyncExternalStore(locked_shrimp_store.subscribe, locked_shrimp_store.read, () => null);
-  const locked = locked_shrimp !== null;
-  const shrimp = locked_shrimp ?? unlocked_shrimp;
-  const shrimp_counts = useSyncExternalStore(shrimp_count_store.subscribe, shrimp_count_store.read, shrimp_count_store.read);
+  const icon = useProfileIcon(user.id);
+  const locked = icon.locked !== null;
+  const shrimp = icon.locked ?? unlocked_shrimp;
   const [result, set_result] = useState<Shrimp["result"]>(null);
   const [open, set_open] = useState(false);
   const [signing_out, set_signing_out] = useState(false);
@@ -93,20 +93,20 @@ function AccountMenu({ user }: { user: User }) {
   }, [result]);
 
   const randomize = () => {
-    const counts = shrimp_count_store.read();
     const next = random_shrimp();
     set_shrimp(next);
     set_result(next.result);
-    shrimp_count_store.write({ ...counts, [user.id]: (counts[user.id] ?? 0) + 1 });
+    icon.count_roll();
   };
 
   const toggle_lock = () => {
     set_shrimp(shrimp);
-    locked_shrimp_store.write(locked ? null : shrimp);
+    icon.set_locked(locked ? null : shrimp);
   };
 
   const sign_out = async () => {
     set_signing_out(true);
+    await icon.save_now();
     await create_browser_supabase().auth.signOut();
     set_signing_out(false);
     set_open(false);
@@ -145,7 +145,7 @@ function AccountMenu({ user }: { user: User }) {
             <div className={styles.shrimp_row}>
               <button type="button" className={styles.menu_item} onClick={randomize} disabled={locked || result !== null}>
                 Randomize my shrimp
-                <span className={styles.shrimp_count}>{shrimp_counts[user.id] ?? 0}</span>
+                <span className={styles.shrimp_count}>{icon.count}</span>
               </button>
               <button
                 type="button"

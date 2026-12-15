@@ -1,5 +1,3 @@
-import { create_local_store } from "@/lib/local-store";
-
 type Rgb = [number, number, number];
 export type Shrimp = {
   colors: { color: string; backgroundColor: string };
@@ -114,7 +112,7 @@ export function random_shrimp(): Shrimp {
   };
 }
 
-function parse_shrimp(data: unknown): Shrimp | null {
+export function parse_shrimp(data: unknown): Shrimp | null {
   const { colors, star, is_dragon } = (data ?? {}) as Partial<Shrimp>;
   if (typeof colors?.color !== "string" || typeof colors.backgroundColor !== "string") return null;
   return {
@@ -124,13 +122,3 @@ function parse_shrimp(data: unknown): Shrimp | null {
     result: null,
   };
 }
-
-// The shrimp to keep showing while it's locked, or null when it's unlocked
-export const locked_shrimp_store = create_local_store<Shrimp | null>("locked-shrimp", null, parse_shrimp);
-
-function parse_counts(data: unknown): Record<string, number> {
-  return Object.fromEntries(Object.entries(data ?? {}).filter(([, count]) => Number.isSafeInteger(count)));
-}
-
-// How many times each user (by id) has randomized the shrimp in this browser
-export const shrimp_count_store = create_local_store<Record<string, number>>("shrimp-counts", {}, parse_counts);

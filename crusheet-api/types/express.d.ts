@@ -11,7 +11,7 @@
 //   validateListQuery -> req.listOptions
 //   checkDatasheetQuery -> req.datasheetId
 //   checkDataKey      -> req.dataKey
-//   validateSnapshot  -> req.snapshot
+//   validateSavedData -> req.snapshot
 
 import type { User } from "@supabase/supabase-js";
 import type { Json, TablesInsert, TablesUpdate } from "./database.types.js";
@@ -25,10 +25,19 @@ export type ListOptions = {
   offset: number;
 };
 
-// The checked PUT /api/user-data/:key body (see validateSnapshot in middleware/validate.js).
+// The checked PUT /api/user-data/:key bodies (see validateSavedData in middleware/validate.js).
 export type Snapshot = {
   units: { [key: string]: Json }[];
   notes: Record<string, string>;
+};
+
+export type ProfileIcon = {
+  locked: {
+    colors: { color: string; backgroundColor: string };
+    star: { color: string; stroke?: string } | null;
+    is_dragon: boolean;
+  } | null;
+  count: number;
 };
 
 declare global {
@@ -44,7 +53,7 @@ declare global {
       listOptions?: ListOptions;
       datasheetId?: string;
       dataKey?: string;
-      snapshot?: Snapshot;
+      snapshot?: Snapshot | ProfileIcon;
     }
   }
 }

@@ -311,7 +311,7 @@ export function mergeAbilityEntry(entry, changes, i) {
 // GET/PUT /api/user-data/:key
 // One saved document per user per key. Only the keys below are accepted.
 
-export const DATA_KEYS = ["crusade-lab5"];
+export const DATA_KEYS = ["crusade-lab5", "profile-icon"];
 export const MAX_SAVED_UNITS = 500;
 export const MAX_NOTE_LENGTH = 5000;
 
@@ -365,4 +365,48 @@ export function validateSnapshot(req, res, next) {
 
   req.snapshot = { units, notes };
   next();
+}
+
+const isColor = (value) => isText(value) && value.length <= 100;
+
+// PUT body: { locked: { colors, star, is_dragon } or null, count: 12 }
+// locked is the shrimp to keep showing, count is how many times it was randomized.
+export function validateProfileIcon(req, res, next) {
+  const { locked, count, ...unknown } = isPlainObject(req.body) ? req.body : {};
+  if (Object.keys(unknown).length > 0) {
+    return res.status(400).json({ error: `Unknown field(s): ${Object.keys(unknown).join(", ")}. Allowed: locked, count` });
+  }
+  if (!Number.isSafeInteger(count) || count < 0) {
+    return res.status(400).json({ error: "count must be a whole number, 0 or more" });
+  }
+  if (locked === null) {
+    req.snapshot = { locked, count };
+    return next();
+  }
+
+  if (!isPlainObject(locked)) return res.status(400).json({ error: "locked must be an object or null" });
+  const { colors, star, is_dragon } = locked;
+  if (!isColor(colors?.color) || !isColor(colors.backgroundColor)) {
+    return res.status(400).json({ error: "locked.colors needs a color and a backgroundColor" });
+  }
+  if (star !== null && (!isColor(star?.color) || (star.stroke !== undefined && !isColor(star.stroke)))) {
+    return res.status(400).json({ error: "locked.star must be null or { color, stroke }" });
+  }
+  if (typeof is_dragon !== "boolean") return res.status(400).json({ error: "locked.is_dragon must be true or false" });
+
+  req.snapshot = {
+    locked: {
+      colors: { color: colors.color, backgroundColor: colors.backgroundColor },
+      star: star && { color: star.color, ...(star.stroke && { stroke: star.stroke }) },
+      is_dragon,
+    },
+    count,
+  };
+  next();
+}
+
+// Each key has its own body shape. Goes after checkDataKey.
+export function validateSavedData(req, res, next) {
+  const validate = req.dataKey === "profile-icon" ? validateProfileIcon : validateSnapshot;
+  validate(req, res, next);
 }
