@@ -2,7 +2,6 @@
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCloud, faCloudArrowUp, faTriangleExclamation, faHardDrive } from "@fortawesome/free-solid-svg-icons";
-import { open_login_modal } from "@/components/general/LoginModal";
 import { useCloudSync } from "@/components/crusade/lab-5/hooks/use-cloud-sync";
 
 const styles = {

@@ -67,6 +67,9 @@
 
   --font-modal: var(--font-noto);
 
+  /* login modal */
+  --text-login-field: 1.2rem;
+
   /* confirm dialog */
   --text-confirm: 1.2rem;
   --text-confirm-button: 1rem;

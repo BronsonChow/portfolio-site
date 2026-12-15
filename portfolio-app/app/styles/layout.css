@@ -109,9 +109,11 @@
   --spacing-google-button: 2.8rem;
 
   /* login modal (height fits its content) */
-  --spacing-login-modal-width: 24rem;
+  --spacing-login-modal-width: 30rem;
   --spacing-login-modal-width-mobile: 95%;
   --spacing-login-modal-gap: 0.6rem;
+  --spacing-login-input-x: 0.4rem;
+  --spacing-login-input-y: 0.2rem;
 
   /* confirm dialog (discard changes, delete confirmations) */
   --spacing-confirm-width: 22rem;

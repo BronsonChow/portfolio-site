@@ -3,13 +3,13 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import type { User } from "@supabase/supabase-js";
-import GoogleButton from "@/components/general/GoogleButton";
 import { open_login_modal } from "@/components/general/LoginModal";
 import { create_browser_supabase } from "@/lib/supabase/client";
 import { useUser } from "@/lib/supabase/use-user";
 
 const styles = {
   placeholder: "size-user-button shrink-0",
+  login_button: "inline-flex h-nav-button shrink-0 items-center justify-center rounded-icon-button border-icon-button bg-icon-button px-nav-button-padding-x text-nav text-icon-button-foreground noto-nav-button transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
   wrapper: "relative flex",
   avatar_button: "inline-flex size-user-button shrink-0 items-center justify-center overflow-hidden rounded-user-button border-user-button bg-user-button text-user-button-foreground noto-user-button transition-[filter,border-color] hover:border-(--user-button-border-hover-color) hover:brightness-(--user-button-hover-brightness) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
   avatar: "size-full object-cover",
@@ -31,7 +31,13 @@ export default function UserMenu() {
   const { user, loading } = useUser();
 
   if (loading) return <span className={styles.placeholder} aria-hidden />;
-  if (!user) return <GoogleButton variant="icon" label="Log in with Google" onClick={open_login_modal} />;
+  if (!user) {
+    return (
+      <button type="button" className={styles.login_button} onClick={open_login_modal}>
+        Log in
+      </button>
+    );
+  }
   return <AccountMenu user={user} />;
 }
 
