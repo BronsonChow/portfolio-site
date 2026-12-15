@@ -27,7 +27,7 @@ const star_colors = [
     star_border_hex: "#FFD700",
     bounce_ms: 5000,
     star_text: "No shot!!!! You got the LEGENDARY STAR!",
-    star_dragon_text: "You just rolled a 1 in 74 million odds!!!!!",
+    star_dragon_text: "You just rolled a 1 in 69 million odds!!!!!",
   },
 ];
 

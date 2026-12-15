@@ -31,7 +31,7 @@ Link : [crusheet-api.vercel.app](https://crusheet-api.vercel.app)
 | 500 requests per minute, per IP address | Every `/api/units`, `/api/sheets` and `/api/user-data` request | `429`, with a `Retry-After` header giving the seconds to wait |
 | 50 changes per minute, per user | `POST`, `PATCH` and `DELETE` on `/api/units`, and `PUT` on `/api/user-data` (shared) | `429`, with a `Retry-After` header |
 | 100 KB request body | Every request except `/api/user-data` | `413` |
-| 1 MB of saved data, 500 units, 10,000 characters per note | `PUT /api/user-data/{key}` | `413` for size, `400` for the rest |
+| 1 MB of saved data, 500 units, 5,000 characters per note | `PUT /api/user-data/{key}` | `413` for size, `400` for the rest |
 | 500 units per user | Creating a unit, through the API or straight through Supabase | `403` |
 
 - Each minute starts fresh on the whole minute, so a `429` lasts until the clock reaches the next minute.
@@ -663,9 +663,9 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 | 200 | `[]` from every `/api/sheets/...` path | The `sheet_*` tables are empty. Run `npm run sync:sheets`. |
 | 429 | `Too many requests. Try again in ... seconds.` | Over a rate limit. Wait the seconds given. See [Limits](#limits). |
 | 403 | `You can have at most 500 units...` | Delete one of your units before adding another. |
-| 404 | `No saved data called "..."` | Only `crusade-lab5` is a saved-data key. |
-| 400 | `units[0].name is required`, `notes key "..." must be a unit id` | The saved-data body failed a check. The message names the spot. |
-| 400 | `Unknown field(s): ...` | A saved-data body can only have `units` and `notes`. |
+| 404 | `No saved data called "..."` | The saved-data keys are `crusade-lab5` and `profile-icon`. |
+| 400 | `units[0].name is required`, `notes key "..." must be a unit id`, `count must be...`, `locked...` | The saved-data body failed a check. The message names the spot. |
+| 400 | `Unknown field(s): ...` | A saved-data body can only have `units` and `notes` for `crusade-lab5`, or `locked` and `count` for `profile-icon`. |
 | 413 | `The request body is too big...` / `Too much data to save...` | Over the size limit in [Limits](#limits). |
 
 **Seeing error bodies in PowerShell 5.1:** `Invoke-RestMethod` throws on 4xx/5xx and hides the JSON. Either use `curl.exe -i ...`, or catch the error:

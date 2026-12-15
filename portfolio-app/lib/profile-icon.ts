@@ -41,6 +41,8 @@ function read_icon(user_id: string): LocalIcon {
 
 function write_icon(user_id: string, icon: LocalIcon) {
   store.write({ ...store.read(), [user_id]: icon });
+  // The old lock was shared by the whole browser, so only the first account to use it keeps it
+  if (old_locked_store.read()) old_locked_store.write(null);
 }
 
 async function sync(user_id: string) {
