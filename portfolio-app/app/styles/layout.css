@@ -26,6 +26,7 @@
   --spacing-dropdown-padding: 0.4rem;
   --spacing-dropdown-gap: 0.4rem;
   --spacing-user-menu-width: 22rem;
+  --spacing-sign-out-width: 100%;
   --spacing-user-button: var(--spacing-nav-button);
   --spacing-user-button-icon: var(--spacing-icon);
   --spacing-user-button-star: 0.8rem;

@@ -16,11 +16,12 @@ const styles = {
   avatar_button: "inline-flex size-user-button shrink-0 items-center justify-center overflow-hidden rounded-user-button user-button-border transition-[filter,border-color] hover:border-(--user-button-border-hover-color) hover:brightness-(--user-button-hover-brightness) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
   avatar_icon: "size-user-button-icon",
   star: "pointer-events-none absolute top-0 right-0 size-user-button-star text-user-button-star",
-  menu: "absolute top-full right-0 z-50 mt-dropdown-offset flex w-user-menu-width flex-col gap-dropdown-gap rounded-dropdown border-dropdown bg-popover p-dropdown-padding text-popover-foreground shadow animate-in fade-in slide-in-from-top-2",
-  identity: "flex min-w-0 flex-col p-menu-item-padding",
-  name: "truncate text-menu-title noto-menu-title",
+  menu: "absolute top-full right-0 z-50 mt-dropdown-offset flex w-user-menu-width flex-col overflow-hidden rounded-modal modal-border bg-popover text-popover-foreground shadow-lg animate-in fade-in slide-in-from-top-2",
+  header: "flex min-h-modal-close min-w-0 flex-col justify-center modal-header-border bg-modal-header px-modal-padding",
+  title: "truncate font-modal text-modal-title text-modal-header-foreground noto-modal-title",
   email: "truncate text-menu-description text-muted-foreground",
-  sign_out: "w-full rounded-menu-item p-menu-item-padding text-left text-menu-title noto-menu-title hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-60",
+  body: "flex p-modal-padding",
+  sign_out: "w-sign-out-width rounded-menu-item p-menu-item-padding text-left text-menu-title noto-menu-title bg-icon-button text-icon-button-foreground transition-colors enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
 };
 
 function profile(user: User) {
@@ -96,13 +97,15 @@ function AccountMenu({ user }: { user: User }) {
 
       {open && (
         <div id={menu_id} className={styles.menu}>
-          <div className={styles.identity}>
-            <span className={styles.name}>{name}</span>
+          <div className={styles.header}>
+            <span className={styles.title}>{name}</span>
             {email && email !== name && <span className={styles.email}>{email}</span>}
           </div>
-          <button type="button" className={styles.sign_out} onClick={sign_out} disabled={signing_out}>
-            {signing_out ? "Signing out..." : "Sign out"}
-          </button>
+          <div className={styles.body}>
+            <button type="button" className={styles.sign_out} onClick={sign_out} disabled={signing_out}>
+              {signing_out ? "Signing out..." : "Sign out"}
+            </button>
+          </div>
         </div>
       )}
     </div>
