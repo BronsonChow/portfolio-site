@@ -23,7 +23,7 @@ config.autoAddCss = false;
 
 const styles = {
   // header bar
-  header: "sticky top-0 z-50 w-full border-navbar bg-navbar noto-navbar transition-colors",
+  header: "sticky top-0 z-50 w-full navbar-border bg-navbar noto-navbar transition-colors",
   header_scrolled:
     "bg-navbar/95 backdrop-blur-lg supports-[backdrop-filter]:bg-navbar/80",
   nav: "mx-auto flex h-navbar-height w-full max-w-content-width items-center justify-between px-navbar-padding",
@@ -58,7 +58,7 @@ const styles = {
 
   // dark-mode & mobile dropdown button
   icon_button:
-    "inline-flex size-nav-button shrink-0 items-center justify-center rounded-icon-button border-icon-button bg-icon-button text-icon-button-foreground transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    "inline-flex size-nav-button shrink-0 items-center justify-center rounded-icon-button icon-button-border bg-icon-button text-icon-button-foreground transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
   hamburger_line:
     "absolute left-0 h-0.5 w-full rounded-full bg-current transition-all duration-300",
 

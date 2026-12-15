@@ -24,7 +24,7 @@ import type { Unit } from "@/components/crusade/lab-5/data";
 import SidebarTabContent, { type Tab } from "@/components/crusade/lab-5/SidebarTabContent";
 
 const styles = {
-  aside: "noto-sidebar sticky top-sidebar-top flex h-sidebar-height shrink-0 flex-col overflow-hidden border-sidebar bg-sidebar/(--sidebar-opacity) text-sidebar-foreground transition-[width] duration-(--sidebar-duration) ease-in-out",
+  aside: "noto-sidebar sticky top-sidebar-top flex h-sidebar-height shrink-0 flex-col overflow-hidden sidebar-border bg-sidebar/(--sidebar-opacity) text-sidebar-foreground transition-[width] duration-(--sidebar-duration) ease-in-out",
   aside_open: "w-sidebar-width",
   aside_closed: "w-sidebar-collapsed",
 
@@ -49,7 +49,7 @@ const styles = {
   dropdown_item_shown: "enabled:hover:bg-accent aria-pressed:bg-accent",
   dropdown_item_hidden: "bg-icon-button text-icon-button-foreground enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground",
   
-  dropdown_unit: "border-sidebar-unit px-sidebar-unit-x py-sidebar-unit-y",
+  dropdown_unit: "sidebar-unit-border px-sidebar-unit-x py-sidebar-unit-y",
   dropdown_first_unit: "mt-sidebar-units-gap",
   dropdown_unit_shown: "bg-sidebar-unit/(--sidebar-unit-opacity) enabled:hover:bg-sidebar-unit-hover/(--sidebar-unit-opacity)",
   dropdown_item_with_icon: "flex items-center gap-sidebar-padding px-sidebar-padding py-sidebar-dropdown-item-y",

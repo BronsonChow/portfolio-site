@@ -9,9 +9,9 @@ import { useUser } from "@/lib/supabase/use-user";
 
 const styles = {
   placeholder: "size-user-button shrink-0",
-  login_button: "inline-flex h-nav-button shrink-0 items-center justify-center rounded-icon-button border-icon-button bg-icon-button px-nav-button-padding-x text-nav text-icon-button-foreground noto-nav-button transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+  login_button: "inline-flex h-nav-button shrink-0 items-center justify-center rounded-icon-button icon-button-border bg-icon-button px-nav-button-padding-x text-nav text-icon-button-foreground noto-nav-button transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
   wrapper: "relative flex",
-  avatar_button: "inline-flex size-user-button shrink-0 items-center justify-center overflow-hidden rounded-user-button border-user-button bg-user-button text-user-button-foreground noto-user-button transition-[filter,border-color] hover:border-(--user-button-border-hover-color) hover:brightness-(--user-button-hover-brightness) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+  avatar_button: "inline-flex size-user-button shrink-0 items-center justify-center overflow-hidden rounded-user-button user-button-border bg-user-button text-user-button-foreground noto-user-button transition-[filter,border-color] hover:border-(--user-button-border-hover-color) hover:brightness-(--user-button-hover-brightness) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
   avatar: "size-full object-cover",
   menu: "absolute top-full right-0 z-50 mt-dropdown-offset flex w-user-menu-width flex-col gap-dropdown-gap rounded-dropdown border-dropdown bg-popover p-dropdown-padding text-popover-foreground shadow animate-in fade-in slide-in-from-top-2",
   identity: "flex min-w-0 flex-col p-menu-item-padding",

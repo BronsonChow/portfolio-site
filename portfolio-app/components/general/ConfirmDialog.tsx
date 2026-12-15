@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 
 const styles = {
-  confirm: "noto-modal m-auto w-confirm-width-mobile max-w-confirm-width rounded-modal border-modal bg-modal p-confirm-padding text-modal-foreground shadow-lg backdrop:bg-modal-backdrop/(--modal-backdrop-opacity) [&:not([open])]:hidden",
+  confirm: "noto-modal m-auto w-confirm-width-mobile max-w-confirm-width rounded-modal modal-border bg-modal p-confirm-padding text-modal-foreground shadow-lg backdrop:bg-modal-backdrop/(--modal-backdrop-opacity) [&:not([open])]:hidden",
   confirm_text: "font-modal text-confirm noto-confirm-text",
   confirm_details: "mt-confirm-gap max-h-confirm-list-max-height overflow-y-auto font-modal text-confirm-list",
   confirm_actions: "mt-confirm-gap flex justify-end gap-confirm-gap",
