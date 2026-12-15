@@ -22,28 +22,25 @@ export default function SyncStatus() {
       {status === "local" && (
         <>
           <FontAwesomeIcon icon={faHardDrive} className={styles.icon} aria-hidden />
-          <span>Saved in this browser.</span>
-          <button type="button" className={styles.link} onClick={open_login_modal}>
-            Log in to save to your account
-          </button>
+          <span>Saved locally</span>
         </>
       )}
       {status === "syncing" && (
         <>
           <FontAwesomeIcon icon={faCloudArrowUp} className={styles.icon} aria-hidden />
-          <span>Saving to your account...</span>
+          <span>Saving to account...</span>
         </>
       )}
       {status === "saved" && (
         <>
           <FontAwesomeIcon icon={faCloud} className={styles.icon} aria-hidden />
-          <span>Saved to your account</span>
+          <span>Saved to account</span>
         </>
       )}
       {status === "error" && (
         <>
           <FontAwesomeIcon icon={faTriangleExclamation} className={styles.error_icon} aria-hidden />
-          <span>Couldn&apos;t save to your account.</span>
+          <span>Couldn&apos;t save to account.</span>
           <button type="button" className={styles.link} onClick={retry}>
             Retry
           </button>

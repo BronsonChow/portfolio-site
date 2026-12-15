@@ -1,6 +1,6 @@
 // services/units-sample.js: the cook, using the sample_units array in memory.
 // Same function names and same answers as the Supabase version,
-// so the routes cannot tell the difference.
+// so the routes cannot tell the difference. The token goes unused: there is no database to check it.
 //
 // Heads up: on Vercel this array starts fresh whenever Vercel starts a new copy
 // of the API, so units you add here will not stick around. Supabase fixes that.
@@ -36,20 +36,20 @@ export async function getUnit(id) {
   return unit ? strip(unit) : null;
 }
 
-export async function createUnit(unit) {
+export async function createUnit(_token, unit) {
   const saved = { id: nextId++, ...unit };
   units.push(saved);
   return strip(saved);
 }
 
-export async function updateUnit(id, userId, changes) {
+export async function updateUnit(_token, id, userId, changes) {
   const unit = units.find((u) => u.id === id && u.user_id === userId);
   if (!unit) return null;
   Object.assign(unit, changes);
   return strip(unit);
 }
 
-export async function deleteUnit(id, userId) {
+export async function deleteUnit(_token, id, userId) {
   const before = units.length;
   units = units.filter((unit) => !(unit.id === id && unit.user_id === userId));
   return units.length < before;

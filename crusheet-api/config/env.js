@@ -29,6 +29,7 @@ function originList(name, fallback) {
 
 const supabaseUrl = read("SUPABASE_URL");
 const supabaseSecretKey = read("SUPABASE_SECRET_KEY");
+const supabasePublishableKey = read("SUPABASE_PUBLISHABLE_KEY");
 
 // Half a set of keys is almost always a typo, so stop and say which one is missing.
 if (supabaseUrl && !supabaseSecretKey) {
@@ -41,6 +42,7 @@ if (supabaseSecretKey && !supabaseUrl) {
 export const config = Object.freeze({
   supabaseUrl,
   supabaseSecretKey,
+  supabasePublishableKey, // for supabaseAs() in data/supabase.ts
   googleSheetId: read("GOOGLE_SHEET_ID"),
   googleSheetsApiKey: read("GOOGLE_SHEETS_API_KEY"),
   // No Supabase keys? The API still works, using the sample_units from data/crusade.js.

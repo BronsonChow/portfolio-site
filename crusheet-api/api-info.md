@@ -500,6 +500,7 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
   ### One saved document per user per key
 
   Lab 5 keeps each signed-in user's units and notes here. The owner always comes from the token, so you can only ever read or replace your own.
+  The API queries `user_data` as you (the publishable key plus your token), so Supabase's row level security enforces this too.
   The only key so far is `crusade-lab5`.
 
   ### Load
@@ -642,6 +643,7 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 | 404 | `Unit 12 has no wargear entry 3` | The index is past the end of the list. Indexes start at 0, GET the unit to check the index. |
 | 404 | `Nothing at PATCH /api/units/...` | The live API isn't updated. |
 | 500 | `Login needs Supabase...` | Add `SUPABASE_URL` and `SUPABASE_SECRET_KEY` locally in `crusheet-api/.env` and restart. |
+| 500 | `Something went wrong...` from `/api/user-data`, or when changing a unit | Check that `SUPABASE_PUBLISHABLE_KEY` is set on the API, then restart or redeploy. |
 | 400 | `datasheet_id query parameter is required` | Add `?datasheet_id=...` to a `/api/sheets/...` path (all but `units`). |
 | 503 | `The sheet data needs Supabase...` | Same fix as above, then run `npm run sync:sheets`. |
 | 200 | `[]` from every `/api/sheets/...` path | The `sheet_*` tables are empty. Run `npm run sync:sheets`. |

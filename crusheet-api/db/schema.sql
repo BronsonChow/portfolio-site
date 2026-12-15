@@ -23,8 +23,8 @@ create table if not exists public.units (
 
 create index if not exists units_user_id_idx on public.units (user_id);
 
--- Row Level Security. The API uses the secret key, which skips these rules,
--- but they still protect the table if anyone ever reaches it with the public key.
+-- Row Level Security. The API writes as the logged-in user, so these rules decide
+-- who can change what, through the API or straight through Supabase.
 alter table public.units enable row level security;
 
 drop policy if exists "Anyone can read units" on public.units;

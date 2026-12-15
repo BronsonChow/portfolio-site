@@ -1,8 +1,9 @@
 // services/units-supabase.ts: the cook, using your real Supabase table (db/schema.sql).
 // No req, no res, no status codes. Just "get me the data" and "save this".
 // Column names and value types come from types/database.types.ts.
+// Reads are public. Writes run as the logged-in user, so row level security has the final say.
 
-import { supabase } from "../data/supabase.js";
+import { supabase, supabaseAs } from "../data/supabase.js";
 import type { TablesInsert, TablesUpdate } from "../types/database.types.js";
 import type { ListOptions } from "../types/express.js";
 
@@ -45,14 +46,14 @@ export async function getUnit(id: number) {
   return data; // null when there is no unit with that id
 }
 
-export async function createUnit(unit: UnitInsert) {
-  const { data, error } = await db().from("units").insert(unit).select(COLUMNS).single();
+export async function createUnit(token: string, unit: UnitInsert) {
+  const { data, error } = await supabaseAs(token).from("units").insert(unit).select(COLUMNS).single();
   if (error) throw error;
   return data;
 }
 
-export async function updateUnit(id: number, userId: string, changes: UnitUpdate) {
-  const { data, error } = await db()
+export async function updateUnit(token: string, id: number, userId: string, changes: UnitUpdate) {
+  const { data, error } = await supabaseAs(token)
     .from("units")
     .update(changes)
     .eq("id", id)
@@ -63,8 +64,8 @@ export async function updateUnit(id: number, userId: string, changes: UnitUpdate
   return data; // null when there is no unit with that id that you own
 }
 
-export async function deleteUnit(id: number, userId: string) {
-  const { data, error } = await db()
+export async function deleteUnit(token: string, id: number, userId: string) {
+  const { data, error } = await supabaseAs(token)
     .from("units")
     .delete()
     .eq("id", id)

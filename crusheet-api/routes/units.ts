@@ -41,13 +41,13 @@ router.get("/:id", checkId, async (req, res) => {
 // POST /api/units   (login required)
 // The owner comes from the TOKEN (req.user), never from the body.
 router.post("/", requireAuth, limitWrites, validateUnit, async (req, res) => {
-  res.status(201).json(await createUnit({ ...req.unit!, user_id: req.user!.id }));
+  res.status(201).json(await createUnit(req.token!, { ...req.unit!, user_id: req.user!.id }));
 });
 
 // PATCH /api/units/3   (login required, and it has to be yours)
 // Send only the fields to change, e.g. { "wounds": 12 }.
 router.patch("/:id", requireAuth, limitWrites, checkId, validateUnitPatch, async (req, res) => {
-  const unit = await updateUnit(req.unitId!, req.user!.id, req.changes!);
+  const unit = await updateUnit(req.token!, req.unitId!, req.user!.id, req.changes!);
   if (!unit) return res.status(404).json({ error: "Unit not found" });
   res.json(unit);
 });
@@ -88,7 +88,7 @@ function patchListEntry(listName: ListColumn, merge: MergeEntry) {
     if (result.error) return res.status(400).json({ error: result.error });
 
     const newList = list.map((entry, i) => (i === index ? (result.value as Json) : entry));
-    const saved = await updateUnit(id, req.user!.id, { [listName]: newList });
+    const saved = await updateUnit(req.token!, id, req.user!.id, { [listName]: newList });
     if (!saved) return res.status(404).json({ error: "Unit not found" }); // not yours
     res.json(saved);
   };
@@ -100,7 +100,7 @@ router.patch("/:id/abilities/:index", ...entryChecks, patchListEntry("abilities"
 
 // DELETE /api/units/3   (login required, and it has to be yours)
 router.delete("/:id", requireAuth, limitWrites, checkId, async (req, res) => {
-  const deleted = await deleteUnit(req.unitId!, req.user!.id);
+  const deleted = await deleteUnit(req.token!, req.unitId!, req.user!.id);
   if (!deleted) return res.status(404).json({ error: "Unit not found" });
   res.status(204).end();
 });

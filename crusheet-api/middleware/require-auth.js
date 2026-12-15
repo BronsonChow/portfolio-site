@@ -26,5 +26,6 @@ export async function requireAuth(req, res, next) {
   }
 
   req.user = data.user; // routes can now use req.user.id
+  req.token = token; // for supabaseAs(), to query as this user
   next();
 }

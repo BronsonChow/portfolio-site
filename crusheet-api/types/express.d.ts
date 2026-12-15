@@ -4,7 +4,7 @@
 //
 //   checkId           -> req.unitId
 //   checkIndex        -> req.index
-//   requireAuth       -> req.user
+//   requireAuth       -> req.user, req.token
 //   validateUnit      -> req.unit
 //   validateUnitPatch -> req.changes
 //   checkEntryChanges -> req.entryChanges
@@ -37,6 +37,7 @@ declare global {
       unitId?: number;
       index?: number;
       user?: User;
+      token?: string;
       unit?: TablesInsert<"units">;
       changes?: TablesUpdate<"units">;
       entryChanges?: Record<string, unknown>;

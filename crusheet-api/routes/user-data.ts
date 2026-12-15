@@ -11,12 +11,12 @@ const router = Router();
 
 // GET /api/user-data/crusade-lab5 -> { data, updated_at }, or null when nothing is saved yet
 router.get("/:key", requireAuth, checkDataKey, async (req, res) => {
-  res.json(await getUserData(req.user!.id, req.dataKey!));
+  res.json(await getUserData(req.token!, req.user!.id, req.dataKey!));
 });
 
 // PUT /api/user-data/crusade-lab5   { units: [...], notes: {...} } -> { updated_at }
 router.put("/:key", requireAuth, limitWrites, checkDataKey, validateSnapshot, async (req, res) => {
-  res.json(await saveUserData(req.user!.id, req.dataKey!, req.snapshot!));
+  res.json(await saveUserData(req.token!, req.user!.id, req.dataKey!, req.snapshot!));
 });
 
 export default router;
