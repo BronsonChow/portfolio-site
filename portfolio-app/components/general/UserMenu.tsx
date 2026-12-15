@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faShrimp, faStar } from "@fortawesome/free-solid-svg-icons";
+import { faLock, faShrimp, faStar, faUnlock } from "@fortawesome/free-solid-svg-icons";
 import type { User } from "@supabase/supabase-js";
 import { open_login_modal } from "@/components/general/LoginModal";
-import { random_shrimp } from "@/lib/shrimp-colors";
+import { locked_shrimp_store, random_shrimp, shrimp_count_store } from "@/lib/shrimp-colors";
 import { create_browser_supabase } from "@/lib/supabase/client";
 import { useUser } from "@/lib/supabase/use-user";
 
@@ -23,7 +23,11 @@ const styles = {
   title: "truncate font-modal text-modal-title text-modal-header-foreground noto-modal-title",
   email: "truncate text-menu-description text-muted-foreground",
   body: "flex flex-col items-start gap-dropdown-gap p-modal-padding",
-  menu_item: `w-user-menu-button-width enabled:hover:bg-accent ${menu_button}`,
+  shrimp_row: "flex w-full",
+  lock: `flex flex-1 items-center justify-center enabled:hover:bg-accent ${menu_button}`,
+  lock_icon: "size-icon",
+  shrimp_count: "text-shrimp-count",
+  menu_item: `flex w-user-menu-button-width items-center justify-between gap-menu-item-gap enabled:hover:bg-accent ${menu_button}`,
   sign_out: `w-sign-out-width bg-icon-button text-icon-button-foreground enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground ${menu_button}`,
 };
 
@@ -49,7 +53,11 @@ export default function UserMenu() {
 
 function AccountMenu({ user }: { user: User }) {
   const { name, email } = profile(user);
-  const [{ colors, has_star }, set_shrimp] = useState(random_shrimp);
+  const [unlocked_shrimp, set_shrimp] = useState(random_shrimp);
+  const locked_shrimp = useSyncExternalStore(locked_shrimp_store.subscribe, locked_shrimp_store.read, () => null);
+  const locked = locked_shrimp !== null;
+  const shrimp = locked_shrimp ?? unlocked_shrimp;
+  const shrimp_counts = useSyncExternalStore(shrimp_count_store.subscribe, shrimp_count_store.read, shrimp_count_store.read);
   const [open, set_open] = useState(false);
   const [signing_out, set_signing_out] = useState(false);
   const wrapper_ref = useRef<HTMLDivElement>(null);
@@ -74,6 +82,17 @@ function AccountMenu({ user }: { user: User }) {
     };
   }, [open]);
 
+  const randomize = () => {
+    const counts = shrimp_count_store.read();
+    set_shrimp(random_shrimp());
+    shrimp_count_store.write({ ...counts, [user.id]: (counts[user.id] ?? 0) + 1 });
+  };
+
+  const toggle_lock = () => {
+    set_shrimp(shrimp);
+    locked_shrimp_store.write(locked ? null : shrimp);
+  };
+
   const sign_out = async () => {
     set_signing_out(true);
     await create_browser_supabase().auth.signOut();
@@ -87,7 +106,7 @@ function AccountMenu({ user }: { user: User }) {
         ref={button_ref}
         type="button"
         className={styles.avatar_button}
-        style={colors}
+        style={shrimp.colors}
         onClick={() => set_open(!open)}
         aria-expanded={open}
         aria-controls={menu_id}
@@ -96,7 +115,7 @@ function AccountMenu({ user }: { user: User }) {
       >
         <FontAwesomeIcon icon={faShrimp} className={styles.avatar_icon} />
       </button>
-      {has_star && <FontAwesomeIcon icon={faStar} className={styles.star} />}
+      {shrimp.has_star && <FontAwesomeIcon icon={faStar} className={styles.star} />}
 
       {open && (
         <div id={menu_id} className={styles.menu}>
@@ -105,9 +124,22 @@ function AccountMenu({ user }: { user: User }) {
             {email && email !== name && <span className={styles.email}>{email}</span>}
           </div>
           <div className={styles.body}>
-            <button type="button" className={styles.menu_item} onClick={() => set_shrimp(random_shrimp())}>
-              Randomize the shrimp
-            </button>
+            <div className={styles.shrimp_row}>
+              <button type="button" className={styles.menu_item} onClick={randomize} disabled={locked}>
+                Randomize my shrimp
+                <span className={styles.shrimp_count}>{shrimp_counts[user.id] ?? 0}</span>
+              </button>
+              <button
+                type="button"
+                className={styles.lock}
+                onClick={toggle_lock}
+                aria-label="Lock the shrimp"
+                aria-pressed={locked}
+                title={locked ? "Unlock the shrimp" : "Lock the shrimp"}
+              >
+                <FontAwesomeIcon icon={locked ? faLock : faUnlock} className={styles.lock_icon} />
+              </button>
+            </div>
             <button type="button" className={styles.sign_out} onClick={sign_out} disabled={signing_out}>
               {signing_out ? "Signing out..." : "Sign out"}
             </button>
