@@ -12,6 +12,7 @@ import { notFound, errorHandler } from "./middleware/errors.js";
 import { limitReads } from "./middleware/rate-limit.js";
 import unitsRouter from "./routes/units.js";
 import sheetsRouter from "./routes/sheets.js";
+import userDataRouter from "./routes/user-data.js";
 
 const app = express();
 
@@ -23,6 +24,8 @@ app.use(logger);
 app.use(cors({ origin: config.corsOrigins }));
 
 // 3. Turn JSON request bodies into req.body.
+//    Saved user data can be up to 1 MB (the user_data table's own limit). Everything else keeps the 100 KB default.
+app.use("/api/user-data", express.json({ limit: "1mb" }));
 app.use(express.json());
 
 // 4. Routes.
@@ -49,6 +52,7 @@ app.get("/api/health", (req, res) => {
 // / and /api/health are left out: they never touch the database.
 app.use("/api/units", limitReads, unitsRouter);
 app.use("/api/sheets", limitReads, sheetsRouter);
+app.use("/api/user-data", limitReads, userDataRouter);
 
 // 5. Nothing matched.
 app.use(notFound);
