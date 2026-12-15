@@ -4,7 +4,7 @@
 // The Database type is generated from the real tables, so a wrong column name
 // or a wrong value type is caught by the editor instead of by Supabase.
 // Regenerate it after every schema change:
-//   npx supabase gen types typescript --remote=mjdstwtpnxzlpdvlvqjo > types/database.types.ts
+//   npm run gen:types
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { config } from "../config/env.js";
