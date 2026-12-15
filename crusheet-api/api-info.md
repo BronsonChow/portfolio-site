@@ -19,6 +19,8 @@ Link : [crusheet-api.vercel.app](https://crusheet-api.vercel.app)
 | `DELETE` | /api/units/{id} | Need login, deletes a unit |
 | `GET` | /api/sheets/units | Lists every unit profile from the Google Sheet |
 | `GET` | /api/sheets/{sheet}?datasheet_id={id} | One datasheet's wargear, abilities, leader, composition, supply_limits, keywords or detachment_abilities |
+| `GET` | /api/user-data/{key} | Need login, loads your saved data |
+| `PUT` | /api/user-data/{key} | Need login, replaces your saved data |
 
 ---
 
@@ -26,8 +28,10 @@ Link : [crusheet-api.vercel.app](https://crusheet-api.vercel.app)
 
 | Limit | Applies to | Over the limit |
 | :--- | :--- | :--- |
-| 500 requests per minute, per IP address | Every `/api/units` and `/api/sheets` request | `429`, with a `Retry-After` header giving the seconds to wait |
-| 50 changes per minute, per user | `POST`, `PATCH` and `DELETE` on `/api/units` | `429`, with a `Retry-After` header |
+| 500 requests per minute, per IP address | Every `/api/units`, `/api/sheets` and `/api/user-data` request | `429`, with a `Retry-After` header giving the seconds to wait |
+| 50 changes per minute, per user | `POST`, `PATCH` and `DELETE` on `/api/units`, and `PUT` on `/api/user-data` (shared) | `429`, with a `Retry-After` header |
+| 100 KB request body | Every request except `/api/user-data` | `413` |
+| 1 MB of saved data, 500 units, 10,000 characters per note | `PUT /api/user-data/{key}` | `413` for size, `400` for the rest |
 | 500 units per user | Creating a unit, through the API or straight through Supabase | `403` |
 
 - Each minute starts fresh on the whole minute, so a `429` lasts until the clock reaches the next minute.
@@ -491,6 +495,67 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 </details>
 
 <details>
+  <summary>Saved user data</summary>
+
+  ### One saved document per user per key
+
+  Lab 5 keeps each signed-in user's units and notes here. The owner always comes from the token, so you can only ever read or replace your own.
+  The only key so far is `crusade-lab5`.
+
+  ### Load
+
+  **PowerShell :**
+  ```powershell
+  Invoke-RestMethod -Uri "$API/api/user-data/crusade-lab5" -Headers $AUTH
+  ```
+
+  **Git Bash :**
+  ```sh
+  curl -i "$API/api/user-data/crusade-lab5" -H "Authorization: Bearer $TOKEN"
+  ```
+
+  - **Path :** `GET /api/user-data/crusade-lab5`
+  - **Body :** none
+  - **Response :** `200 OK`, the saved document and when it was saved, or `null` when nothing is saved yet
+  ```json
+  {
+    "data": { "units": [{ "id": 1765700000000, "name": "Boyz", "...": "..." }], "notes": { "1765700000000": "Took 3 wounds" } },
+    "updated_at": "2026-12-14T21:03:11.482791+00:00"
+  }
+  ```
+
+  ### Save
+
+  Replaces the whole document. Each unit needs a whole-number `id` (no repeats) and a `name`. The rest of a unit is stored as sent, though `jsonb` may reorder the keys inside it.
+
+  **PowerShell :**
+  ```powershell
+  $snapshot = @{
+    units = @( @{ id = 1765700000000; name = "Boyz" } )
+    notes = @{ "1765700000000" = "Took 3 wounds" }
+  }
+
+  Invoke-RestMethod -Method Put -Uri "$API/api/user-data/crusade-lab5" -Headers $AUTH `
+    -ContentType "application/json" -Body ($snapshot | ConvertTo-Json -Depth 10)
+  ```
+
+  **Git Bash :**
+  ```sh
+  curl -i -X PUT "$API/api/user-data/crusade-lab5" \
+    -H "Authorization: Bearer $TOKEN" \
+    -H "Content-Type: application/json" \
+    -d '{ "units": [{ "id": 1765700000000, "name": "Boyz" }], "notes": { "1765700000000": "Took 3 wounds" } }'
+  ```
+
+  - **Path :** `PUT /api/user-data/crusade-lab5`
+  - **Body :** `{ "units": [...], "notes": { "<unit id>": "text" } }`, nothing else
+  - **Response :** `200 OK`, the new save time. The database sets it, so it works as a version number
+  ```json
+  { "updated_at": "2026-12-14T21:03:11.482791+00:00" }
+  ```
+</details>
+
+<details>
   <summary>GET sheet data</summary>
 
   ### Where the data comes from
@@ -582,6 +647,10 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 | 200 | `[]` from every `/api/sheets/...` path | The `sheet_*` tables are empty. Run `npm run sync:sheets`. |
 | 429 | `Too many requests. Try again in ... seconds.` | Over a rate limit. Wait the seconds given. See [Limits](#limits). |
 | 403 | `You can have at most 500 units...` | Delete one of your units before adding another. |
+| 404 | `No saved data called "..."` | Only `crusade-lab5` is a saved-data key. |
+| 400 | `units[0].name is required`, `notes key "..." must be a unit id` | The saved-data body failed a check. The message names the spot. |
+| 400 | `Unknown field(s): ...` | A saved-data body can only have `units` and `notes`. |
+| 413 | `The request body is too big...` / `Too much data to save...` | Over the size limit in [Limits](#limits). |
 
 **Seeing error bodies in PowerShell 5.1:** `Invoke-RestMethod` throws on 4xx/5xx and hides the JSON. Either use `curl.exe -i ...`, or catch the error:
 
