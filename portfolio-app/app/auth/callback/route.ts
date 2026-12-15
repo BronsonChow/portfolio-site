@@ -5,6 +5,13 @@ function safe_next(next: string | null) {
   return next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/";
 }
 
+function error_reason(params: URLSearchParams) {
+  if (params.get("error_code") === "otp_expired") return "link_expired";
+  if (params.get("error") === "access_denied") return "cancelled";
+  if (params.get("flow") === "signup" && params.has("code")) return "confirmed";
+  return "failed";
+}
+
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const next = new URL(safe_next(searchParams.get("next")), origin);
@@ -17,6 +24,6 @@ export async function GET(request: NextRequest) {
   }
 
   next.searchParams.set("login", "");
-  next.searchParams.set("error", searchParams.get("error") === "access_denied" ? "cancelled" : "failed");
+  next.searchParams.set("error", error_reason(searchParams));
   return NextResponse.redirect(next);
 }
