@@ -19,6 +19,7 @@
   --user-button-border-width: 0.2rem;
   --user-button-border-color: var(--login-button-border);
   --user-button-border-hover-color: var(--login-button-border-hover);
+  --user-button-star-border-width: 0.1rem;
 
   --sync-status-border-width: var(--navbar-border-width);
   --sync-status-border-color: var(--navbar-border-color);
@@ -98,6 +99,15 @@
 }
 @utility user-button-border {
   border: var(--user-button-border-width) solid var(--user-button-border-color);
+}
+/* The fill covers the inner half of the stroke, so it's drawn at twice the width */
+@utility user-button-star-border {
+  stroke-width: calc(2 * var(--user-button-star-border-width));
+  stroke-linejoin: miter;
+  paint-order: stroke;
+  path {
+    vector-effect: non-scaling-stroke;
+  }
 }
 @utility border-sync-status {
   border: var(--sync-status-border-width) solid var(--sync-status-border-color);

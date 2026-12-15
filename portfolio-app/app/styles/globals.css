@@ -30,7 +30,6 @@
   --icon-button-hover-foreground: #021327;
 
   --user-button-hover-brightness: 100%;
-  --user-button-star: #E9D491;
 
   /* cloud sync status pill (lab 5, bottom-right corner) */
   --sync-status-background: var(--popover);
@@ -135,7 +134,6 @@
   --color-icon-button-foreground: var(--icon-button-foreground);
   --color-icon-button-hover: var(--icon-button-hover);
   --color-icon-button-hover-foreground: var(--icon-button-hover-foreground);
-  --color-user-button-star: var(--user-button-star);
   --color-shrimp-count: var(--muted-foreground);
   --color-sync-status-background: var(--sync-status-background);
   --color-sync-status-foreground: var(--sync-status-foreground);

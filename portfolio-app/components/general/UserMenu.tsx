@@ -17,7 +17,7 @@ const styles = {
   wrapper: "relative flex",
   avatar_button: "inline-flex size-user-button shrink-0 items-center justify-center overflow-hidden rounded-user-button user-button-border transition-[filter,border-color] hover:border-(--user-button-border-hover-color) hover:brightness-(--user-button-hover-brightness) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
   avatar_icon: "size-user-button-icon",
-  star: "pointer-events-none absolute top-0 right-0 size-user-button-star text-user-button-star",
+  star: "pointer-events-none absolute top-0 right-0 size-user-button-star user-button-star-border",
   menu: "absolute top-full right-0 z-50 mt-dropdown-offset flex w-user-menu-width flex-col overflow-hidden rounded-modal modal-border bg-popover text-popover-foreground shadow-lg animate-in fade-in slide-in-from-top-2",
   header: "flex min-h-modal-close min-w-0 flex-col justify-center modal-header-border bg-modal-header px-modal-padding",
   title: "truncate font-modal text-modal-title text-modal-header-foreground noto-modal-title",
@@ -115,7 +115,7 @@ function AccountMenu({ user }: { user: User }) {
       >
         <FontAwesomeIcon icon={faShrimp} className={styles.avatar_icon} />
       </button>
-      {shrimp.has_star && <FontAwesomeIcon icon={faStar} className={styles.star} />}
+      {shrimp.star && <FontAwesomeIcon icon={faStar} className={styles.star} style={shrimp.star} />}
 
       {open && (
         <div id={menu_id} className={styles.menu}>

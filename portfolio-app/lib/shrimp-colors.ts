@@ -1,15 +1,18 @@
 import { create_local_store } from "@/lib/local-store";
 
 type Rgb = [number, number, number];
-type Shrimp = { colors: { color: string; backgroundColor: string }; has_star: boolean };
+type Shrimp = {
+  colors: { color: string; backgroundColor: string };
+  star: { color: string; stroke?: string } | null;
+};
 
 const max_chroma = 0.3;
 const min_contrast = 3;
 
 const star_colors = [
-  { hex: "#000000", match_percent: 0.999 },
-  { hex: "#FFFFFF", match_percent: 0.99 },
-  { hex: "#3900BC", match_percent: 0.999 },
+  { hex: "#000000", match_percent: 0.999, star_hex: "#C4C4C4", star_border_hex: "#021327" },
+  { hex: "#FFFFFF", match_percent: 0.99, star_hex: "#FFD700", star_border_hex: "#7F6921" },
+  { hex: "#3900BC", match_percent: 0.999, star_hex: "#2AE4CC", star_border_hex: "#FFD700" },
 ];
 
 function seeded_random(seed: number) {
@@ -75,16 +78,20 @@ export function pick_shrimp_colors(seed: number) {
 
 export function random_shrimp(): Shrimp {
   const { shown, ...colors } = pick_shrimp_colors(Date.now());
-  const has_star = shown.some((color) =>
-    star_colors.some(({ hex, match_percent }) => color_match(color, hex_to_rgb(hex)) >= match_percent),
+  // The shrimp's color is checked before the button's, so it picks the star when both match
+  const [star] = shown.flatMap((color) =>
+    star_colors.filter(({ hex, match_percent }) => color_match(color, hex_to_rgb(hex)) >= match_percent),
   );
-  return { colors, has_star };
+  return { colors, star: star ? { color: star.star_hex, stroke: star.star_border_hex } : null };
 }
 
 function parse_shrimp(data: unknown): Shrimp | null {
-  const { colors, has_star } = (data ?? {}) as Partial<Shrimp>;
+  const { colors, star } = (data ?? {}) as Partial<Shrimp>;
   if (typeof colors?.color !== "string" || typeof colors.backgroundColor !== "string") return null;
-  return { colors: { color: colors.color, backgroundColor: colors.backgroundColor }, has_star: has_star === true };
+  return {
+    colors: { color: colors.color, backgroundColor: colors.backgroundColor },
+    star: typeof star?.color === "string" ? { color: star.color, stroke: star.stroke } : null,
+  };
 }
 
 // The shrimp to keep showing while it's locked, or null when it's unlocked
