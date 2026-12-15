@@ -56,8 +56,8 @@
   --font-notes: var(--font-noto);
 
   /* sidebar */
-  --text-sidebar-tab: 1.2rem;
-  --text-sidebar-item: 1rem;
+  --text-sidebar-tab: 1.4rem;
+  --text-sidebar-item: 1.2rem;
 
   --font-sidebar: var(--font-noto);
 
@@ -75,6 +75,10 @@
   /* text fields (login and search modals) */
   --text-text-field: 1.2rem;
   --font-text-field: var(--font-modal);
+
+  /* login modal (text below the log in button) */
+  --text-login-text: 1.2rem;
+  --text-login-link: var(--text-login-text);
 
   /* delete selected units button */
   --text-delete-button: 1.4rem;

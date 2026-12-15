@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type SubmitEvent } from "react";
 import { useSearchParams } from "next/navigation";
+import type { AuthError } from "@supabase/supabase-js";
 import GoogleButton from "@/components/general/GoogleButton";
 import Modal from "@/components/general/Modal";
 import { text_field } from "@/components/general/styles";
@@ -13,8 +14,8 @@ const styles = {
   fields: "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-login-modal-gap text-left text-text-field",
   input: `w-full ${text_field}`,
   submit: "w-full rounded-icon-button bg-icon-button px-modal-submit-x py-text-field-y text-text-field text-icon-button-foreground noto-modal-submit transition-colors enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
-  text: "text-muted-foreground [overflow-wrap:anywhere]",
-  link: "noto-menu-link text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
+  text: "text-login-text text-muted-foreground [overflow-wrap:anywhere]",
+  link: "noto-menu-link text-login-link text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
   error: "text-delete",
 };
 
@@ -23,6 +24,9 @@ const error_messages: Record<string, string> = {
   failed: "Uh oh! Sign-in failed",
   username: "Usernames don't work yet",
   signup_failed: "Uh oh! Sign-up failed",
+  forgot_failed: "Uh oh! Couldn't send the link",
+  reset_failed: "Uh oh! Couldn't save your password",
+  reset_link_failed: "That link didn't work. Please ask for a new one",
   password_mismatch: "Passwords don't match",
   link_expired: "That link expired or was already used",
   log_in: "Please log in to continue",
@@ -34,10 +38,29 @@ const error_messages: Record<string, string> = {
   over_email_send_rate_limit: "Too many emails sent. Please try again in 2 hours",
   email_address_invalid: "That email address doesn't work",
   email_address_not_authorized: "Can't send email to that address yet. Try Google instead",
+  same_password: "You didn't forget; that's already your password",
   weak_password: "Password must be at least 8 characters",
 };
 
-const titles = { login: "Log In", signup: "Create Account", check_email: "Check Your Email" };
+const titles = {
+  login: "Log In",
+  signup: "Create Account",
+  forgot: "Forgot Password",
+  reset: "New Password",
+  check_email: "Check Your Email",
+  check_reset: "Check Your Email",
+  reset_done: "Password Saved",
+};
+
+type Mode = keyof typeof titles;
+type FormMode = "login" | "signup" | "forgot" | "reset";
+
+const submit_labels: Record<FormMode, { idle: string; pending: string; failed: string }> = {
+  login: { idle: "Log in", pending: "Logging in...", failed: "failed" },
+  signup: { idle: "Create account", pending: "Creating account...", failed: "signup_failed" },
+  forgot: { idle: "Send reset link", pending: "Sending...", failed: "forgot_failed" },
+  reset: { idle: "Save password", pending: "Saving...", failed: "reset_failed" },
+};
 
 const MIN_PASSWORD_LENGTH = 8;
 
@@ -63,7 +86,7 @@ function current_path() {
   return `${url.pathname}${url.search}`;
 }
 
-function callback_url(flow?: "signup") {
+function callback_url(flow?: "signup" | "recovery") {
   const url = new URL("/auth/callback", window.location.origin);
   url.searchParams.set("next", current_path());
   if (flow) url.searchParams.set("flow", flow);
@@ -73,18 +96,21 @@ function callback_url(flow?: "signup") {
 export default function LoginModal() {
   const search_params = useSearchParams();
   const open = search_params.has("login");
-  const [mode, set_mode] = useState<keyof typeof titles>("login");
+  const linked_mode = search_params.get("login");
+  const [chosen_mode, set_mode] = useState<Mode | null>(null);
+  const mode: Mode = chosen_mode ?? (linked_mode === "forgot" || linked_mode === "reset" ? linked_mode : "login");
   const [sent_to, set_sent_to] = useState("");
-  const [pending, set_pending] = useState<"password" | "google" | null>(null);
+  const [pending, set_pending] = useState<"form" | "google" | null>(null);
   const [sign_in_error, set_sign_in_error] = useState<string | null>(null);
   const error_code = sign_in_error ?? search_params.get("error");
   const attempt = useRef(0);
   const form_ref = useRef<HTMLFormElement>(null);
-  const username_ref = useRef<HTMLInputElement>(null);
+  const first_field_ref = useRef<HTMLInputElement>(null);
   const username_id = useId();
   const password_id = useId();
   const confirm_id = useId();
   const signing_up = mode === "signup";
+  const new_password = signing_up || mode === "reset";
 
   useEffect(() => {
     const on_page_show = (event: PageTransitionEvent) => {
@@ -95,53 +121,71 @@ export default function LoginModal() {
   }, []);
 
   useEffect(() => {
-    if (open) username_ref.current?.focus();
+    if (open) first_field_ref.current?.focus();
   }, [open, mode]);
 
-  const switch_mode = (next: "login" | "signup") => {
+  const switch_mode = (next: Mode, error: string | null = null) => {
     set_mode(next);
-    set_sign_in_error(null);
+    set_sign_in_error(error);
     open_login_modal();
   };
 
-  const submit = async (event: SubmitEvent<HTMLFormElement>) => {
+  const send = async (form_mode: FormMode, email: string, password: string): Promise<{ error: AuthError | null; next?: Mode }> => {
+    const { auth } = create_browser_supabase();
+
+    switch (form_mode) {
+      case "login":
+        return auth.signInWithPassword({ email, password });
+      case "signup": {
+        const { data, error } = await auth.signUp({ email, password, options: { emailRedirectTo: callback_url("signup") } });
+        return { error, next: data.session ? undefined : "check_email" };
+      }
+      case "forgot": {
+        const { error } = await auth.resetPasswordForEmail(email, { redirectTo: callback_url("recovery") });
+        return { error, next: "check_reset" };
+      }
+      case "reset": {
+        const { error } = await auth.updateUser({ password });
+        return { error, next: "reset_done" };
+      }
+    }
+  };
+
+  const submit = async (event: SubmitEvent<HTMLFormElement>, form_mode: FormMode) => {
     event.preventDefault();
     if (pending) return;
 
     const data = new FormData(event.currentTarget);
-    const email = String(data.get("username")).trim();
+    const email = String(data.get("username") ?? "").trim();
     const password = String(data.get("password"));
 
     // TODO: look up the email for a username (step 4)
-    if (!signing_up && !email.includes("@")) {
+    if (form_mode === "login" && !email.includes("@")) {
       set_sign_in_error("username");
       return;
     }
-    if (signing_up && password !== data.get("confirm")) {
+    if (new_password && password !== data.get("confirm")) {
       set_sign_in_error("password_mismatch");
       return;
     }
 
     const current_attempt = ++attempt.current;
-    set_pending("password");
+    set_pending("form");
     set_sign_in_error(null);
 
-    const { auth } = create_browser_supabase();
-    const { data: result, error } = signing_up
-      ? await auth.signUp({ email, password, options: { emailRedirectTo: callback_url("signup") } })
-      : await auth.signInWithPassword({ email, password });
+    const { error, next } = await send(form_mode, email, password);
     if (attempt.current !== current_attempt) return;
 
     set_pending(null);
-    if (error) {
-      const fallback = signing_up ? "signup_failed" : "failed";
-      set_sign_in_error(error.code && error.code in error_messages ? error.code : fallback);
-    } else if (result.session) {
-      close_login_modal();
-    } else {
+    if (error?.name === "AuthSessionMissingError") {
+      switch_mode("forgot", "link_expired");
+    } else if (error) {
+      set_sign_in_error(error.code && error.code in error_messages ? error.code : submit_labels[form_mode].failed);
+    } else if (next) {
       set_sent_to(email);
-      set_mode("check_email");
-      open_login_modal();
+      switch_mode(next);
+    } else {
+      close_login_modal();
     }
   };
 
@@ -172,7 +216,7 @@ export default function LoginModal() {
         attempt.current++;
         set_pending(null);
         set_sign_in_error(null);
-        set_mode("login");
+        set_mode(null);
         form_ref.current?.reset();
         close_login_modal();
       }}
@@ -187,6 +231,23 @@ export default function LoginModal() {
             Back to log in
           </button>
         </div>
+      ) : mode === "check_reset" ? (
+        <div className={styles.body}>
+          <p role="status" className={styles.text}>
+            If {sent_to} has an account, we sent it a link to pick a new password.
+          </p>
+          <p className={styles.text}>No email? Check your spam folder.</p>
+          <button type="button" className={styles.link} onClick={() => switch_mode("login")} autoFocus>
+            Back to log in
+          </button>
+        </div>
+      ) : mode === "reset_done" ? (
+        <div className={styles.body}>
+          <p role="status" className={styles.text}>Your new password is saved, and you&apos;re logged in.</p>
+          <button type="button" className={styles.link} onClick={close_login_modal} autoFocus>
+            Done
+          </button>
+        </div>
       ) : (
         <div className={styles.body}>
           {message && (
@@ -195,35 +256,44 @@ export default function LoginModal() {
             </p>
           )}
 
-          <form ref={form_ref} className={styles.form} onSubmit={submit}>
+          <form ref={form_ref} className={styles.form} onSubmit={(event) => submit(event, mode)}>
             <div className={styles.fields}>
-              <label htmlFor={username_id}>{signing_up ? "Email :" : "Username :"}</label>
-              <input
-                ref={username_ref}
-                id={username_id}
-                name="username"
-                type={signing_up ? "email" : "text"}
-                placeholder={signing_up ? "email" : "email or username"}
-                autoComplete="username"
-                autoCapitalize="none"
-                spellCheck={false}
-                required
-                className={styles.input}
-              />
+              {mode !== "reset" && (
+                <>
+                  <label htmlFor={username_id}>{mode === "login" ? "Username :" : "Email :"}</label>
+                  <input
+                    ref={first_field_ref}
+                    id={username_id}
+                    name="username"
+                    type={mode === "login" ? "text" : "email"}
+                    placeholder={mode === "login" ? "email or username" : "email"}
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    required
+                    className={styles.input}
+                  />
+                </>
+              )}
 
-              <label htmlFor={password_id}>Password :</label>
-              <input
-                id={password_id}
-                name="password"
-                type="password"
-                placeholder="password"
-                autoComplete={signing_up ? "new-password" : "current-password"}
-                minLength={signing_up ? MIN_PASSWORD_LENGTH : undefined}
-                required
-                className={styles.input}
-              />
+              {mode !== "forgot" && (
+                <>
+                  <label htmlFor={password_id}>Password :</label>
+                  <input
+                    ref={mode === "reset" ? first_field_ref : undefined}
+                    id={password_id}
+                    name="password"
+                    type="password"
+                    placeholder={mode === "reset" ? "new password" : "password"}
+                    autoComplete={new_password ? "new-password" : "current-password"}
+                    minLength={new_password ? MIN_PASSWORD_LENGTH : undefined}
+                    required
+                    className={styles.input}
+                  />
+                </>
+              )}
 
-              {signing_up && (
+              {new_password && (
                 <>
                   <label htmlFor={confirm_id}>Confirm :</label>
                   <input
@@ -240,32 +310,46 @@ export default function LoginModal() {
             </div>
 
             <button type="submit" className={styles.submit} disabled={pending !== null}>
-              {signing_up
-                ? pending === "password" ? "Creating account..." : "Create account"
-                : pending === "password" ? "Logging in..." : "Log in"}
+              {pending === "form" ? submit_labels[mode].pending : submit_labels[mode].idle}
             </button>
           </form>
 
-          <p className={styles.text}>
-            {signing_up ? "Already have an account? : " : "New here? : "}
-            <button
-              type="button"
-              className={styles.link}
-              onClick={() => switch_mode(signing_up ? "login" : "signup")}
-              disabled={pending !== null}
-            >
-              {signing_up ? "Log in" : "Create an account"}
+          {mode === "login" && (
+            <button type="button" className={styles.link} onClick={() => switch_mode("forgot")} disabled={pending !== null}>
+              Forgot password?
             </button>
-          </p>
+          )}
 
-          <p className={styles.text}>or</p>
+          {mode === "forgot" && (
+            <button type="button" className={styles.link} onClick={() => switch_mode("login")} disabled={pending !== null}>
+              Back to log in
+            </button>
+          )}
 
-          <GoogleButton
-            variant="full"
-            label="Sign in with Google"
-            onClick={sign_in_with_google}
-            disabled={pending !== null}
-          />
+          {(mode === "login" || mode === "signup") && (
+            <>
+              <p className={styles.text}>
+                {signing_up ? "Already have an account? : " : "New here? : "}
+                <button
+                  type="button"
+                  className={styles.link}
+                  onClick={() => switch_mode(signing_up ? "login" : "signup")}
+                  disabled={pending !== null}
+                >
+                  {signing_up ? "Log in" : "Create an account"}
+                </button>
+              </p>
+
+              <p className={styles.text}>or</p>
+
+              <GoogleButton
+                variant="full"
+                label="Sign in with Google"
+                onClick={sign_in_with_google}
+                disabled={pending !== null}
+              />
+            </>
+          )}
 
           {pending === "google" && (
             <p className={styles.text} role="status">

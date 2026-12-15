@@ -61,7 +61,7 @@
   /* sidebar */
   --spacing-sidebar-top: calc(var(--spacing-navbar-height) + var(--navbar-border-width));
   --spacing-sidebar-height: calc(100dvh - var(--spacing-sidebar-top));
-  --spacing-sidebar-width: 16rem;
+  --spacing-sidebar-width: 20rem;
   --spacing-sidebar-padding: 0.4rem;
   --spacing-sidebar-icon-box: 2.4rem;
   --spacing-sidebar-collapsed: calc(var(--spacing-sidebar-icon-box) + 2 * var(--spacing-sidebar-padding) + var(--sidebar-border-width));
