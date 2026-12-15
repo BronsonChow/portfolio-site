@@ -307,3 +307,62 @@ export function mergeAbilityEntry(entry, changes, i) {
   if (!isText(changes.desc)) return { error: `abilities[${i}].desc must be text` };
   return { value: { desc: changes.desc.trim() } };
 }
+// ---------------------------------------------------------------------------
+// GET/PUT /api/user-data/:key
+// One saved document per user per key. Only the keys below are accepted.
+
+export const DATA_KEYS = ["crusade-lab5"];
+export const MAX_SAVED_UNITS = 500;
+export const MAX_NOTE_LENGTH = 5000;
+
+export function checkDataKey(req, res, next) {
+  const key = req.params.key;
+  if (!DATA_KEYS.includes(key)) {
+    return res.status(404).json({ error: `No saved data called "${key}". Allowed: ${DATA_KEYS.join(", ")}` });
+  }
+  req.dataKey = key;
+  next();
+}
+
+const isPlainObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
+// PUT body: { units: [{ id, name, ... }], notes: { "<unit id>": "text" } }
+// Only the outline is checked. The frontend owns the rest of a unit's shape.
+export function validateSnapshot(req, res, next) {
+  const body = req.body ?? {};
+  if (!isPlainObject(body)) {
+    return res.status(400).json({ error: "The request body must be a JSON object" });
+  }
+
+  const unknown = Object.keys(body).filter((key) => key !== "units" && key !== "notes");
+  if (unknown.length > 0) {
+    return res.status(400).json({ error: `Unknown field(s): ${unknown.join(", ")}. Allowed: units, notes` });
+  }
+
+  const { units, notes } = body;
+  if (!Array.isArray(units)) return res.status(400).json({ error: "units must be a list" });
+  if (units.length > MAX_SAVED_UNITS) {
+    return res.status(400).json({ error: `units can hold at most ${MAX_SAVED_UNITS} units` });
+  }
+
+  const ids = new Set();
+  for (const [i, unit] of units.entries()) {
+    if (!isPlainObject(unit)) return res.status(400).json({ error: `units[${i}] must be an object` });
+    if (!isWhole(unit.id, 1)) return res.status(400).json({ error: `units[${i}].id must be a whole number greater than 0` });
+    if (ids.has(unit.id)) return res.status(400).json({ error: `units[${i}].id ${unit.id} is used more than once` });
+    if (!isText(unit.name)) return res.status(400).json({ error: `units[${i}].name is required` });
+    ids.add(unit.id);
+  }
+
+  if (!isPlainObject(notes)) return res.status(400).json({ error: 'notes must be an object like { "12": "text" }' });
+  for (const [unitId, text] of Object.entries(notes)) {
+    if (!/^\d+$/.test(unitId)) return res.status(400).json({ error: `notes key "${unitId}" must be a unit id` });
+    if (typeof text !== "string") return res.status(400).json({ error: `notes["${unitId}"] must be text` });
+    if (text.length > MAX_NOTE_LENGTH) {
+      return res.status(400).json({ error: `notes["${unitId}"] must be ${MAX_NOTE_LENGTH} characters or fewer` });
+    }
+  }
+
+  req.snapshot = { units, notes };
+  next();
+}

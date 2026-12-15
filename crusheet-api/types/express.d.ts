@@ -10,9 +10,11 @@
 //   checkEntryChanges -> req.entryChanges
 //   validateListQuery -> req.listOptions
 //   checkDatasheetQuery -> req.datasheetId
+//   checkDataKey      -> req.dataKey
+//   validateSnapshot  -> req.snapshot
 
 import type { User } from "@supabase/supabase-js";
-import type { TablesInsert, TablesUpdate } from "./database.types.js";
+import type { Json, TablesInsert, TablesUpdate } from "./database.types.js";
 
 // The cleaned GET /api/units query (see validateListQuery in middleware/validate.js).
 export type ListOptions = {
@@ -21,6 +23,12 @@ export type ListOptions = {
   order: "asc" | "desc";
   limit?: number;
   offset: number;
+};
+
+// The checked PUT /api/user-data/:key body (see validateSnapshot in middleware/validate.js).
+export type Snapshot = {
+  units: { [key: string]: Json }[];
+  notes: Record<string, string>;
 };
 
 declare global {
@@ -34,6 +42,8 @@ declare global {
       entryChanges?: Record<string, unknown>;
       listOptions?: ListOptions;
       datasheetId?: string;
+      dataKey?: string;
+      snapshot?: Snapshot;
     }
   }
 }
