@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLock, faShrimp, faStar, faUnlock } from "@fortawesome/free-solid-svg-icons";
+import { faDragon, faLock, faShrimp, faStar, faUnlock } from "@fortawesome/free-solid-svg-icons";
 import type { User } from "@supabase/supabase-js";
 import { open_login_modal } from "@/components/general/LoginModal";
 import { locked_shrimp_store, random_shrimp, shrimp_count_store } from "@/lib/shrimp-colors";
@@ -113,7 +113,7 @@ function AccountMenu({ user }: { user: User }) {
         aria-label={`Account: ${name}`}
         title={name}
       >
-        <FontAwesomeIcon icon={faShrimp} className={styles.avatar_icon} />
+        <FontAwesomeIcon icon={shrimp.is_dragon ? faDragon : faShrimp} className={styles.avatar_icon} />
       </button>
       {shrimp.star && <FontAwesomeIcon icon={faStar} className={styles.star} style={shrimp.star} />}
 
