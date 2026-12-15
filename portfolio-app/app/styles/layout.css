@@ -140,6 +140,7 @@
   /* cloud sync status pill (lab 5, pinned to the bottom-right corner) */
   --spacing-sync-status-offset: var(--spacing-navbar-padding);
   --spacing-sync-status-right: calc(var(--spacing-content-inset) + var(--spacing-sync-status-offset));
+  --spacing-sync-status-max-width: calc(100% - 2 * var(--spacing-sync-status-right));
   --spacing-sync-status-x: var(--spacing-menu-item-padding);
   --spacing-sync-status-y: var(--spacing-cell-padding);
   --spacing-sync-status-gap: var(--spacing-cell-padding);

@@ -22,7 +22,6 @@ const styles = {
 const error_messages: Record<string, string> = {
   cancelled: "Sign-in was cancelled",
   failed: "Uh oh! Sign-in failed",
-  username: "Usernames don't work yet",
   signup_failed: "Uh oh! Sign-up failed",
   forgot_failed: "Uh oh! Couldn't send the link",
   reset_failed: "Uh oh! Couldn't save your password",
@@ -106,7 +105,7 @@ export default function LoginModal() {
   const attempt = useRef(0);
   const form_ref = useRef<HTMLFormElement>(null);
   const first_field_ref = useRef<HTMLInputElement>(null);
-  const username_id = useId();
+  const email_id = useId();
   const password_id = useId();
   const confirm_id = useId();
   const signing_up = mode === "signup";
@@ -156,14 +155,9 @@ export default function LoginModal() {
     if (pending) return;
 
     const data = new FormData(event.currentTarget);
-    const email = String(data.get("username") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
     const password = String(data.get("password"));
 
-    // TODO: look up the email for a username (step 4)
-    if (form_mode === "login" && !email.includes("@")) {
-      set_sign_in_error("username");
-      return;
-    }
     if (new_password && password !== data.get("confirm")) {
       set_sign_in_error("password_mismatch");
       return;
@@ -260,13 +254,13 @@ export default function LoginModal() {
             <div className={styles.fields}>
               {mode !== "reset" && (
                 <>
-                  <label htmlFor={username_id}>{mode === "login" ? "Username :" : "Email :"}</label>
+                  <label htmlFor={email_id}>Email :</label>
                   <input
                     ref={first_field_ref}
-                    id={username_id}
-                    name="username"
-                    type={mode === "login" ? "text" : "email"}
-                    placeholder={mode === "login" ? "email or username" : "email"}
+                    id={email_id}
+                    name="email"
+                    type="email"
+                    placeholder="email"
                     autoComplete="username"
                     autoCapitalize="none"
                     spellCheck={false}
