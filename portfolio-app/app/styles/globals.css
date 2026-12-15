@@ -33,7 +33,7 @@
   --user-button-foreground: var(--icon-button-foreground);
   --user-button-hover-brightness: 100%;
 
-  /* cloud sync status chip (lab 5, bottom-right corner) */
+  /* cloud sync status pill (lab 5, bottom-right corner) */
   --sync-status-background: var(--popover);
   --sync-status-foreground: var(--popover-foreground);
   --sync-status-icon: var(--sync-status-foreground);
