@@ -9,6 +9,8 @@ import { random_shrimp } from "@/lib/shrimp-colors";
 import { create_browser_supabase } from "@/lib/supabase/client";
 import { useUser } from "@/lib/supabase/use-user";
 
+const menu_button = "min-h-user-menu-button-height rounded-menu-item px-menu-item-padding text-left text-menu-title noto-menu-title transition-colors focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60";
+
 const styles = {
   placeholder: "size-user-button shrink-0",
   login_button: "inline-flex h-nav-button shrink-0 items-center justify-center rounded-icon-button icon-button-border bg-icon-button px-nav-button-padding-x text-nav text-icon-button-foreground noto-nav-button transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -20,8 +22,9 @@ const styles = {
   header: "flex min-h-modal-close min-w-0 flex-col justify-center modal-header-border bg-modal-header px-modal-padding",
   title: "truncate font-modal text-modal-title text-modal-header-foreground noto-modal-title",
   email: "truncate text-menu-description text-muted-foreground",
-  body: "flex p-modal-padding",
-  sign_out: "w-sign-out-width rounded-menu-item p-menu-item-padding text-left text-menu-title noto-menu-title bg-icon-button text-icon-button-foreground transition-colors enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
+  body: "flex flex-col items-start gap-dropdown-gap p-modal-padding",
+  menu_item: `w-user-menu-button-width enabled:hover:bg-accent ${menu_button}`,
+  sign_out: `w-sign-out-width bg-icon-button text-icon-button-foreground enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground ${menu_button}`,
 };
 
 function profile(user: User) {
@@ -46,7 +49,7 @@ export default function UserMenu() {
 
 function AccountMenu({ user }: { user: User }) {
   const { name, email } = profile(user);
-  const [{ colors, has_star }] = useState(random_shrimp);
+  const [{ colors, has_star }, set_shrimp] = useState(random_shrimp);
   const [open, set_open] = useState(false);
   const [signing_out, set_signing_out] = useState(false);
   const wrapper_ref = useRef<HTMLDivElement>(null);
@@ -102,6 +105,9 @@ function AccountMenu({ user }: { user: User }) {
             {email && email !== name && <span className={styles.email}>{email}</span>}
           </div>
           <div className={styles.body}>
+            <button type="button" className={styles.menu_item} onClick={() => set_shrimp(random_shrimp())}>
+              Randomize the shrimp
+            </button>
             <button type="button" className={styles.sign_out} onClick={sign_out} disabled={signing_out}>
               {signing_out ? "Signing out..." : "Sign out"}
             </button>
