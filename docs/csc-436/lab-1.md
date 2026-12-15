@@ -1,6 +1,8 @@
 # Warhammer 40k Crusade Sheet
 Link : https://bchow.vercel.app/csc-436/lab-1
 
+[Lab 1 Directory Path - HTML/CSS/JavaScript](portfolio-app/public/csc-436/lab-1)
+
 ## Overview
 
 This project was created because whenever I play tabletop 40k, I have many tabs open of all of the units in my army.
