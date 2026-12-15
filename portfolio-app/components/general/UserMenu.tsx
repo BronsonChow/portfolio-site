@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Image from "next/image";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faShrimp, faStar } from "@fortawesome/free-solid-svg-icons";
 import type { User } from "@supabase/supabase-js";
 import { open_login_modal } from "@/components/general/LoginModal";
+import { random_shrimp } from "@/lib/shrimp-colors";
 import { create_browser_supabase } from "@/lib/supabase/client";
 import { useUser } from "@/lib/supabase/use-user";
 
@@ -11,8 +13,9 @@ const styles = {
   placeholder: "size-user-button shrink-0",
   login_button: "inline-flex h-nav-button shrink-0 items-center justify-center rounded-icon-button icon-button-border bg-icon-button px-nav-button-padding-x text-nav text-icon-button-foreground noto-nav-button transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
   wrapper: "relative flex",
-  avatar_button: "inline-flex size-user-button shrink-0 items-center justify-center overflow-hidden rounded-user-button user-button-border bg-user-button text-user-button-foreground noto-user-button transition-[filter,border-color] hover:border-(--user-button-border-hover-color) hover:brightness-(--user-button-hover-brightness) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-  avatar: "size-full object-cover",
+  avatar_button: "inline-flex size-user-button shrink-0 items-center justify-center overflow-hidden rounded-user-button user-button-border transition-[filter,border-color] hover:border-(--user-button-border-hover-color) hover:brightness-(--user-button-hover-brightness) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+  avatar_icon: "size-user-button-icon",
+  star: "pointer-events-none absolute top-0 right-0 size-user-button-star text-user-button-star",
   menu: "absolute top-full right-0 z-50 mt-dropdown-offset flex w-user-menu-width flex-col gap-dropdown-gap rounded-dropdown border-dropdown bg-popover p-dropdown-padding text-popover-foreground shadow animate-in fade-in slide-in-from-top-2",
   identity: "flex min-w-0 flex-col p-menu-item-padding",
   name: "truncate text-menu-title noto-menu-title",
@@ -23,8 +26,7 @@ const styles = {
 function profile(user: User) {
   const meta = user.user_metadata;
   const name: string = meta.full_name ?? meta.name ?? user.email ?? "Account";
-  const avatar_url: string | undefined = meta.avatar_url ?? meta.picture;
-  return { name, email: user.email, avatar_url, initial: name.charAt(0).toUpperCase() };
+  return { name, email: user.email };
 }
 
 export default function UserMenu() {
@@ -42,10 +44,10 @@ export default function UserMenu() {
 }
 
 function AccountMenu({ user }: { user: User }) {
-  const { name, email, avatar_url, initial } = profile(user);
+  const { name, email } = profile(user);
+  const [{ colors, has_star }] = useState(random_shrimp);
   const [open, set_open] = useState(false);
   const [signing_out, set_signing_out] = useState(false);
-  const [avatar_failed, set_avatar_failed] = useState(false);
   const wrapper_ref = useRef<HTMLDivElement>(null);
   const button_ref = useRef<HTMLButtonElement>(null);
   const menu_id = useId();
@@ -81,25 +83,16 @@ function AccountMenu({ user }: { user: User }) {
         ref={button_ref}
         type="button"
         className={styles.avatar_button}
+        style={colors}
         onClick={() => set_open(!open)}
         aria-expanded={open}
         aria-controls={menu_id}
         aria-label={`Account: ${name}`}
         title={name}
       >
-        {avatar_url && !avatar_failed ? (
-          <Image
-            src={avatar_url}
-            alt=""
-            width={64}
-            height={64}
-            className={styles.avatar}
-            onError={() => set_avatar_failed(true)}
-          />
-        ) : (
-          <span aria-hidden>{initial}</span>
-        )}
+        <FontAwesomeIcon icon={faShrimp} className={styles.avatar_icon} />
       </button>
+      {has_star && <FontAwesomeIcon icon={faStar} className={styles.star} />}
 
       {open && (
         <div id={menu_id} className={styles.menu}>

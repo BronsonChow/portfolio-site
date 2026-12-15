@@ -1,0 +1,79 @@
+type Rgb = [number, number, number];
+
+const max_chroma = 0.3;
+const min_contrast = 3;
+
+const star_colors = [
+  { hex: "#000000", match_percent: 0.999 },
+  { hex: "#FFFFFF", match_percent: 0.99 },
+  { hex: "#3900BC", match_percent: 0.999 },
+];
+
+function seeded_random(seed: number) {
+  let state = seed | 0;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), state | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
+  };
+}
+
+function oklch_to_linear_rgb(lightness: number, chroma: number, hue: number): Rgb {
+  const a = chroma * Math.cos((hue * Math.PI) / 180);
+  const b = chroma * Math.sin((hue * Math.PI) / 180);
+  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const clip = (value: number) => Math.min(1, Math.max(0, value));
+  return [
+    clip(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s), // cone response to red
+    clip(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s), // cone response to green
+    clip(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s), // cone response to blue
+  ];
+}
+
+function contrast(first: Rgb, second: Rgb) {
+  const [a, b] = [first, second].map(([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+  return Math.max(a, b) / Math.min(a, b);
+}
+
+function to_rgb_255(linear: Rgb) {
+  return linear.map((value) => 255 * (value <= 0.0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - 0.055)) as Rgb;
+}
+
+function color_match(first: Rgb, second: Rgb) {
+  const distance = Math.hypot(...first.map((value, i) => value - second[i]));
+  return 1 - distance / Math.hypot(255, 255, 255);
+}
+
+function hex_to_rgb(hex: string): Rgb {
+  const value = parseInt(hex.slice(1), 16);
+  return [value >> 16, (value >> 8) & 255, value & 255];
+}
+
+export function pick_shrimp_colors(seed: number) {
+  const random = seeded_random(seed);
+  while (true) {
+    const hue = random() * 360;
+    const chroma = random() * max_chroma;
+    const lightness = random();
+    const opposite_hue = (hue + 180) % 360;
+    const shrimp = oklch_to_linear_rgb(lightness, chroma, hue);
+    const button = oklch_to_linear_rgb(1 - lightness, chroma, opposite_hue);
+    if (contrast(shrimp, button) < min_contrast) continue;
+    return {
+      color: `oklch(${lightness} ${chroma} ${hue})`,
+      backgroundColor: `oklch(${1 - lightness} ${chroma} ${opposite_hue})`,
+      shown: [to_rgb_255(shrimp), to_rgb_255(button)],
+    };
+  }
+}
+
+export function random_shrimp() {
+  const { shown, ...colors } = pick_shrimp_colors(Date.now());
+  const has_star = shown.some((color) =>
+    star_colors.some(({ hex, match_percent }) => color_match(color, hex_to_rgb(hex)) >= match_percent),
+  );
+  return { colors, has_star };
+}
