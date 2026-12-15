@@ -3,7 +3,7 @@ import type { Composition, SheetAbilities, SheetUnit, SheetUnitDetails, Weapon }
 const API_URL = process.env.NEXT_PUBLIC_CRUSHEET_API_URL;
 if (!API_URL) throw new Error("NEXT_PUBLIC_CRUSHEET_API_URL is not set");
 
-const API_ORIGIN = API_URL.replace(/\/+$/, "");
+export const API_ORIGIN = API_URL.replace(/\/+$/, "");
 
 export const API = `${API_ORIGIN}/api/sheets`;
 

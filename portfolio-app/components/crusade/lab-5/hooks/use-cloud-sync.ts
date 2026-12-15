@@ -5,7 +5,7 @@ import type { Unit } from "@/components/crusade/lab-5/data";
 import { parse_units, read_units, replace_units } from "@/components/crusade/lab-5/hooks/use-custom-units";
 import { read_all_notes, replace_all_notes } from "@/components/crusade/lab-5/hooks/use-unit-notes";
 import { on_local_change, read_meta, write_meta } from "@/components/crusade/lab-5/sync-state";
-import { create_browser_supabase } from "@/lib/supabase/client";
+import { fetch_user_data, save_user_data, type SavedData } from "@/components/crusade/lab-5/cloud-api";
 import { useUser } from "@/lib/supabase/use-user";
 
 const DATA_KEY = "crusade-lab5";
@@ -53,7 +53,6 @@ export function useCloudSync() {
   useEffect(() => {
     if (!user_id) return;
 
-    const supabase = create_browser_supabase();
     let cancelled = false;
     let ready = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -69,34 +68,31 @@ export function useCloudSync() {
       set_status("syncing");
       const changes_at_start = changes;
 
-      const { data: row, error } = await supabase
-        .from("user_data")
-        .upsert({ user_id, key: DATA_KEY, data: local_snapshot() }, { onConflict: "user_id,key" })
-        .select("updated_at")
-        .single();
+      let row: { updated_at: string };
+      try {
+        row = await save_user_data(DATA_KEY, local_snapshot());
+      } catch {
+        uploading = false;
+        if (!cancelled) set_status("error");
+        return;
+      }
 
       uploading = false;
       if (cancelled) return;
-      if (error) {
-        set_status("error");
-        return;
-      }
       write_meta({ owner: user_id, version: row.updated_at, dirty: changes !== changes_at_start });
       set_status(changes !== changes_at_start ? "syncing" : "saved");
     };
 
     const first_sync = async () => {
-      const { data: row, error } = await supabase
-        .from("user_data")
-        .select("data, updated_at")
-        .eq("key", DATA_KEY)
-        .maybeSingle();
-
-      if (cancelled) return;
-      if (error) {
-        set_status("error");
+      let row: SavedData | null;
+      try {
+        row = await fetch_user_data(DATA_KEY);
+      } catch {
+        if (!cancelled) set_status("error");
         return;
       }
+
+      if (cancelled) return;
 
       const meta = read_meta();
       const local = local_snapshot();

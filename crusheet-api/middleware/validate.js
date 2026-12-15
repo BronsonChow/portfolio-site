@@ -5,7 +5,7 @@
 export function checkId(req, res, next) {
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id < 1) {
-    return res.status(404).json({ error: `No unit with id "${req.params.id}"` });
+    return res.status(400).json({ error: `No unit with id "${req.params.id}"` });
   }
   req.unitId = id;
   next();
