@@ -25,7 +25,7 @@ const error_messages: Record<string, string> = {
   signup_failed: "Uh oh! Sign-up failed",
   password_mismatch: "Passwords don't match",
   link_expired: "That link expired or was already used",
-  confirmed: "Email confirmed! You can log in now",
+  log_in: "Please log in to continue",
 
   // Supabase error codes
   invalid_credentials: "Wrong email or password",
@@ -190,7 +190,7 @@ export default function LoginModal() {
       ) : (
         <div className={styles.body}>
           {message && (
-            <p className={error_code === "confirmed" ? styles.text : styles.error} role="alert">
+            <p className={error_code === "log_in" ? styles.text : styles.error} role="alert">
               {message}
             </p>
           )}
