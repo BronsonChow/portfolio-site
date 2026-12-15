@@ -9,11 +9,9 @@ import { getUserData, saveUserData } from "../services/user-data.js";
 
 const router = Router();
 
-// GET /api/user-data/crusade-lab5 -> { data, updated_at }
+// GET /api/user-data/crusade-lab5 -> { data, updated_at }, or null when nothing is saved yet
 router.get("/:key", requireAuth, checkDataKey, async (req, res) => {
-  const row = await getUserData(req.user!.id, req.dataKey!);
-  if (!row) return res.status(404).json({ error: `Nothing saved under "${req.dataKey}" yet` });
-  res.json(row);
+  res.json(await getUserData(req.user!.id, req.dataKey!));
 });
 
 // PUT /api/user-data/crusade-lab5   { units: [...], notes: {...} } -> { updated_at }

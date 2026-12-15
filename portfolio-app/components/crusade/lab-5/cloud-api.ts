@@ -23,7 +23,6 @@ async function request_failed(response: Response, action: string) {
 // null when nothing has been saved under this key yet.
 export async function fetch_user_data(key: string): Promise<SavedData | null> {
   const response = await fetch(`${API}/${encodeURIComponent(key)}`, { headers: await auth_header() });
-  if (response.status === 404) return null;
   if (!response.ok) throw await request_failed(response, "Loading saved data");
   return response.json();
 }
