@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type SubmitEvent } from "react";
+import { text_field_box } from "@/components/general/styles";
 import { stat_columns, styles as sheet, weapon_columns } from "@/components/crusade/lab-2/styles";
 import type { Unit, Weapon } from "@/components/crusade/lab-2/data";
 
@@ -85,16 +86,14 @@ function form_to_unit(data: FormData): Omit<Unit, "id"> {
   };
 }
 
-const input_base = "min-w-0 rounded-sheet-input border-sheet-input bg-sheet-input px-sheet-input-x py-sheet-input-y text-sheet-input-foreground focus-visible:outline-2 focus-visible:outline-ring";
-
 const styles = {
   form: "flex min-h-0 flex-1 flex-col bg-add-unit-form",
   body: "min-h-0 flex-1 overflow-y-auto p-modal-padding",
   sheet: "noto-sheet w-full border-sheet bg-navbar",
 
-  input: `w-full ${input_base}`,
+  input: `w-full ${text_field_box}`,
   input_center: "text-center",
-  input_inline: `inline-block w-form-inline-input text-center ${input_base}`,
+  input_inline: `inline-block w-form-inline-input text-center ${text_field_box}`,
   cell_padding: "p-cell-padding",
   field_row: "flex items-center gap-form-gap",
   field_stack: "flex flex-col gap-form-gap",

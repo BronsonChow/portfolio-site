@@ -67,17 +67,14 @@
 
   --font-modal: var(--font-noto);
 
-  /* login modal */
-  --text-login-field: 1.2rem;
-
   /* confirm dialog */
   --text-confirm: 1.2rem;
   --text-confirm-button: 1rem;
   --text-confirm-list: 1rem;
 
-  /* search unit modal search box */
-  --text-search-query: 1.2rem;
-  --font-search-query: var(--font-modal);
+  /* text fields (login and search modals) */
+  --text-text-field: 1.2rem;
+  --font-text-field: var(--font-modal);
 
   /* delete selected units button */
   --text-delete-button: 1.4rem;
@@ -116,9 +113,9 @@
   --noto-weight-modal-submit: 600;
   --noto-width-modal-submit: var(--noto-width-modal);
 
-  /* search unit modal search box */
-  --noto-weight-search-query: var(--noto-weight-modal);
-  --noto-width-search-query: var(--noto-width-modal);
+  /* text fields (login and search modals) */
+  --noto-weight-text-field: var(--noto-weight-modal);
+  --noto-width-text-field: var(--noto-width-modal);
 
   /* confirm dialog */
   --noto-weight-confirm-text: 500;
@@ -319,9 +316,9 @@
   font-weight: var(--noto-weight-modal-title);
   font-stretch: var(--noto-width-modal-title);
 }
-@utility noto-search-query {
-  font-weight: var(--noto-weight-search-query);
-  font-stretch: var(--noto-width-search-query);
+@utility noto-text-field {
+  font-weight: var(--noto-weight-text-field);
+  font-stretch: var(--noto-width-text-field);
 }
 @utility noto-modal-submit {
   font-weight: var(--noto-weight-modal-submit);

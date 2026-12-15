@@ -1,3 +1,5 @@
+import { text_field } from "@/components/general/styles";
+
 export const styles = {
   workspace_main: "flex min-w-0 flex-1 flex-col",
   confirm_list: "list-disc pl-8",
@@ -74,8 +76,6 @@ export const modal_styles = {
   close_button: "inline-flex size-modal-close shrink-0 items-center justify-center rounded-modal-close bg-icon-button text-icon-button-foreground transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
   close_icon: "size-modal-close-icon",
 
-  input: "min-w-0 rounded-sheet-input border-sheet-input bg-sheet-input px-sheet-input-x py-sheet-input-y text-sheet-input-foreground focus-visible:outline-2 focus-visible:outline-ring",
-
   body: "min-h-0 flex-1 overflow-y-auto p-modal-padding",
   footer: "flex shrink-0 justify-end border-modal-footer p-modal-padding",
   submit: "rounded-icon-button bg-icon-button px-modal-submit-x py-modal-submit-y font-modal text-modal-submit text-icon-button-foreground noto-modal-submit transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring",
@@ -89,7 +89,7 @@ export const add_unit_modal_styles = {
 export const search_unit_modal_styles = {
   dialog: `${modal_dialog} h-search-unit-modal-height max-h-search-unit-modal-max-height w-search-unit-modal-width-mobile max-w-search-unit-modal-width`,
   form: `${modal_form} bg-search-unit-form`,
-  input: "w-full min-w-0 rounded-search-query border-search-query bg-search-query-background px-search-query-x py-search-query-y font-search-query text-search-query text-search-query-foreground noto-search-query placeholder:text-search-query-placeholder/(--search-query-placeholder-opacity) focus-visible:outline-2 focus-visible:outline-ring",
+  input: `w-full ${text_field}`,
   submit: `${modal_styles.submit} disabled:cursor-not-allowed disabled:opacity-60`,
   sr_only: "sr-only",
 

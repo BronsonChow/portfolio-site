@@ -4,14 +4,15 @@ import { useEffect, useId, useRef, useState, type SubmitEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import GoogleButton from "@/components/general/GoogleButton";
 import Modal from "@/components/general/Modal";
+import { text_field } from "@/components/general/styles";
 import { create_browser_supabase } from "@/lib/supabase/client";
 
 const styles = {
   body: "flex flex-col items-center gap-login-modal-gap p-modal-padding text-center font-modal",
   form: "flex w-full flex-col gap-login-modal-gap",
-  fields: "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-login-modal-gap text-left text-login-field",
-  input: "w-full min-w-0 rounded-sheet-input border-sheet-input bg-sheet-input px-login-input-x py-login-input-y text-sheet-input-foreground placeholder:text-sheet-input-foreground/(--login-placeholder-opacity) focus-visible:outline-2 focus-visible:outline-ring",
-  submit: "w-full rounded-icon-button bg-icon-button px-modal-submit-x py-login-input-y text-login-field text-icon-button-foreground noto-modal-submit transition-colors enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
+  fields: "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-login-modal-gap text-left text-text-field",
+  input: `w-full ${text_field}`,
+  submit: "w-full rounded-icon-button bg-icon-button px-modal-submit-x py-text-field-y text-text-field text-icon-button-foreground noto-modal-submit transition-colors enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
   text: "text-muted-foreground",
   error: "text-delete",
 };

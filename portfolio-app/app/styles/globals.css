@@ -77,11 +77,9 @@
   
   --add-unit-form: var(--modal);
   --search-unit-form: var(--modal);
-  --sheet-input: #FFFFFF;
-  --sheet-input-foreground: var(--foreground);
-  --search-query-background: var(--sheet-input);
-  --search-query-foreground: var(--sheet-input-foreground);
-  --search-query-placeholder: var(--search-query-foreground);
+  --text-field-background: #FFFFFF;
+  --text-field-foreground: var(--foreground);
+  --text-field-placeholder: var(--text-field-foreground);
 
   --delete: #FF0000;
   --delete-foreground: #FFFFFF;
@@ -95,8 +93,7 @@
   --sidebar-opacity: 20%;
   --sidebar-unit-opacity: 60%;
   --modal-backdrop-opacity: 60%;
-  --search-query-placeholder-opacity: 60%;
-  --login-placeholder-opacity: 60%;
+  --text-field-placeholder-opacity: 60%;
   --delete-selected-opacity: 39%;
 }
 
@@ -119,7 +116,7 @@
   --modal: var(--navbar);
   --modal-backdrop: #000000;
 
-  --sheet-input: #010C18;
+  --text-field-background: #010C18;
 }
 
 @theme inline {
@@ -179,11 +176,9 @@
   --color-modal-header-foreground: var(--modal-header-foreground);
   --color-add-unit-form: var(--add-unit-form);
   --color-search-unit-form: var(--search-unit-form);
-  --color-sheet-input: var(--sheet-input);
-  --color-sheet-input-foreground: var(--sheet-input-foreground);
-  --color-search-query-background: var(--search-query-background);
-  --color-search-query-foreground: var(--search-query-foreground);
-  --color-search-query-placeholder: var(--search-query-placeholder);
+  --color-text-field-background: var(--text-field-background);
+  --color-text-field-foreground: var(--text-field-foreground);
+  --color-text-field-placeholder: var(--text-field-placeholder);
 
   --color-delete: var(--delete);
   --color-delete-foreground: var(--delete-foreground);

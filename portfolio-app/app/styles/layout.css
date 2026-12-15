@@ -89,18 +89,18 @@
   --spacing-modal-submit-y: 0.2rem;
 
   /* add unit form inputs */
-  --spacing-sheet-input-x: 0.2rem;
-  --spacing-sheet-input-y: 0.2rem;
   --spacing-form-gap: 0.2rem;
   --spacing-form-inline-input: 3rem;
+
+  /* text fields (login, search, and add unit modals) */
+  --spacing-text-field-x: 0.2rem;
+  --spacing-text-field-y: 0.2rem;
 
   /* search unit modal */
   --spacing-search-unit-modal-width: 39rem;
   --spacing-search-unit-modal-width-mobile: 95%;
   --spacing-search-unit-modal-height: 39rem;
   --spacing-search-unit-modal-max-height: 90dvh;
-  --spacing-search-query-x: var(--spacing-sheet-input-x);
-  --spacing-search-query-y: var(--spacing-sheet-input-y);
 
   /* add from list modal (shares the search unit modal's size) */
   --spacing-unit-list-input: 2.4rem;
@@ -112,8 +112,6 @@
   --spacing-login-modal-width: 30rem;
   --spacing-login-modal-width-mobile: 95%;
   --spacing-login-modal-gap: 0.6rem;
-  --spacing-login-input-x: 0.4rem;
-  --spacing-login-input-y: 0.2rem;
 
   /* confirm dialog (discard changes, delete confirmations) */
   --spacing-confirm-width: 22rem;
