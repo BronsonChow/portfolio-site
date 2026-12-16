@@ -8,8 +8,26 @@ import { mark_dirty } from "@/components/crusade/lab-5/sync-state";
 
 const EMPTY: Unit[] = [];
 
+// Copies of a unit get the next free number: "Boyz", "Boyz (2)", "Boyz (3)"
+function number_duplicates(units: Unit[]): Unit[] {
+  const taken = new Set(units.map((unit) => unit.name));
+  const seen = new Set<string>();
+  return units.map((unit) => {
+    if (!seen.has(unit.name)) {
+      seen.add(unit.name);
+      return unit;
+    }
+    const base = unit.name.replace(/ \(\d+\)$/, "");
+    let number = 2;
+    while (taken.has(`${base} (${number})`)) number++;
+    const name = `${base} (${number})`;
+    taken.add(name);
+    return { ...unit, name };
+  });
+}
+
 export function parse_units(data: unknown): Unit[] {
-  return Array.isArray(data) ? (data as Unit[]) : EMPTY;
+  return Array.isArray(data) ? number_duplicates(data as Unit[]) : EMPTY;
 }
 
 const store = create_local_store<Unit[]>("crusade-custom-units-lab5", EMPTY, parse_units);
