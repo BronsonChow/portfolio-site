@@ -26,7 +26,32 @@ Logging in saves the list and personal notes to your account.
 
 The policies are in [schema.sql](../../crusheet-api/db/schema.sql) for `units` and in [supabase/migrations](../../portfolio-app/supabase/migrations) for `user_data`.
 
-### Running it locally
+## System Architecture Diagram
+
+![Lab 5 system architecture diagram](../../portfolio-app/public/csc-436/diagrams/lab-5-architecture.png)
+
+**Legend**
+
+| Shape | Meaning |
+|---|---|
+| ⬜ Grey rounded pill | User |
+| 🟦 Blue box | UI: pages and React components |
+| 🟪 Purple rounded box | Logic: scripts, hooks and server helpers |
+| 🟩 Green box | API route (Next.js or Express) |
+| 🟨 Amber cylinder | Storage or database table |
+| ⬡ Grey dashed hexagon | External service |
+| ⬚ White box, dotted border | Config: `.env` variables |
+
+- Solid arrows are calls or data flow
+- Dotted arrows are events, links or config
+
+### Data flow
+
+Logging in, then saving a change to the account.
+
+![Lab 5 data flow diagram](../../portfolio-app/public/csc-436/diagrams/lab-5-data-flow.png)
+
+## Running it locally
 <details>
 <summary>Setup</summary>
 
