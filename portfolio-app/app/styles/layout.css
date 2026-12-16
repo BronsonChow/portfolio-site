@@ -25,10 +25,11 @@
   --spacing-dropdown-offset: 0.4rem;
   --spacing-dropdown-padding: 0.4rem;
   --spacing-dropdown-gap: 0.4rem;
-  --spacing-user-menu-width: 22rem;
+  --spacing-user-menu-width: 26rem;
   --spacing-user-menu-width-mobile: calc(100vw - 2 * var(--spacing-navbar-padding));
   --spacing-user-menu-button-height: 2rem;
-  --spacing-user-menu-button-width: 90%;
+  --spacing-user-menu-button-width: 100%;
+  --spacing-user-menu-icon-button-width: 2rem;
   --spacing-sign-out-width: 100%;
   --spacing-user-button: var(--spacing-nav-button);
   --spacing-user-button-icon: var(--spacing-icon);

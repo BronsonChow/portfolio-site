@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDragon, faLock, faShrimp, faStar, faUnlock } from "@fortawesome/free-solid-svg-icons";
 import type { User } from "@supabase/supabase-js";
 import { open_login_modal } from "@/components/general/LoginModal";
+import ShrimpScrapbookModal from "@/components/general/ShrimpScrapbookModal";
 import { useProfileIcon } from "@/lib/profile-icon";
 import { random_shrimp, type Shrimp } from "@/lib/shrimp-colors";
 import { create_browser_supabase } from "@/lib/supabase/client";
@@ -28,8 +29,8 @@ const styles = {
   email: "truncate text-menu-description text-muted-foreground",
   body: "flex flex-col items-start gap-dropdown-gap p-modal-padding",
   shrimp_row: "flex w-full",
-  lock: `flex flex-1 items-center justify-center enabled:hover:bg-accent ${menu_button}`,
-  lock_icon: "size-icon",
+  icon_button: `flex w-user-menu-icon-button-width shrink-0 items-center justify-center enabled:hover:bg-accent ${menu_button}`,
+  icon: "size-icon shrink-0",
   shrimp_count: "text-shrimp-count",
   menu_item: `flex w-user-menu-button-width items-center justify-between gap-menu-item-gap enabled:hover:bg-accent ${menu_button}`,
   sign_out: `w-sign-out-width bg-icon-button text-icon-button-foreground enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground ${menu_button}`,
@@ -63,6 +64,7 @@ function AccountMenu({ user }: { user: User }) {
   const shrimp = icon.locked ?? unlocked_shrimp;
   const [result, set_result] = useState<Shrimp["result"]>(null);
   const [open, set_open] = useState(false);
+  const [scrapbook_open, set_scrapbook_open] = useState(false);
   const [signing_out, set_signing_out] = useState(false);
   const wrapper_ref = useRef<HTMLDivElement>(null);
   const button_ref = useRef<HTMLButtonElement>(null);
@@ -102,6 +104,13 @@ function AccountMenu({ user }: { user: User }) {
   const toggle_lock = () => {
     set_shrimp(shrimp);
     icon.set_locked(locked ? null : shrimp);
+  };
+
+  // Focus moves to the avatar first, so it goes back there when the modal closes.
+  const open_scrapbook = () => {
+    button_ref.current?.focus();
+    set_open(false);
+    set_scrapbook_open(true);
   };
 
   const sign_out = async () => {
@@ -149,21 +158,26 @@ function AccountMenu({ user }: { user: User }) {
               </button>
               <button
                 type="button"
-                className={styles.lock}
+                className={styles.icon_button}
                 onClick={toggle_lock}
                 aria-label="Lock the shrimp"
                 aria-pressed={locked}
                 title={locked ? "Unlock the shrimp" : "Lock the shrimp"}
               >
-                <FontAwesomeIcon icon={locked ? faLock : faUnlock} className={styles.lock_icon} />
+                <FontAwesomeIcon icon={locked ? faLock : faUnlock} className={styles.icon} />
               </button>
             </div>
+            <button type="button" className={styles.menu_item} onClick={open_scrapbook}>
+              Shrimp Scrapbook
+            </button>
             <button type="button" className={styles.sign_out} onClick={sign_out} disabled={signing_out}>
               {signing_out ? "Signing out..." : "Sign out"}
             </button>
           </div>
         </div>
       )}
+
+      <ShrimpScrapbookModal open={scrapbook_open} on_close={() => set_scrapbook_open(false)} />
     </div>
   );
 }
