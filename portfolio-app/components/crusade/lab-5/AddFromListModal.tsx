@@ -30,24 +30,31 @@ type Match = Entry & { unit: SheetUnit | null; fuzzy: boolean };
 // Commas inside brackets stay, e.g. "Captain (Adeptus Astartes, Blood Angels)".
 // The outer brackets keep the separators in the result, so the text can be joined back together.
 const separators = /(\n|,(?![^(\n]*\)))/;
-const entry_format = /^(\s*)(?:(\d+)\s*x\s*)?(.*)$/i; // "3x Rhino"
+const entry_format = /^(\s*)(?:(\d+)\s*x\s*|x\s*(\d+)\s*)?(.*)$/i; // "3x Rhino" or "x3 Rhino"
+
+function read_entry(part_text: string) {
+  const [, space = "", before_x, after_x, entry = ""] = entry_format.exec(part_text) ?? [];
+  return { space, entry: entry.trim(), quantity: to_quantity(before_x ?? after_x ?? 1), x_first: after_x !== undefined };
+}
 
 function parse_entries(text: string): Entry[] {
   return text
     .split(separators)
     .map((part_text, part) => {
-      const [, , amount = "1", entry = ""] = entry_format.exec(part_text) ?? [];
-      return { entry: entry.trim(), quantity: to_quantity(amount), part };
+      const { entry, quantity } = read_entry(part_text);
+      return { entry, quantity, part };
     })
     .filter(({ entry, part }) => entry && part % 2 === 0);
 }
 
-function update_entry_quantity(text: string, part: number, update: QuantityUpdate) {
+function update_entry_quantity(text: string, { entry, part }: Entry, update: QuantityUpdate) {
   const parts = text.split(separators);
-  parts[part] = parts[part].replace(entry_format, (_, space: string, amount: string | undefined, entry: string) => {
-    const quantity = update(to_quantity(amount ?? 1));
-    return `${space}${quantity > 1 ? `${quantity}x ` : ""}${entry}`;
-  });
+  const current = read_entry(parts[part] ?? "");
+  // The text can change before its row does, so leave it alone if the entry moved or was deleted
+  if (current.entry !== entry) return text;
+  const quantity = update(current.quantity);
+  const amount = quantity === 1 ? "" : current.x_first ? `x${quantity} ` : `${quantity}x `;
+  parts[part] = `${current.space}${amount}${entry}`;
   return parts.join("");
 }
 
@@ -199,7 +206,7 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
                         <QuantityStepper
                           unit_name={match.unit.name}
                           quantity={match.quantity}
-                          on_change={(update) => set_text((current) => update_entry_quantity(current, match.part, update))}
+                          on_change={(update) => set_text((current) => update_entry_quantity(current, match, update))}
                           show_on_touch
                         />
                       </div>
