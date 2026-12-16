@@ -1,14 +1,14 @@
 "use client";
 
 import { useDeferredValue, useMemo, useRef, useState, type SubmitEvent } from "react";
-import Fuse from "fuse.js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRotateRight, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import Modal from "@/components/general/Modal";
 import type { SheetUnit, SheetUnitDetails } from "@/components/crusade/lab-5/data";
-import { modal_styles, search_unit_modal_styles, stat_columns, styles as sheet_styles } from "@/components/crusade/lab-5/styles";
+import { modal_styles, search_unit_modal_styles, styles as sheet_styles } from "@/components/crusade/lab-5/styles";
 import { useFetch } from "@/components/crusade/lab-5/hooks/use-fetch";
-import { fetch_unit_details, format_stats, units_url as get_units_url } from "@/components/crusade/lab-5/sheet-api";
+import { fetch_unit_details, units_url as get_units_url } from "@/components/crusade/lab-5/sheet-api";
+import { create_unit_search } from "@/components/crusade/lab-5/unit-search";
 
 const styles = { ...modal_styles, ...search_unit_modal_styles };
 
@@ -37,15 +37,8 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
   const add_request = useRef<AbortController | null>(null);
   const deferred_query = useDeferredValue(query.trim());
 
-  const fuse = useMemo(
-    () => units && new Fuse(units, { keys: ["name"], threshold: 0.3, ignoreLocation: true }),
-    [units],
-  );
-
-  const results = useMemo(
-    () => (fuse && deferred_query ? fuse.search(deferred_query, { limit: MAX_RESULTS }).map((result) => result.item) : []),
-    [fuse, deferred_query],
-  );
+  const lookup = useMemo(() => units && create_unit_search(units), [units]);
+  const results = useMemo(() => lookup?.search(deferred_query).slice(0, MAX_RESULTS) ?? [], [lookup, deferred_query]);
 
   const selected = results.find((unit) => unit.key === selected_key) ?? null;
 
@@ -108,7 +101,7 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
             type="search"
             name="query"
             aria-label="Search units"
-            placeholder="Search units..."
+            placeholder="Search, e.g. Rhino (Grey Knights)"
             autoComplete="off"
             autoFocus
             className={styles.input}
@@ -140,11 +133,7 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
               <legend className={styles.sr_only}>Matching units</legend>
               <div className={sheet_styles.header_row} aria-hidden>
                 <span className={`${sheet_styles.name} ${sheet_styles.name_title}`}>Name</span>
-                {stat_columns.map((col) => (
-                  <abbr key={col.label} title={col.title} className={`${sheet_styles.stat} ${sheet_styles.abbr}`}>
-                    {col.label}
-                  </abbr>
-                ))}
+                <span className={`${styles.faction} ${styles.faction_title} ${sheet_styles.name_title}`}>Faction</span>
               </div>
               {results.map((unit) => (
                 <label key={unit.key} className={`${sheet_styles.row} ${styles.result}`}>
@@ -157,15 +146,9 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
                     className={styles.sr_only}
                   />
                   <span className={`${sheet_styles.name} ${sheet_styles.unit_name}`}>{unit.name}</span>
-                  {format_stats(unit).map((value, i) => (
-                    <span
-                      key={stat_columns[i].label}
-                      className={`${sheet_styles.stat} ${sheet_styles.stat_cell} ${sheet_styles.stat_value}`}
-                    >
-                      <span className={styles.sr_only}>{stat_columns[i].title} </span>
-                      {value}
-                    </span>
-                  ))}
+                  <span className={`${styles.faction} ${styles.faction_name} ${sheet_styles.unit_name}`}>
+                    {unit.factions?.join(", ")}
+                  </span>
                 </label>
               ))}
             </fieldset>

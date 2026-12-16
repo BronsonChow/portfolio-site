@@ -92,6 +92,9 @@ export const search_unit_modal_styles = {
   status_icon: "shrink-0",
   retry_button: `${modal_styles.submit} inline-flex items-center gap-cell-padding`,
   results: "mt-modal-padding border-sheet bg-navbar",
+  faction: "min-w-0 basis-faction-column p-cell-padding [overflow-wrap:anywhere]",
+  faction_title: "pl-[calc(var(--spacing-cell-padding)+var(--cell-border-width))]",
+  faction_name: "border-cell-l text-muted-foreground",
   result: "cursor-pointer transition-colors hover:bg-accent has-checked:bg-accent has-checked:text-accent-foreground has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ring",
 };
 

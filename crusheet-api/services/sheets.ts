@@ -59,15 +59,35 @@ function numberOrText(value: string) {
   return /^-?\d+$/.test(value) ? Number(value) : value;
 }
 
-// GET /api/sheets/units: every model profile, minus exact repeats.
+// GET /api/sheets/units: every model profile, minus exact repeats within the same factions.
 export async function listSheetUnits(): Promise<SheetUnit[]> {
-  const rows = await allRows((from, to) =>
-    db()
-      .from("sheet_datasheets_models")
-      .select("datasheet_id, line, name, m, t, sv, inv_sv, w")
-      .order("sheet_row")
-      .range(from, to),
-  );
+  const [rows, factionRows] = await Promise.all([
+    allRows((from, to) =>
+      db()
+        .from("sheet_datasheets_models")
+        .select("datasheet_id, line, name, m, t, sv, inv_sv, w")
+        .order("sheet_row")
+        .range(from, to),
+    ),
+    allRows((from, to) =>
+      db()
+        .from("sheet_datasheets_keywords")
+        .select("datasheet_id, keyword")
+        .eq("is_faction_keyword", "TRUE")
+        .order("sheet_row")
+        .range(from, to),
+    ),
+  ]);
+
+  const factions = new Map<string, string[]>();
+  for (const { datasheet_id, keyword } of factionRows) {
+    const faction = keyword?.trim();
+    if (!datasheet_id || !faction) continue;
+    if (!factions.has(datasheet_id)) factions.set(datasheet_id, []);
+    pushOnce(factions.get(datasheet_id)!, faction);
+  }
+  // The sheet lists them in either order
+  for (const list of factions.values()) list.sort();
 
   const seen = new Set<string>();
   const units: SheetUnit[] = [];
@@ -79,6 +99,7 @@ export async function listSheetUnits(): Promise<SheetUnit[]> {
       key: `${row.datasheet_id}-${row.line}`,
       datasheet_id: row.datasheet_id ?? "",
       name,
+      factions: factions.get(row.datasheet_id ?? "") ?? [],
       movement: row.m ?? "",
       toughness: row.t ?? "",
       save: row.sv ?? "",
@@ -87,7 +108,8 @@ export async function listSheetUnits(): Promise<SheetUnit[]> {
     };
 
     // Some datasheets list the same profile once per model; show it once.
-    const signature = [unit.name, unit.movement, unit.toughness, unit.save, unit.save_invul, unit.wounds].join("|");
+    // Each faction's version stays, since its abilities and keywords differ.
+    const signature = [unit.name, unit.factions, unit.movement, unit.toughness, unit.save, unit.save_invul, unit.wounds].join("|");
     if (seen.has(signature)) continue;
     seen.add(signature);
     units.push(unit);

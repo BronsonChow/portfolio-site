@@ -1,14 +1,14 @@
 "use client";
 
 import { useDeferredValue, useId, useMemo, useRef, useState, type SubmitEvent } from "react";
-import Fuse from "fuse.js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRotateRight, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import Modal from "@/components/general/Modal";
 import { sheet_unit_to_unit, type SheetUnit, type SheetUnitDetails, type Unit } from "@/components/crusade/lab-5/data";
-import { add_from_list_modal_styles, modal_styles, stat_columns, styles as sheet_styles } from "@/components/crusade/lab-5/styles";
+import { add_from_list_modal_styles, modal_styles, styles as sheet_styles } from "@/components/crusade/lab-5/styles";
 import { useFetch } from "@/components/crusade/lab-5/hooks/use-fetch";
-import { fetch_unit_details, format_stats, units_url as get_units_url } from "@/components/crusade/lab-5/sheet-api";
+import { fetch_unit_details, units_url as get_units_url } from "@/components/crusade/lab-5/sheet-api";
+import { create_unit_search } from "@/components/crusade/lab-5/unit-search";
 
 const styles = { ...modal_styles, ...add_from_list_modal_styles };
 
@@ -24,9 +24,10 @@ type Match = {
   fuzzy: boolean;
 };
 
+// Commas inside brackets stay, e.g. "Captain (Adeptus Astartes, Blood Angels)"
 function parse_entries(text: string) {
   return text
-    .split(/[\n,]/)
+    .split(/\n|,(?![^(\n]*\))/)
     .map((entry) => entry.trim())
     .filter(Boolean);
 }
@@ -52,26 +53,11 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
   const add_request = useRef<AbortController | null>(null);
   const deferred_text = useDeferredValue(text);
 
-  const lookup = useMemo(() => {
-    if (!units) return null;
-    
-    const by_name = new Map<string, SheetUnit>();
-    for (const unit of units) {
-      const name = unit.name.toLowerCase();
-      if (!by_name.has(name)) by_name.set(name, unit);
-    }
-    return { by_name, fuse: new Fuse(units, { keys: ["name"], threshold: 0.3, ignoreLocation: true }) };
-  }, [units]);
-
-  const matches = useMemo<Match[]>(() => {
-    if (!lookup) return [];
-    return parse_entries(deferred_text).map((entry) => {
-      const exact = lookup.by_name.get(entry.toLowerCase());
-      if (exact) return { entry, unit: exact, fuzzy: false };
-      const closest = lookup.fuse.search(entry, { limit: 1 })[0]?.item ?? null;
-      return { entry, unit: closest, fuzzy: closest !== null };
-    });
-  }, [lookup, deferred_text]);
+  const lookup = useMemo(() => units && create_unit_search(units), [units]);
+  const matches = useMemo<Match[]>(
+    () => (lookup ? parse_entries(deferred_text).map((entry) => ({ entry, ...lookup.match(entry) })) : []),
+    [lookup, deferred_text],
+  );
 
   const matched_units = matches.flatMap((match) => (match.unit ? [match.unit] : []));
   const unmatched_count = matches.length - matched_units.length;
@@ -139,13 +125,13 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
       <form ref={form_ref} className={styles.form} onSubmit={submit}>
         <div className={styles.body}>
           <p id={hint_id} className={styles.hint}>
-            Enter one unit per line, or separate them with commas.
+            Enter one unit per line, or separate them with commas. The faction is optional.
           </p>
           <textarea
             name="units"
             aria-label="Unit names"
             aria-describedby={hint_id}
-            placeholder={"Custodian Guard\nCustodian Wardens"}
+            placeholder={"Custodian Guard\nRhino (Grey Knights)"}
             autoComplete="off"
             spellCheck={false}
             autoFocus
@@ -180,11 +166,7 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
             <ul className={styles.results} aria-label="Units to add">
               <li className={sheet_styles.header_row} aria-hidden>
                 <span className={`${sheet_styles.name} ${sheet_styles.name_title}`}>Name</span>
-                {stat_columns.map((col) => (
-                  <abbr key={col.label} title={col.title} className={`${sheet_styles.stat} ${sheet_styles.abbr}`}>
-                    {col.label}
-                  </abbr>
-                ))}
+                <span className={`${styles.faction} ${styles.faction_title} ${sheet_styles.name_title}`}>Faction</span>
               </li>
               {matches.map((match, i) => (
                 <li key={`${i}-${match.entry}`} className={sheet_styles.row}>
@@ -194,15 +176,9 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
                         {match.unit.name}
                         {match.fuzzy && <span className={styles.entry}>from &ldquo;{match.entry}&rdquo;</span>}
                       </span>
-                      {format_stats(match.unit).map((value, j) => (
-                        <span
-                          key={stat_columns[j].label}
-                          className={`${sheet_styles.stat} ${sheet_styles.stat_cell} ${sheet_styles.stat_value}`}
-                        >
-                          <span className={styles.sr_only}>{stat_columns[j].title} </span>
-                          {value}
-                        </span>
-                      ))}
+                      <span className={`${styles.faction} ${styles.faction_name} ${sheet_styles.unit_name}`}>
+                        {match.unit.factions?.join(", ")}
+                      </span>
                     </>
                   ) : (
                     <span className={`${sheet_styles.name} ${styles.unmatched}`}>

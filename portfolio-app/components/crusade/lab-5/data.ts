@@ -69,6 +69,7 @@ export type SheetUnit = {
   key: string;
   datasheet_id: string;
   name: string;
+  factions?: string[];
   movement: string;
   toughness: string;
   save: string;

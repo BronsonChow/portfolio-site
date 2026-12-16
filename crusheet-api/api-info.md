@@ -594,13 +594,14 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 
   - **Path :** `GET /api/sheets/units` (takes no query parameters)
   - **Body :** none
-  - **Response :** `200 OK`, every unit profile. Profiles repeated with the same stats are listed once. Stats are text, as the sheet writes them
+  - **Response :** `200 OK`, every unit profile. Profiles repeated with the same stats and factions are listed once. `factions` is empty when the sheet has none. Stats are text, as the sheet writes them
   ```json
   [
     {
       "key": "1-1",
       "datasheet_id": "1",
       "name": "Warboss",
+      "factions": ["Orks"],
       "movement": "6\"", "toughness": "5", "save": "4+", "save_invul": "5+", "wounds": "6"
     }
   ]

@@ -6,6 +6,7 @@ export type SheetUnit = {
   key: string; // datasheet_id-line, unique per model profile
   datasheet_id: string;
   name: string;
+  factions: string[]; // in A to Z order, empty when the sheet has none
   movement: string;
   toughness: string;
   save: string;

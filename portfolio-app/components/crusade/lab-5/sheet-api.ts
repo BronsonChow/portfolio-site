@@ -38,7 +38,3 @@ export async function fetch_unit_details(unit: SheetUnit, signal: AbortSignal): 
   ]);
   return { wargear, abilities, orders, leader, composition, supply_limits, keywords, detachment_abilities };
 }
-
-export function format_stats(unit: SheetUnit) {
-  return [unit.movement, unit.toughness, unit.save, unit.save_invul ?? "-", unit.wounds];
-}
