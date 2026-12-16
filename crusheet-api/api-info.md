@@ -561,7 +561,7 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
   ```json
   {
     "locked": {
-      "colors": { "color": "oklch(0.9 0.1 140)", "backgroundColor": "oklch(0.1 0.1 320)" },
+      "colors": { "color": "#f5fbf2", "backgroundColor": "#0a040d" },
       "star": { "color": "#FFD700", "stroke": "#7F6921" },
       "is_dragon": false
     },

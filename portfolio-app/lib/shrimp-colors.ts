@@ -6,62 +6,70 @@ export type Shrimp = {
   result: { text: string; bounce_ms: number } | null;
 };
 
-const max_chroma = 0.3;
 const min_contrast = 3;
 const dragon_chance = 0.01;
 
 const bounce_ms = 2000;
-const roll_texts = {
-  star: "Nice! You got a star!",
-  dragon: "Woah!! You got a dragon!",
+const dragon_texts = {
+  dragon: "Woah! You got a dragon!",
   star_dragon: "Absolute cinema!!! You got a STAR DRAGON!",
 };
 
 const star_colors = [
-  { hex: "#000000", match_percent: 0.999, star_hex: "#C4C4C4", star_border_hex: "#021327" },
-  { hex: "#FFFFFF", match_percent: 0.99, star_hex: "#FFD700", star_border_hex: "#7F6921" },
+  {
+    hex: "#000000",
+    match_percent: 0.995,
+    star_hex: "#C4C4C4",
+    star_border_hex: "#021327",
+    star_text: "Nice! You got the SILVER STAR!",
+  },
+  {
+    hex: "#FFFFFF",
+    match_percent: 0.95,
+    star_hex: "#FFD700",
+    star_border_hex: "#7F6921",
+    star_text: "Sweet!! You got the GOLD STAR!",
+  },
+  {
+    hex: "#FF0000",
+    match_percent: 0.9,
+    star_hex: "#FF0000",
+    star_border_hex: "#520000",
+    star_text: "Amazing!! You got the RUBY STAR!",
+  },
+  {
+    hex: "#00FF00",
+    match_percent: 0.9,
+    star_hex: "#00FF00",
+    star_border_hex: "#005200",
+    star_text: "Amazing!! You got the EMERALD STAR!",
+  },
+  {
+    hex: "#0000FF",
+    match_percent: 0.9,
+    star_hex: "#0000FF",
+    star_border_hex: "#000052",
+    star_text: "Amazing!! You got the SAPPHIRE STAR!",
+  },
   {
     hex: "#3900BC",
-    match_percent: 0.999,
+    match_percent: 0.99,
     star_hex: "#2AE4CC",
     star_border_hex: "#FFD700",
     bounce_ms: 5000,
     star_text: "No shot!!!! You got the LEGENDARY STAR!",
-    star_dragon_text: "You just rolled a 1 in 69 million odds!!!!!",
+    star_dragon_text: "You just rolled a 1 in 26 million odds!!!!!",
   },
 ];
 
-function seeded_random(seed: number) {
-  let state = seed | 0;
-  return () => {
-    state = (state + 0x6d2b79f5) | 0;
-    let t = Math.imul(state ^ (state >>> 15), state | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
-  };
-}
-
-function oklch_to_linear_rgb(lightness: number, chroma: number, hue: number): Rgb {
-  const a = chroma * Math.cos((hue * Math.PI) / 180);
-  const b = chroma * Math.sin((hue * Math.PI) / 180);
-  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  const clip = (value: number) => Math.min(1, Math.max(0, value));
-  return [
-    clip(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s), // cone response to red
-    clip(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s), // cone response to green
-    clip(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s), // cone response to blue
-  ];
+function luminance(rgb: Rgb) {
+  const [r, g, b] = rgb.map((value) => (value <= 10 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
 }
 
 function contrast(first: Rgb, second: Rgb) {
-  const [a, b] = [first, second].map(([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+  const [a, b] = [luminance(first), luminance(second)];
   return Math.max(a, b) / Math.min(a, b);
-}
-
-function to_rgb_255(linear: Rgb) {
-  return linear.map((value) => 255 * (value <= 0.0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - 0.055)) as Rgb;
 }
 
 function color_match(first: Rgb, second: Rgb) {
@@ -74,40 +82,49 @@ function hex_to_rgb(hex: string): Rgb {
   return [value >> 16, (value >> 8) & 255, value & 255];
 }
 
-export function pick_shrimp_colors(seed: number) {
-  const random = seeded_random(seed);
-  while (true) {
-    const hue = random() * 360;
-    const chroma = random() * max_chroma;
-    const lightness = random();
-    const opposite_hue = (hue + 180) % 360;
-    const shrimp = oklch_to_linear_rgb(lightness, chroma, hue);
-    const button = oklch_to_linear_rgb(1 - lightness, chroma, opposite_hue);
-    if (contrast(shrimp, button) < min_contrast) continue;
-    return {
-      color: `oklch(${lightness} ${chroma} ${hue})`,
-      backgroundColor: `oklch(${1 - lightness} ${chroma} ${opposite_hue})`,
-      shown: [to_rgb_255(shrimp), to_rgb_255(button)],
-    };
+function rgb_to_hex(rgb: Rgb) {
+  return `#${rgb.map((value) => value.toString(16).padStart(2, "0")).join("")}`;
+}
+
+// The first 3 numbers roll a red, green and blue, then the last 2 set that color's saturation and brightness
+export function pick_shrimp_color(random_batch: Uint32Array): Rgb {
+  const [red, green, blue, saturation, brightness] = random_batch.map((value) => value % 256);
+  const strongest = Math.max(red, green, blue);
+  const range = strongest - Math.min(red, green, blue) || 1;
+  return [red, green, blue].map((value) =>
+    Math.round(brightness * (1 - ((saturation / 255) * (strongest - value)) / range)),
+  ) as Rgb;
+}
+
+// The exact opposite color, or the closest shade of it that has enough contrast
+export function pick_background(shrimp: Rgb): Rgb {
+  const opposite = shrimp.map((value) => 255 - value);
+  for (let step = 0; ; step++) {
+    for (const end of [0, 255]) {
+      const shade = opposite.map((value) => Math.round(value + ((end - value) * step) / 255)) as Rgb;
+      if (contrast(shrimp, shade) >= min_contrast) return shade;
+    }
   }
 }
 
 export function random_shrimp(): Shrimp {
-  const { shown, ...colors } = pick_shrimp_colors(Date.now());
-  // The shrimp's color is checked before the button's, so it picks the star when both match
-  const [star] = shown.flatMap((color) =>
-    star_colors.filter(({ hex, match_percent }) => color_match(color, hex_to_rgb(hex)) >= match_percent),
-  );
+  const random_batch = new Uint32Array(5);
+  crypto.getRandomValues(random_batch);
+  const shrimp_rgb = pick_shrimp_color(random_batch);
+  const colors = { color: rgb_to_hex(shrimp_rgb), backgroundColor: rgb_to_hex(pick_background(shrimp_rgb)) };
+  const star = star_colors.find(({ hex, match_percent }) => color_match(shrimp_rgb, hex_to_rgb(hex)) >= match_percent);
   const is_dragon = Math.random() < dragon_chance;
-  const star_text = is_dragon ? (star?.star_dragon_text ?? roll_texts.star_dragon) : (star?.star_text ?? roll_texts.star);
   return {
     colors,
     star: star ? { color: star.star_hex, stroke: star.star_border_hex } : null,
     is_dragon,
     result: star
-      ? { text: star_text, bounce_ms: star.bounce_ms ?? bounce_ms }
+      ? {
+          text: is_dragon ? (star.star_dragon_text ?? dragon_texts.star_dragon) : star.star_text,
+          bounce_ms: star.bounce_ms ?? bounce_ms,
+        }
       : is_dragon
-        ? { text: roll_texts.dragon, bounce_ms }
+        ? { text: dragon_texts.dragon, bounce_ms }
         : null,
   };
 }
