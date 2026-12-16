@@ -1,10 +1,27 @@
 // Finds units by name for Search And Add and Add From List.
-// A faction can follow the name: "Rhino (Grey Knights)" or "rhino grey knights".
+// A faction can follow the name: "Rhino (Grey Knights)", "rhino grey knights" or "rhino space marines".
 
 import Fuse from "fuse.js";
 import type { SheetUnit } from "@/components/crusade/lab-5/data";
 
-type Entry = { unit: SheetUnit; name: string; faction_words: string[] };
+const faction_nicknames: Record<string, string[]> = {
+  "Adepta Sororitas": ["Sisters of Battle", "SOB"],
+  "Adeptus Astartes": ["Space Marines", "SM"],
+  "Adeptus Custodes": ["Custodians"],
+  "Adeptus Mechanicus": ["AdMech"],
+  "Agents of the Imperium": ["Imperial Agents"],
+  "Astra Militarum": ["Imperial Guard"],
+  "Asuryani": ["Eldar", "Aeldari", "Craftworlds"],
+  "Drukhari": ["Dark Eldar"],
+  "Genestealer Cults": ["GSC"],
+  "Heretic Astartes": ["Chaos Space Marines", "CSM"],
+  "Leagues of Votann": ["Squats"],
+  "Legiones Daemonica": ["Chaos Daemons", "Daemons", "Demons"],
+  "Orks": ["Orcs"],
+  "Tyranids": ["Nids"],
+};
+
+type Entry = { unit: SheetUnit; name: string; faction_words: string[]; nicknames: string[] };
 
 // "T’au (Kâhl)" -> "tau kahl"
 function plain(text: string) {
@@ -16,8 +33,11 @@ function plain(text: string) {
     .trim();
 }
 
-function in_faction({ faction_words }: Entry, faction: string) {
-  return faction === "" || faction.split(" ").every((typed) => faction_words.some((word) => word.startsWith(typed)));
+// Nicknames are matched whole, so "space marines" doesn't find Chaos Space Marines
+function in_faction({ faction_words, nicknames }: Entry, faction: string) {
+  if (nicknames.some((nickname) => nickname.startsWith(faction))) return true;
+  const others = nicknames.reduce((text, nickname) => text.replace(` ${nickname} `, " "), ` ${faction} `).trim();
+  return others === "" || others.split(" ").every((typed) => faction_words.some((word) => word.startsWith(typed)));
 }
 
 // Every way to read the query as a name and then a faction, longest faction first
@@ -33,6 +53,7 @@ export function create_unit_search(units: SheetUnit[]) {
     unit,
     name: plain(unit.name),
     faction_words: (unit.factions ?? []).flatMap((faction) => plain(faction).split(" ")),
+    nicknames: (unit.factions ?? []).flatMap((faction) => (faction_nicknames[faction] ?? []).map(plain)),
   }));
   const fuse = new Fuse(entries, { keys: ["name"], threshold: 0.3, ignoreLocation: true });
 
