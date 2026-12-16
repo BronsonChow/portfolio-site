@@ -4,6 +4,7 @@ import { useDeferredValue, useId, useMemo, useRef, useState, type SubmitEvent } 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRotateRight, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import Modal from "@/components/general/Modal";
+import QuantityStepper, { to_quantity, type QuantityUpdate } from "@/components/crusade/lab-5/QuantityStepper";
 import { sheet_unit_to_unit, type SheetUnit, type SheetUnitDetails, type Unit } from "@/components/crusade/lab-5/data";
 import { add_from_list_modal_styles, modal_styles, styles as sheet_styles } from "@/components/crusade/lab-5/styles";
 import { useFetch } from "@/components/crusade/lab-5/hooks/use-fetch";
@@ -18,18 +19,36 @@ type Status = {
   retry?: "units" | "details";
 };
 
-type Match = {
+type Entry = {
   entry: string;
-  unit: SheetUnit | null;
-  fuzzy: boolean;
+  quantity: number;
+  part: number; // where it is in the split text
 };
 
-// Commas inside brackets stay, e.g. "Captain (Adeptus Astartes, Blood Angels)"
-function parse_entries(text: string) {
+type Match = Entry & { unit: SheetUnit | null; fuzzy: boolean };
+
+// Commas inside brackets stay, e.g. "Captain (Adeptus Astartes, Blood Angels)".
+// The outer brackets keep the separators in the result, so the text can be joined back together.
+const separators = /(\n|,(?![^(\n]*\)))/;
+const entry_format = /^(\s*)(?:(\d+)\s*x\s*)?(.*)$/i; // "3x Rhino"
+
+function parse_entries(text: string): Entry[] {
   return text
-    .split(/\n|,(?![^(\n]*\))/)
-    .map((entry) => entry.trim())
-    .filter(Boolean);
+    .split(separators)
+    .map((part_text, part) => {
+      const [, , amount = "1", entry = ""] = entry_format.exec(part_text) ?? [];
+      return { entry: entry.trim(), quantity: to_quantity(amount), part };
+    })
+    .filter(({ entry, part }) => entry && part % 2 === 0);
+}
+
+function update_entry_quantity(text: string, part: number, update: QuantityUpdate) {
+  const parts = text.split(separators);
+  parts[part] = parts[part].replace(entry_format, (_, space: string, amount: string | undefined, entry: string) => {
+    const quantity = update(to_quantity(amount ?? 1));
+    return `${space}${quantity > 1 ? `${quantity}x ` : ""}${entry}`;
+  });
+  return parts.join("");
 }
 
 function plural(count: number, word: string) {
@@ -55,12 +74,12 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
 
   const lookup = useMemo(() => units && create_unit_search(units), [units]);
   const matches = useMemo<Match[]>(
-    () => (lookup ? parse_entries(deferred_text).map((entry) => ({ entry, ...lookup.match(entry) })) : []),
+    () => (lookup ? parse_entries(deferred_text).map((entry) => ({ ...entry, ...lookup.match(entry.entry) })) : []),
     [lookup, deferred_text],
   );
 
-  const matched_units = matches.flatMap((match) => (match.unit ? [match.unit] : []));
-  const unmatched_count = matches.length - matched_units.length;
+  const matched_units = matches.flatMap(({ unit, quantity }) => (unit ? Array<SheetUnit>(quantity).fill(unit) : []));
+  const unmatched_count = matches.filter((match) => !match.unit).length;
 
   const submit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -131,7 +150,7 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
             name="units"
             aria-label="Unit names"
             aria-describedby={hint_id}
-            placeholder={"Custodian Guard\nRhino (Grey Knights)"}
+            placeholder={"Custodian Guard\n3x Rhino (Grey Knights)"}
             autoComplete="off"
             spellCheck={false}
             autoFocus
@@ -169,13 +188,21 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
                 <span className={`${styles.faction} ${styles.faction_title} ${sheet_styles.name_title}`}>Faction</span>
               </li>
               {matches.map((match, i) => (
-                <li key={`${i}-${match.entry}`} className={sheet_styles.row}>
+                <li key={`${i}-${match.entry}`} className={`group/unit ${sheet_styles.row}`}>
                   {match.unit ? (
                     <>
-                      <span className={`${sheet_styles.name} ${sheet_styles.unit_name}`}>
-                        {match.unit.name}
-                        {match.fuzzy && <span className={styles.entry}>from &ldquo;{match.entry}&rdquo;</span>}
-                      </span>
+                      <div className={`${styles.unit_cell} ${sheet_styles.unit_name}`}>
+                        <span className={styles.unit_cell_name}>
+                          {match.unit.name}
+                          {match.fuzzy && <span className={styles.entry}>from &ldquo;{match.entry}&rdquo;</span>}
+                        </span>
+                        <QuantityStepper
+                          unit_name={match.unit.name}
+                          quantity={match.quantity}
+                          on_change={(update) => set_text((current) => update_entry_quantity(current, match.part, update))}
+                          show_on_touch
+                        />
+                      </div>
                       <span className={`${styles.faction} ${styles.faction_name} ${sheet_styles.unit_name}`}>
                         {match.unit.factions?.join(", ")}
                       </span>

@@ -1,4 +1,4 @@
-import { text_field } from "@/components/general/styles";
+import { text_field, text_field_box } from "@/components/general/styles";
 
 export const styles = {
   workspace_main: "flex min-w-0 flex-1 flex-col",
@@ -92,10 +92,24 @@ export const search_unit_modal_styles = {
   status_icon: "shrink-0",
   retry_button: `${modal_styles.submit} inline-flex items-center gap-cell-padding`,
   results: "mt-modal-padding border-sheet bg-navbar",
+  unit_cell: "flex min-w-0 grow basis-name-column flex-col sm:flex-row",
+  unit_cell_name: "min-w-0 flex-1 p-cell-padding [overflow-wrap:anywhere]",
   faction: "min-w-0 basis-faction-column p-cell-padding [overflow-wrap:anywhere]",
   faction_title: "pl-[calc(var(--spacing-cell-padding)+var(--cell-border-width))]",
   faction_name: "border-cell-l text-muted-foreground",
-  result: "cursor-pointer transition-colors hover:bg-accent has-checked:bg-accent has-checked:text-accent-foreground has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ring",
+  result: "cursor-pointer transition-colors hover:bg-accent has-checked:bg-accent has-checked:text-accent-foreground has-[[type=radio]:focus-visible]:outline-2 has-[[type=radio]:focus-visible]:-outline-offset-2 has-[[type=radio]:focus-visible]:outline-ring",
+  result_label: "cursor-pointer",
+};
+
+// Wide screens keep the stepper's space while it's hidden, so hovering doesn't move the rows.
+export const quantity_styles = {
+  stepper: "shrink-0 gap-quantity-gap self-end p-cell-padding sm:self-start",
+  shown: "flex",
+  on_hover: "hidden group-focus-within/unit:flex group-hover/unit:flex group-has-checked/unit:flex sm:invisible sm:flex sm:group-focus-within/unit:visible sm:group-hover/unit:visible sm:group-has-checked/unit:visible",
+  on_touch: "[@media(hover:none)]:visible [@media(hover:none)]:flex",
+  button: "flex size-quantity-button shrink-0 cursor-pointer items-center justify-center rounded-icon-button bg-icon-button text-icon-button-foreground transition-colors enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
+  icon: "size-quantity-icon",
+  input: `${text_field_box} h-quantity-button w-quantity-input text-center`,
 };
 
 export const add_from_list_modal_styles = {

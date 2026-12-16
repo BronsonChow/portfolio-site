@@ -22,6 +22,7 @@ const faction_nicknames: Record<string, string[]> = {
 };
 
 type Entry = { unit: SheetUnit; name: string; faction_words: string[]; nicknames: string[] };
+type Match = { unit: SheetUnit | null; fuzzy: boolean };
 
 // "T’au (Kâhl)" -> "tau kahl"
 function plain(text: string) {
@@ -81,8 +82,7 @@ export function create_unit_search(units: SheetUnit[]) {
     return [...new Set([...containing, ...find_in_faction(query), ...named])].map((entry) => entry.unit);
   };
 
-  // The one unit a list entry means. Checks for the exact name first, since searching is slow for long lists.
-  const match = (query: string): { unit: SheetUnit | null; fuzzy: boolean } => {
+  const find_match = (query: string): Match => {
     const typed = plain(query);
     const [exact] = entries
       .filter(
@@ -94,6 +94,13 @@ export function create_unit_search(units: SheetUnit[]) {
     if (exact) return { unit: exact.unit, fuzzy: false };
     const closest = search(query)[0] ?? null;
     return { unit: closest, fuzzy: closest !== null };
+  };
+
+  // The one unit a list entry means. Searching is slow for long lists, so each entry is only looked up once.
+  const matches = new Map<string, Match>();
+  const match = (query: string): Match => {
+    if (!matches.has(query)) matches.set(query, find_match(query));
+    return matches.get(query)!;
   };
 
   return { search, match };

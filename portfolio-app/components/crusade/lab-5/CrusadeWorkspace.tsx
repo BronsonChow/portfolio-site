@@ -125,8 +125,8 @@ export default function CrusadeWorkspace() {
       <SearchUnitModal
         open={searching_unit}
         on_close={() => set_searching_unit(false)}
-        on_submit={(unit, details) => {
-          add_unit(sheet_unit_to_unit(unit, details));
+        on_submit={(unit, details, quantity) => {
+          add_units(Array.from({ length: quantity }, () => sheet_unit_to_unit(unit, details)));
           set_searching_unit(false);
         }}
       />

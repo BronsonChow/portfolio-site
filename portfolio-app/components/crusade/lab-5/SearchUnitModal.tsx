@@ -1,9 +1,10 @@
 "use client";
 
-import { useDeferredValue, useMemo, useRef, useState, type SubmitEvent } from "react";
+import { useDeferredValue, useId, useMemo, useRef, useState, type SubmitEvent } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRotateRight, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import Modal from "@/components/general/Modal";
+import QuantityStepper from "@/components/crusade/lab-5/QuantityStepper";
 import type { SheetUnit, SheetUnitDetails } from "@/components/crusade/lab-5/data";
 import { modal_styles, search_unit_modal_styles, styles as sheet_styles } from "@/components/crusade/lab-5/styles";
 import { useFetch } from "@/components/crusade/lab-5/hooks/use-fetch";
@@ -23,15 +24,17 @@ const MAX_RESULTS = 25;
 type SearchUnitModalProps = {
   open: boolean;
   on_close: () => void;
-  on_submit: (unit: SheetUnit, details: SheetUnitDetails) => void;
+  on_submit: (unit: SheetUnit, details: SheetUnitDetails, quantity: number) => void;
 };
 
 export default function SearchUnitModal({ open, on_close, on_submit }: SearchUnitModalProps) {
   const form_ref = useRef<HTMLFormElement>(null);
+  const radio_id = useId();
   const units_url = open ? get_units_url() : null;
   const { data: units, loading: units_loading, error: units_error, retry: retry_units } = useFetch<SheetUnit[]>(units_url);
   const [query, set_query] = useState("");
   const [selected_key, set_selected_key] = useState<string | null>(null);
+  const [quantity, set_quantity] = useState(1);
   const [adding, set_adding] = useState(false);
   const [add_error, set_add_error] = useState(false);
   const add_request = useRef<AbortController | null>(null);
@@ -41,6 +44,11 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
   const results = useMemo(() => lookup?.search(deferred_query).slice(0, MAX_RESULTS) ?? [], [lookup, deferred_query]);
 
   const selected = results.find((unit) => unit.key === selected_key) ?? null;
+
+  const select = (key: string, amount = 1) => {
+    set_selected_key(key);
+    set_quantity(amount);
+  };
 
   const submit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -52,7 +60,7 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
     set_add_error(false);
 
     try {
-      on_submit(selected, await fetch_unit_details(selected, controller.signal));
+      on_submit(selected, await fetch_unit_details(selected, controller.signal), quantity);
     } catch {
       if (!controller.signal.aborted) set_add_error(true);
     } finally {
@@ -90,6 +98,7 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
         set_add_error(false);
         set_query("");
         set_selected_key(null);
+        set_quantity(1);
 
         if (units_error) retry_units();
         on_close();
@@ -136,20 +145,33 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
                 <span className={`${styles.faction} ${styles.faction_title} ${sheet_styles.name_title}`}>Faction</span>
               </div>
               {results.map((unit) => (
-                <label key={unit.key} className={`${sheet_styles.row} ${styles.result}`}>
-                  <input
-                    type="radio"
-                    name="unit"
-                    value={unit.key}
-                    checked={unit.key === selected_key}
-                    onChange={() => set_selected_key(unit.key)}
-                    className={styles.sr_only}
-                  />
-                  <span className={`${sheet_styles.name} ${sheet_styles.unit_name}`}>{unit.name}</span>
-                  <span className={`${styles.faction} ${styles.faction_name} ${sheet_styles.unit_name}`}>
+                <div key={unit.key} className={`group/unit ${sheet_styles.row} ${sheet_styles.unit_name} ${styles.result}`}>
+                  <div className={styles.unit_cell}>
+                    <label className={`${styles.unit_cell_name} ${styles.result_label}`}>
+                      <input
+                        id={`${radio_id}-${unit.key}`}
+                        type="radio"
+                        name="unit"
+                        value={unit.key}
+                        checked={unit.key === selected_key}
+                        onChange={() => select(unit.key)}
+                        className={styles.sr_only}
+                      />
+                      {unit.name}
+                    </label>
+                    <QuantityStepper
+                      unit_name={unit.name}
+                      quantity={unit.key === selected_key ? quantity : 1}
+                      on_change={(update) => select(unit.key, update(unit.key === selected_key ? quantity : 1))}
+                    />
+                  </div>
+                  <label
+                    htmlFor={`${radio_id}-${unit.key}`}
+                    className={`${styles.faction} ${styles.faction_name} ${styles.result_label}`}
+                  >
                     {unit.factions?.join(", ")}
-                  </span>
-                </label>
+                  </label>
+                </div>
               ))}
             </fieldset>
           )}
@@ -157,7 +179,7 @@ export default function SearchUnitModal({ open, on_close, on_submit }: SearchUni
 
         <div className={styles.footer}>
           <button type="submit" className={styles.submit} disabled={!selected || adding}>
-            Submit
+            {selected && quantity > 1 ? `Add ${quantity} Units` : "Submit"}
           </button>
         </div>
       </form>
