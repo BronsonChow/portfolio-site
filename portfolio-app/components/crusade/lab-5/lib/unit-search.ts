@@ -2,7 +2,7 @@
 // A faction can follow the name: "Rhino (Grey Knights)", "rhino grey knights" or "rhino space marines".
 
 import Fuse from "fuse.js";
-import type { SheetUnit } from "@/components/crusade/lab-5/data";
+import type { SheetUnit } from "@/components/crusade/lab-5/lib/data";
 
 const faction_nicknames: Record<string, string[]> = {
   "Adepta Sororitas": ["Sisters of Battle", "SOB"],

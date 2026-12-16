@@ -1,5 +1,5 @@
 // types/sheets.ts: what the /api/sheets routes send back.
-// Copied from portfolio-app/components/crusade/lab-5/data.ts, which reads these responses.
+// Copied from portfolio-app/components/crusade/lab-5/lib/data.ts, which reads these responses.
 // The API is its own package and can't import from portfolio-app, so keep the two in step.
 
 export type SheetUnit = {

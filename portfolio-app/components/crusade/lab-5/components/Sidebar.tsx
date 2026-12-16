@@ -20,8 +20,8 @@ import {
   faUserPlus,
   faUsersGear,
 } from "@fortawesome/free-solid-svg-icons";
-import type { Unit } from "@/components/crusade/lab-5/data";
-import SidebarTabContent, { type Tab } from "@/components/crusade/lab-5/SidebarTabContent";
+import type { Unit } from "@/components/crusade/lab-5/lib/data";
+import SidebarTabContent, { type Tab } from "@/components/crusade/lab-5/components/SidebarTabContent";
 
 const styles = {
   aside: "noto-sidebar sticky top-sidebar-top flex h-sidebar-height shrink-0 flex-col overflow-hidden sidebar-border bg-sidebar/(--sidebar-opacity) text-sidebar-foreground transition-[width] duration-(--sidebar-duration) ease-in-out",

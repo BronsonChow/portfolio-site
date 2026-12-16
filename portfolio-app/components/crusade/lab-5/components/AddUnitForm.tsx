@@ -2,8 +2,8 @@
 
 import { useId, useState, type SubmitEvent } from "react";
 import { text_field_box } from "@/components/general/styles";
-import { add_unit_modal_styles, modal_styles, stat_columns, styles as sheet, weapon_columns } from "@/components/crusade/lab-5/styles";
-import type { Unit, Weapon } from "@/components/crusade/lab-5/data";
+import { add_unit_modal_styles, modal_styles, stat_columns, styles as sheet, weapon_columns } from "@/components/crusade/lab-5/lib/styles";
+import type { Unit, Weapon } from "@/components/crusade/lab-5/lib/data";
 
 const stat_fields = [
   { name: "stat_m", pattern: '\\d+"?', required: true },

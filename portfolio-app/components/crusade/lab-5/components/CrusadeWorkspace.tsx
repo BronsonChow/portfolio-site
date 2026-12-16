@@ -3,15 +3,15 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDumpster } from "@fortawesome/free-solid-svg-icons";
-import CrusadeSheet from "@/components/crusade/lab-5/CrusadeSheet";
-import Sidebar from "@/components/crusade/lab-5/Sidebar";
-import AddUnitModal from "@/components/crusade/lab-5/AddUnitModal";
-import SearchUnitModal from "@/components/crusade/lab-5/SearchUnitModal";
-import AddFromListModal from "@/components/crusade/lab-5/AddFromListModal";
-import SyncStatus from "@/components/crusade/lab-5/SyncStatus";
+import CrusadeSheet from "@/components/crusade/lab-5/components/CrusadeSheet";
+import Sidebar from "@/components/crusade/lab-5/components/Sidebar";
+import AddUnitModal from "@/components/crusade/lab-5/components/AddUnitModal";
+import SearchUnitModal from "@/components/crusade/lab-5/components/SearchUnitModal";
+import AddFromListModal from "@/components/crusade/lab-5/components/AddFromListModal";
+import SyncStatus from "@/components/crusade/lab-5/components/SyncStatus";
 import ConfirmDialog from "@/components/general/ConfirmDialog";
-import { sheet_unit_to_unit } from "@/components/crusade/lab-5/data";
-import { styles } from "@/components/crusade/lab-5/styles";
+import { sheet_unit_to_unit } from "@/components/crusade/lab-5/lib/data";
+import { styles } from "@/components/crusade/lab-5/lib/styles";
 import { useCustomUnits } from "@/components/crusade/lab-5/hooks/use-custom-units";
 
 const EMPTY_IDS: ReadonlySet<number> = new Set();

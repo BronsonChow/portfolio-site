@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMinus, faPlus } from "@fortawesome/free-solid-svg-icons";
-import { quantity_styles as styles } from "@/components/crusade/lab-5/styles";
+import { quantity_styles as styles } from "@/components/crusade/lab-5/lib/styles";
 
 const MAX_QUANTITY = 99;
 

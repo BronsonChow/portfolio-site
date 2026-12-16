@@ -4,12 +4,12 @@ import { useDeferredValue, useId, useMemo, useRef, useState, type SubmitEvent } 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRotateRight, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import Modal from "@/components/general/Modal";
-import QuantityStepper from "@/components/crusade/lab-5/QuantityStepper";
-import type { SheetUnit, SheetUnitDetails } from "@/components/crusade/lab-5/data";
-import { modal_styles, search_unit_modal_styles, styles as sheet_styles } from "@/components/crusade/lab-5/styles";
+import QuantityStepper from "@/components/crusade/lab-5/components/QuantityStepper";
+import type { SheetUnit, SheetUnitDetails } from "@/components/crusade/lab-5/lib/data";
+import { modal_styles, search_unit_modal_styles, styles as sheet_styles } from "@/components/crusade/lab-5/lib/styles";
 import { useFetch } from "@/components/crusade/lab-5/hooks/use-fetch";
-import { fetch_unit_details, units_url as get_units_url } from "@/components/crusade/lab-5/sheet-api";
-import { create_unit_search } from "@/components/crusade/lab-5/unit-search";
+import { fetch_unit_details, units_url as get_units_url } from "@/components/crusade/lab-5/lib/sheet-api";
+import { create_unit_search } from "@/components/crusade/lab-5/lib/unit-search";
 
 const styles = { ...modal_styles, ...search_unit_modal_styles };
 

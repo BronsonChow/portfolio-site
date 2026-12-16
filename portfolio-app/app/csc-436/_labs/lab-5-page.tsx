@@ -1,4 +1,4 @@
-import CrusadeWorkspace from "@/components/crusade/lab-5/CrusadeWorkspace";
+import CrusadeWorkspace from "@/components/crusade/lab-5/components/CrusadeWorkspace";
 import PageBackground from "@/components/general/PageBackground";
 
 export default function Lab5Page() {

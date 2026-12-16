@@ -1,4 +1,4 @@
-import type { Composition, SheetAbilities, SheetUnit, SheetUnitDetails, Weapon } from "@/components/crusade/lab-5/data";
+import type { Composition, SheetAbilities, SheetUnit, SheetUnitDetails, Weapon } from "@/components/crusade/lab-5/lib/data";
 
 const API_URL = process.env.NEXT_PUBLIC_CRUSHEET_API_URL;
 if (!API_URL) throw new Error("NEXT_PUBLIC_CRUSHEET_API_URL is not set");

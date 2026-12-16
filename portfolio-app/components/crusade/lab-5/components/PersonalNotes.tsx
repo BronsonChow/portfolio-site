@@ -1,9 +1,9 @@
 "use client";
 
 import { useId } from "react";
-import type { Unit } from "@/components/crusade/lab-5/data";
+import type { Unit } from "@/components/crusade/lab-5/lib/data";
 import { useUnitNotes } from "@/components/crusade/lab-5/hooks/use-unit-notes";
-import { styles } from "@/components/crusade/lab-5/styles";
+import { styles } from "@/components/crusade/lab-5/lib/styles";
 
 export default function PersonalNotes({ unit }: { unit: Unit }) {
   const [notes, set_notes] = useUnitNotes(unit.id, unit.notes);

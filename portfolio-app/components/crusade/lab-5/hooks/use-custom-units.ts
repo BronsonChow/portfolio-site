@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import type { Unit } from "@/components/crusade/lab-5/data";
+import type { Unit } from "@/components/crusade/lab-5/lib/data";
 import { create_local_store } from "@/lib/local-store";
 import { delete_unit_notes } from "@/components/crusade/lab-5/hooks/use-unit-notes";
-import { mark_dirty } from "@/components/crusade/lab-5/sync-state";
+import { mark_dirty } from "@/components/crusade/lab-5/lib/sync-state";
 
 const EMPTY: Unit[] = [];
 
