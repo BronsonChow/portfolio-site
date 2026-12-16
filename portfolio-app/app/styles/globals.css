@@ -79,6 +79,9 @@
   --text-field-foreground: var(--foreground);
   --text-field-placeholder: var(--text-field-foreground);
 
+  /* empty circles in the shrimp scrapbook */
+  --scrapbook-slot: var(--background);
+
   --delete: #FF0000;
   --delete-foreground: #FFFFFF;
   --delete-hover: #FF7070;
@@ -176,6 +179,8 @@
   --color-text-field-background: var(--text-field-background);
   --color-text-field-foreground: var(--text-field-foreground);
   --color-text-field-placeholder: var(--text-field-placeholder);
+
+  --color-scrapbook-slot: var(--scrapbook-slot);
 
   --color-delete: var(--delete);
   --color-delete-foreground: var(--delete-foreground);

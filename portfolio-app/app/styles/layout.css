@@ -102,6 +102,9 @@
   --spacing-modal-submit-x: 1rem;
   --spacing-modal-submit-y: 0.2rem;
 
+  /* shrimp scrapbook */
+  --spacing-scrapbook-gap: 0.8rem;
+
   /* add unit form inputs */
   --spacing-form-gap: 0.2rem;
   --spacing-form-inline-input: 3rem;

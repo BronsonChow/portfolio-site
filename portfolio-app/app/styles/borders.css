@@ -60,6 +60,9 @@
   --text-field-border-width: 0.1rem;
   --text-field-border-color: var(--default-border);
 
+  --scrapbook-slot-border-width: 0.2rem;
+  --scrapbook-slot-border-color: var(--default-border);
+
   --modal-close-radius-top-left: 0rem;
   --modal-close-radius-top-right: calc(var(--radius-modal) - var(--modal-border-width));
   --modal-close-radius-bottom-right: 0rem;
@@ -108,6 +111,9 @@
   path {
     vector-effect: non-scaling-stroke;
   }
+}
+@utility border-scrapbook-slot {
+  border: var(--scrapbook-slot-border-width) solid var(--scrapbook-slot-border-color);
 }
 @utility border-sync-status {
   border: var(--sync-status-border-width) solid var(--sync-status-border-color);
