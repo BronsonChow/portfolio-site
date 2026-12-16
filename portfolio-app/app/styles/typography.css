@@ -82,6 +82,9 @@
   --text-roll-result-mobile: 0.9rem;
   --text-roll-result-mobile--line-height: 1.1;
 
+  /* shrimp scrapbook (saved shrimp count) */
+  --text-scrapbook-count: 1.2rem;
+
   /* login modal (text below the log in button) */
   --text-login-text: 1.2rem;
   --text-login-link: var(--text-login-text);

@@ -36,6 +36,8 @@ const styles = {
   sign_out: `w-sign-out-width bg-icon-button text-icon-button-foreground enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground ${menu_button}`,
 };
 
+const saved_shrimp: Shrimp[] = []; // empty until shrimp can be saved
+
 function profile(user: User) {
   const meta = user.user_metadata;
   const name: string = meta.full_name ?? meta.name ?? user.email ?? "Account";
@@ -169,6 +171,7 @@ function AccountMenu({ user }: { user: User }) {
             </div>
             <button type="button" className={styles.menu_item} onClick={open_scrapbook}>
               Shrimp Scrapbook
+              <span className={styles.shrimp_count}>{saved_shrimp.length}</span>
             </button>
             <button type="button" className={styles.sign_out} onClick={sign_out} disabled={signing_out}>
               {signing_out ? "Signing out..." : "Sign out"}
@@ -177,7 +180,11 @@ function AccountMenu({ user }: { user: User }) {
         </div>
       )}
 
-      <ShrimpScrapbookModal open={scrapbook_open} on_close={() => set_scrapbook_open(false)} />
+      <ShrimpScrapbookModal
+        open={scrapbook_open}
+        saved_count={saved_shrimp.length}
+        on_close={() => set_scrapbook_open(false)}
+      />
     </div>
   );
 }
