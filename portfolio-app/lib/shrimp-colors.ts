@@ -8,6 +8,15 @@ export type Shrimp = {
 
 const min_contrast = 3;
 const dragon_chance = 0.01;
+const color_table: Rgb[] = [
+  [0, 0, 1],
+  [0, 1, 0],
+  [0, 1, 1],
+  [1, 0, 0],
+  [1, 0, 1],
+  [1, 1, 0],
+  [1, 1, 1],
+];
 
 const bounce_ms = 2000;
 const dragon_texts = {
@@ -25,28 +34,28 @@ const star_colors = [
   },
   {
     hex: "#FFFFFF",
-    match_percent: 0.95,
+    match_percent: 0.978,
     star_hex: "#FFD700",
     star_border_hex: "#7F6921",
     star_text: "Sweet!! You got the GOLD STAR!",
   },
   {
     hex: "#FF0000",
-    match_percent: 0.9,
+    match_percent: 0.97,
     star_hex: "#FF0000",
     star_border_hex: "#520000",
     star_text: "Amazing!! You got the RUBY STAR!",
   },
   {
     hex: "#00FF00",
-    match_percent: 0.9,
+    match_percent: 0.97,
     star_hex: "#00FF00",
     star_border_hex: "#005200",
     star_text: "Amazing!! You got the EMERALD STAR!",
   },
   {
     hex: "#0000FF",
-    match_percent: 0.9,
+    match_percent: 0.97,
     star_hex: "#0000FF",
     star_border_hex: "#000052",
     star_text: "Amazing!! You got the SAPPHIRE STAR!",
@@ -58,7 +67,7 @@ const star_colors = [
     star_border_hex: "#FFD700",
     bounce_ms: 5000,
     star_text: "No shot!!!! You got the LEGENDARY STAR!",
-    star_dragon_text: "You just rolled a 1 in 26 million odds!!!!!",
+    star_dragon_text: "You just rolled a 1 in 41 million odds!!!!!",
   },
 ];
 
@@ -86,19 +95,21 @@ function rgb_to_hex(rgb: Rgb) {
   return `#${rgb.map((value) => value.toString(16).padStart(2, "0")).join("")}`;
 }
 
-// The first 3 numbers roll a red, green and blue, then the last 2 set that color's saturation and brightness
-export function pick_shrimp_color(random_batch: Uint32Array): Rgb {
-  const [red, green, blue, saturation, brightness] = random_batch.map((value) => value % 256);
-  const strongest = Math.max(red, green, blue);
-  const range = strongest - Math.min(red, green, blue) || 1;
-  return [red, green, blue].map((value) =>
-    Math.round(brightness * (1 - ((saturation / 255) * (strongest - value)) / range)),
-  ) as Rgb;
+// The first number picks a row of the table, the next 3 roll its red, green and blue from 00 to FF,
+// and the last one is the saturation, which fills in the channels below the strongest one
+function pick_shrimp_color(random_batch: Uint32Array): Rgb {
+  const row = color_table[random_batch[0] % color_table.length];
+  const [red, green, blue, saturation] = random_batch.slice(1).map((value) => value % 256);
+  const rolled = [red, green, blue].map((value, i) => value * row[i]);
+  const strongest = Math.max(...rolled);
+
+  return rolled.map((value) => Math.round(strongest - (saturation / 255) * (strongest - value))) as Rgb;
 }
 
 // The exact opposite color, or the closest shade of it that has enough contrast
-export function pick_background(shrimp: Rgb): Rgb {
+function pick_background(shrimp: Rgb): Rgb {
   const opposite = shrimp.map((value) => 255 - value);
+  
   for (let step = 0; ; step++) {
     for (const end of [0, 255]) {
       const shade = opposite.map((value) => Math.round(value + ((end - value) * step) / 255)) as Rgb;
@@ -110,22 +121,19 @@ export function pick_background(shrimp: Rgb): Rgb {
 export function random_shrimp(): Shrimp {
   const random_batch = new Uint32Array(5);
   crypto.getRandomValues(random_batch);
+
   const shrimp_rgb = pick_shrimp_color(random_batch);
   const colors = { color: rgb_to_hex(shrimp_rgb), backgroundColor: rgb_to_hex(pick_background(shrimp_rgb)) };
   const star = star_colors.find(({ hex, match_percent }) => color_match(shrimp_rgb, hex_to_rgb(hex)) >= match_percent);
   const is_dragon = Math.random() < dragon_chance;
+  const dragon_text = star ? (star.star_dragon_text ?? dragon_texts.star_dragon) : dragon_texts.dragon;
+  const text = is_dragon ? dragon_text : star?.star_text;
+
   return {
     colors,
     star: star ? { color: star.star_hex, stroke: star.star_border_hex } : null,
     is_dragon,
-    result: star
-      ? {
-          text: is_dragon ? (star.star_dragon_text ?? dragon_texts.star_dragon) : star.star_text,
-          bounce_ms: star.bounce_ms ?? bounce_ms,
-        }
-      : is_dragon
-        ? { text: dragon_texts.dragon, bounce_ms }
-        : null,
+    result: text ? { text, bounce_ms: star?.bounce_ms ?? bounce_ms } : null,
   };
 }
 
@@ -134,6 +142,7 @@ export const shrimp_data = ({ colors, star, is_dragon }: Shrimp) => ({ colors, s
 
 export function parse_shrimp(data: unknown): Shrimp | null {
   const { colors, star, is_dragon } = (data ?? {}) as Partial<Shrimp>;
+
   if (typeof colors?.color !== "string" || typeof colors.backgroundColor !== "string") return null;
   return {
     colors: { color: colors.color, backgroundColor: colors.backgroundColor },
