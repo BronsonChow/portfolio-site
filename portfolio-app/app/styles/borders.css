@@ -7,6 +7,9 @@
   --navbar-border-width: 0.2rem;
   --navbar-border-color: var(--default-border);
 
+  --footer-border-width: var(--navbar-border-width);
+  --footer-border-color: var(--navbar-border-color);
+
   --dropdown-border-width: 0.1rem;
   --dropdown-border-color: var(--default-border);
 
@@ -90,6 +93,9 @@
 
 @utility navbar-border {
   border-bottom: var(--navbar-border-width) solid var(--navbar-border-color);
+}
+@utility footer-border {
+  border-top: var(--footer-border-width) solid var(--footer-border-color);
 }
 @utility border-dropdown {
   border: var(--dropdown-border-width) solid var(--dropdown-border-color);

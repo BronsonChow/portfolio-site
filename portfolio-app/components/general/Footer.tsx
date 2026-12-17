@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDiscord, faGithub } from "@fortawesome/free-brands-svg-icons";
 
 const styles = {
-  footer: "grid gap-footer-gap bg-background/(--hero-opacity) px-footer-x pt-footer-top pb-footer-bottom text-footer md:grid-cols-[1fr_2fr_1fr]",
+  footer: "grid gap-footer-gap footer-border bg-background/(--hero-opacity) px-footer-x pt-footer-top pb-footer-bottom text-footer md:grid-cols-[1fr_2fr_1fr]",
   column: "flex flex-col gap-footer-line-gap",
   heading: "border-b-2 border-current pb-footer-line-gap text-footer-heading font-semibold",
   link: "underline underline-offset-2 transition-colors hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring",
