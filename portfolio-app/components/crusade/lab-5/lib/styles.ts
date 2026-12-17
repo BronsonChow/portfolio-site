@@ -1,4 +1,4 @@
-import { text_field, text_field_box } from "@/components/general/styles";
+import { delete_button, delete_button_icon, text_field, text_field_box } from "@/components/general/styles";
 
 export const styles = {
   workspace_main: "flex min-w-0 flex-1 flex-col",
@@ -37,8 +37,8 @@ export const styles = {
   row_selectable: "cursor-pointer",
   row_selected: "bg-delete/(--delete-selected-opacity)",
   delete_bar: "pointer-events-none sticky bottom-delete-bar-bottom mt-auto mb-delete-bar-bottom flex justify-center",
-  delete_button: "pointer-events-auto inline-flex items-center gap-delete-button-gap rounded-icon-button bg-delete px-delete-button-x py-delete-button-y font-delete-button text-delete-button text-delete-foreground noto-delete-button shadow-lg transition-colors enabled:hover:bg-delete-hover enabled:hover:text-delete-hover-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
-  delete_button_icon: "size-delete-button-icon",
+  delete_button,
+  delete_button_icon,
 
   details: "grid",
   details_open: "details-panel-open",

@@ -96,6 +96,7 @@
   --modal-backdrop-opacity: 60%;
   --text-field-placeholder-opacity: 60%;
   --delete-selected-opacity: 39%;
+  --scrapbook-selected-opacity: 60%;
 }
 
 .dark {

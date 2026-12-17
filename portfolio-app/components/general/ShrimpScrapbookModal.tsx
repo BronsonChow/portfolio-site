@@ -1,10 +1,13 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDragon, faShrimp, faStar } from "@fortawesome/free-solid-svg-icons";
+import { faDragon, faDumpster, faShrimp, faStar, faTrash } from "@fortawesome/free-solid-svg-icons";
+import ConfirmDialog from "@/components/general/ConfirmDialog";
 import Modal from "@/components/general/Modal";
+import { delete_button, delete_button_icon } from "@/components/general/styles";
 import type { Shrimp } from "@/lib/shrimp-colors";
+import { shrimp_id } from "@/lib/shrimp-scrapbook";
 
 const columns = 5;
 const columns_mobile = 5;
@@ -19,6 +22,10 @@ const styles = {
   empty: "bg-scrapbook-slot opacity-(--fade-mobile) sm:opacity-(--fade)",
   icon: "size-scrapbook-icon",
   star: "absolute top-0 right-0 size-scrapbook-star user-button-star-border",
+  selectable: "cursor-pointer transition-opacity focus-visible:outline-2 focus-visible:outline-ring aria-pressed:opacity-(--scrapbook-selected-opacity) aria-pressed:[--scrapbook-slot-border-color:var(--delete)]",
+  footer: "grid shrink-0 grid-cols-[minmax(var(--spacing-modal-close),1fr)_auto_minmax(var(--spacing-modal-close),1fr)] items-center gap-modal-padding p-modal-padding",
+  trash_button: "col-start-3 inline-flex self-end size-modal-close items-center justify-center justify-self-end rounded-icon-button bg-icon-button text-icon-button-foreground transition-colors enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60 aria-pressed:bg-delete aria-pressed:text-delete-foreground",
+  trash_icon: "size-modal-close-icon",
 };
 
 // The fade starts at the first row with an empty circle
@@ -30,25 +37,78 @@ const fade = (slot: number, saved: number, per_row: number) =>
 type ShrimpScrapbookModalProps = {
   open: boolean;
   saved: Shrimp[];
+  on_delete: (ids: string[]) => void;
   on_close: () => void;
 };
 
-function SavedShrimp({ shrimp }: { shrimp: Shrimp }) {
+type SavedShrimpProps = {
+  shrimp: Shrimp;
+  delete_mode: boolean;
+  selected: boolean;
+  on_toggle: () => void;
+};
+
+function SavedShrimp({ shrimp, delete_mode, selected, on_toggle }: SavedShrimpProps) {
   const label = `${shrimp.star ? "Star " : ""}${shrimp.is_dragon ? "Dragon" : "Shrimp"} ${shrimp.colors.color}`;
-  return (
-    <div className={styles.slot} style={shrimp.colors} role="img" aria-label={label} title={label}>
+  const icons = (
+    <>
       <FontAwesomeIcon icon={shrimp.is_dragon ? faDragon : faShrimp} className={styles.icon} />
       {shrimp.star && <FontAwesomeIcon icon={faStar} className={styles.star} style={shrimp.star} />}
-    </div>
+    </>
+  );
+
+  if (!delete_mode) {
+    return (
+      <div className={styles.slot} style={shrimp.colors} role="img" aria-label={label} title={label}>
+        {icons}
+      </div>
+    );
+  }
+  return (
+    <button
+      type="button"
+      className={`${styles.slot} ${styles.selectable}`}
+      style={shrimp.colors}
+      onClick={on_toggle}
+      aria-pressed={selected}
+      aria-label={`Select ${label} for deletion`}
+      title={label}
+    >
+      {icons}
+    </button>
   );
 }
 
-export default function ShrimpScrapbookModal({ open, saved, on_close }: ShrimpScrapbookModalProps) {
+export default function ShrimpScrapbookModal({ open, saved, on_delete, on_close }: ShrimpScrapbookModalProps) {
   const count = saved.length;
   const [slots, slots_mobile] = [slot_count(count, columns), slot_count(count, columns_mobile)];
 
+  const [delete_mode, set_delete_mode] = useState(false);
+  const [selected_ids, set_selected_ids] = useState<string[]>([]);
+  const [confirming, set_confirming] = useState(false);
+  const selected = saved.map(shrimp_id).filter((id) => selected_ids.includes(id));
+
+  const toggle_selected = (id: string) =>
+    set_selected_ids((current) => (current.includes(id) ? current.filter((other) => other !== id) : [...current, id]));
+
+  const exit_delete_mode = () => {
+    set_delete_mode(false);
+    set_selected_ids([]);
+    set_confirming(false);
+  };
+
+  const close = () => {
+    exit_delete_mode();
+    on_close();
+  };
+
+  const delete_selected = () => {
+    on_delete(selected);
+    exit_delete_mode();
+  };
+
   return (
-    <Modal open={open} title="Shrimp Scrapbook" size="form" on_request_close={on_close} on_closed={on_close}>
+    <Modal open={open} title="Shrimp Scrapbook" size="form" on_request_close={close} on_closed={close}>
       <p className={styles.saved}>
         Saved Shrimp : <span className={styles.saved_count}>{count}</span>
       </p>
@@ -59,7 +119,13 @@ export default function ShrimpScrapbookModal({ open, saved, on_close }: ShrimpSc
         >
           {Array.from({ length: Math.max(slots, slots_mobile) }, (_, slot) =>
             slot < count ? (
-              <SavedShrimp key={slot} shrimp={saved[slot]} />
+              <SavedShrimp
+                key={shrimp_id(saved[slot])}
+                shrimp={saved[slot]}
+                delete_mode={delete_mode}
+                selected={selected_ids.includes(shrimp_id(saved[slot]))}
+                on_toggle={() => toggle_selected(shrimp_id(saved[slot]))}
+              />
             ) : (
               <div
                 key={slot}
@@ -71,6 +137,34 @@ export default function ShrimpScrapbookModal({ open, saved, on_close }: ShrimpSc
           )}
         </div>
       </div>
+      <div className={styles.footer}>
+        <button
+          type="button"
+          className={`col-start-2 ${delete_button} ${delete_mode ? "" : "invisible"}`}
+          onClick={() => set_confirming(true)}
+          disabled={selected.length === 0}
+        >
+          <FontAwesomeIcon icon={faDumpster} className={delete_button_icon} />
+          Delete <span className="max-sm:hidden">Selected</span> ({selected.length})
+        </button>
+        <button
+          type="button"
+          className={styles.trash_button}
+          onClick={() => (delete_mode ? exit_delete_mode() : set_delete_mode(true))}
+          disabled={!delete_mode && count === 0}
+          aria-pressed={delete_mode}
+          aria-label="Select shrimp to delete"
+          title={delete_mode ? "Cancel deleting" : "Select shrimp to delete"}
+        >
+          <FontAwesomeIcon icon={faTrash} className={styles.trash_icon} />
+        </button>
+      </div>
+      <ConfirmDialog
+        open={confirming}
+        message={`Delete ${selected.length} saved shrimp? This can't be undone.`}
+        on_confirm={delete_selected}
+        on_cancel={() => set_confirming(false)}
+      />
     </Modal>
   );
 }

@@ -195,6 +195,7 @@ function AccountMenu({ user }: { user: User }) {
       <ShrimpScrapbookModal
         open={scrapbook_open}
         saved={scrapbook.saved}
+        on_delete={scrapbook.remove}
         on_close={() => set_scrapbook_open(false)}
       />
     </div>
