@@ -148,6 +148,13 @@
   --spacing-delete-button-gap: 0.4rem;
   --spacing-delete-button-icon: 2rem;
 
+  /* footer (the bottom padding keeps its text clear of the lab 5 sync pill) */
+  --spacing-footer-x: max(1rem, var(--spacing-content-inset));
+  --spacing-footer-top: 1.4rem;
+  --spacing-footer-bottom: 5rem;
+  --spacing-footer-gap: 1rem;
+  --spacing-footer-line-gap: 0.4rem;
+
   /* cloud sync status pill (lab 5, pinned to the bottom-right corner) */
   --spacing-sync-status-offset: var(--spacing-navbar-padding);
   --spacing-sync-status-right: calc(var(--spacing-content-inset) + var(--spacing-sync-status-offset));

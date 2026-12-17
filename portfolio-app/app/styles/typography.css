@@ -34,6 +34,10 @@
   --font-stat: var(--font-noto);
   --font-name-title: var(--font-unit-name);
 
+  /* footer */
+  --text-footer: 1rem;
+  --text-footer-heading: 1.2rem;
+
   /* crusade sheet unit details panel */
   --text-details: 1rem;
   --text-details-heading: 1.2rem;
