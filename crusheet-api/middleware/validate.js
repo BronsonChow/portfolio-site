@@ -311,7 +311,7 @@ export function mergeAbilityEntry(entry, changes, i) {
 // GET/PUT /api/user-data/:key
 // One saved document per user per key. Only the keys below are accepted.
 
-export const DATA_KEYS = ["crusade-lab5", "profile-icon"];
+export const DATA_KEYS = ["crusade-lab5", "profile-icon", "shrimp-scrapbook"];
 export const MAX_SAVED_UNITS = 500;
 export const MAX_NOTE_LENGTH = 5000;
 
@@ -369,6 +369,26 @@ export function validateSnapshot(req, res, next) {
 
 const isColor = (value) => isText(value) && value.length <= 100;
 
+// Returns { value } (the cleaned shrimp) or { error }. path says where it is, e.g. "locked".
+function checkShrimp(shrimp, path) {
+  const { colors, star, is_dragon } = shrimp;
+  if (!isColor(colors?.color) || !isColor(colors.backgroundColor)) {
+    return { error: `${path}.colors needs a color and a backgroundColor` };
+  }
+  if (star !== null && (!isColor(star?.color) || (star.stroke !== undefined && !isColor(star.stroke)))) {
+    return { error: `${path}.star must be null or { color, stroke }` };
+  }
+  if (typeof is_dragon !== "boolean") return { error: `${path}.is_dragon must be true or false` };
+
+  return {
+    value: {
+      colors: { color: colors.color, backgroundColor: colors.backgroundColor },
+      star: star && { color: star.color, ...(star.stroke && { stroke: star.stroke }) },
+      is_dragon,
+    },
+  };
+}
+
 // PUT body: { locked: { colors, star, is_dragon } or null, count: 12 }
 // locked is the shrimp to keep showing, count is how many times it was randomized.
 export function validateProfileIcon(req, res, next) {
@@ -385,28 +405,40 @@ export function validateProfileIcon(req, res, next) {
   }
 
   if (!isPlainObject(locked)) return res.status(400).json({ error: "locked must be an object or null" });
-  const { colors, star, is_dragon } = locked;
-  if (!isColor(colors?.color) || !isColor(colors.backgroundColor)) {
-    return res.status(400).json({ error: "locked.colors needs a color and a backgroundColor" });
-  }
-  if (star !== null && (!isColor(star?.color) || (star.stroke !== undefined && !isColor(star.stroke)))) {
-    return res.status(400).json({ error: "locked.star must be null or { color, stroke }" });
-  }
-  if (typeof is_dragon !== "boolean") return res.status(400).json({ error: "locked.is_dragon must be true or false" });
+  const { value, error } = checkShrimp(locked, "locked");
+  if (error) return res.status(400).json({ error });
 
-  req.snapshot = {
-    locked: {
-      colors: { color: colors.color, backgroundColor: colors.backgroundColor },
-      star: star && { color: star.color, ...(star.stroke && { stroke: star.stroke }) },
-      is_dragon,
-    },
-    count,
-  };
+  req.snapshot = { locked: value, count };
   next();
 }
 
+// PUT body: { shrimp: [{ colors, star, is_dragon }] }
+export function validateScrapbook(req, res, next) {
+  const { shrimp, ...unknown } = isPlainObject(req.body) ? req.body : {};
+  if (Object.keys(unknown).length > 0) {
+    return res.status(400).json({ error: `Unknown field(s): ${Object.keys(unknown).join(", ")}. Allowed: shrimp` });
+  }
+  if (!Array.isArray(shrimp)) return res.status(400).json({ error: "shrimp must be a list" });
+
+  const saved = [];
+  for (const [i, item] of shrimp.entries()) {
+    if (!isPlainObject(item)) return res.status(400).json({ error: `shrimp[${i}] must be an object` });
+    const { value, error } = checkShrimp(item, `shrimp[${i}]`);
+    if (error) return res.status(400).json({ error });
+    saved.push(value);
+  }
+
+  req.snapshot = { shrimp: saved };
+  next();
+}
+
+const DATA_CHECKS = {
+  "crusade-lab5": validateSnapshot,
+  "profile-icon": validateProfileIcon,
+  "shrimp-scrapbook": validateScrapbook,
+};
+
 // Each key has its own body shape. Goes after checkDataKey.
 export function validateSavedData(req, res, next) {
-  const validate = req.dataKey === "profile-icon" ? validateProfileIcon : validateSnapshot;
-  validate(req, res, next);
+  DATA_CHECKS[req.dataKey](req, res, next);
 }

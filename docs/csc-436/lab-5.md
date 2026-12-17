@@ -15,7 +15,7 @@ Logging in saves the list and personal notes to your account.
 ### Who can read and change the data
 | Data | Read | Change |
 | :--- | :--- | :--- |
-| Saved sheet and profile icon (`user_data`) | **Private**, only the owner | Only the owner |
+| Saved sheet, profile icon and shrimp scrapbook (`user_data`) | **Private**, only the owner | Only the owner |
 | Units in the API (`units`) | **Public**, anyone | Only the owner |
 | Datasheets (`sheet_*`) | **Public**, anyone | Nobody, copied from a Google Sheet by a script |
 

@@ -129,6 +129,9 @@ export function random_shrimp(): Shrimp {
   };
 }
 
+// The parts worth keeping, without the roll's text
+export const shrimp_data = ({ colors, star, is_dragon }: Shrimp) => ({ colors, star, is_dragon });
+
 export function parse_shrimp(data: unknown): Shrimp | null {
   const { colors, star, is_dragon } = (data ?? {}) as Partial<Shrimp>;
   if (typeof colors?.color !== "string" || typeof colors.backgroundColor !== "string") return null;

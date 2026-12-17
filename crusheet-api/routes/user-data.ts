@@ -16,6 +16,7 @@ router.get("/:key", requireAuth, checkDataKey, async (req, res) => {
 
 // PUT /api/user-data/crusade-lab5   { units: [...], notes: {...} } -> { updated_at }
 // PUT /api/user-data/profile-icon   { locked: {...} or null, count: 12 } -> { updated_at }
+// PUT /api/user-data/shrimp-scrapbook   { shrimp: [...] } -> { updated_at }
 router.put("/:key", requireAuth, limitWrites, checkDataKey, validateSavedData, async (req, res) => {
   res.json(await saveUserData(req.token!, req.user!.id, req.dataKey!, req.snapshot!));
 });

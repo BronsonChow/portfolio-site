@@ -501,7 +501,7 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 
   Lab 5 keeps each signed-in user's units and notes here. The owner always comes from the token, so you can only ever read or replace your own.
   The API queries `user_data` as you (the publishable key plus your token), so Supabase's row level security enforces this too.
-  The keys are `crusade-lab5` (below) and `profile-icon` (the navbar shrimp).
+  The keys are `crusade-lab5` (below), `profile-icon` (the navbar shrimp) and `shrimp-scrapbook` (the saved shrimp).
 
   ### Load
 
@@ -566,6 +566,21 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
       "is_dragon": false
     },
     "count": 12
+  }
+  ```
+
+  ### Shrimp scrapbook
+
+  Loads and saves the same way at `/api/user-data/shrimp-scrapbook`. `shrimp` is every shrimp the user saved, each in the same shape as `locked` above.
+  ```json
+  {
+    "shrimp": [
+      {
+        "colors": { "color": "#f5fbf2", "backgroundColor": "#0a040d" },
+        "star": { "color": "#FFD700", "stroke": "#7F6921" },
+        "is_dragon": false
+      }
+    ]
   }
   ```
 </details>
@@ -664,9 +679,9 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 | 200 | `[]` from every `/api/sheets/...` path | The `sheet_*` tables are empty. Run `npm run sync:sheets`. |
 | 429 | `Too many requests. Try again in ... seconds.` | Over a rate limit. Wait the seconds given. See [Limits](#limits). |
 | 403 | `You can have at most 500 units...` | Delete one of your units before adding another. |
-| 404 | `No saved data called "..."` | The saved-data keys are `crusade-lab5` and `profile-icon`. |
-| 400 | `units[0].name is required`, `notes key "..." must be a unit id`, `count must be...`, `locked...` | The saved-data body failed a check. The message names the spot. |
-| 400 | `Unknown field(s): ...` | A saved-data body can only have `units` and `notes` for `crusade-lab5`, or `locked` and `count` for `profile-icon`. |
+| 404 | `No saved data called "..."` | The saved-data keys are `crusade-lab5`, `profile-icon` and `shrimp-scrapbook`. |
+| 400 | `units[0].name is required`, `notes key "..." must be a unit id`, `count must be...`, `locked...`, `shrimp...` | The saved-data body failed a check. The message names the spot. |
+| 400 | `Unknown field(s): ...` | A saved-data body can only have `units` and `notes` for `crusade-lab5`, `locked` and `count` for `profile-icon`, or `shrimp` for `shrimp-scrapbook`. |
 | 413 | `The request body is too big...` / `Too much data to save...` | Over the size limit in [Limits](#limits). |
 
 **Seeing error bodies in PowerShell 5.1:** `Invoke-RestMethod` throws on 4xx/5xx and hides the JSON. Either use `curl.exe -i ...`, or catch the error:

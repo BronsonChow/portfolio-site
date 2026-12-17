@@ -2,12 +2,13 @@
 
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDragon, faLock, faShrimp, faStar, faUnlock } from "@fortawesome/free-solid-svg-icons";
+import { faDragon, faFloppyDisk, faLock, faShrimp, faStar, faUnlock } from "@fortawesome/free-solid-svg-icons";
 import type { User } from "@supabase/supabase-js";
 import { open_login_modal } from "@/components/general/LoginModal";
 import ShrimpScrapbookModal from "@/components/general/ShrimpScrapbookModal";
 import { useProfileIcon } from "@/lib/profile-icon";
 import { random_shrimp, type Shrimp } from "@/lib/shrimp-colors";
+import { useShrimpScrapbook } from "@/lib/shrimp-scrapbook";
 import { create_browser_supabase } from "@/lib/supabase/client";
 import { useUser } from "@/lib/supabase/use-user";
 
@@ -36,8 +37,6 @@ const styles = {
   sign_out: `w-sign-out-width bg-icon-button text-icon-button-foreground enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground ${menu_button}`,
 };
 
-const saved_shrimp: Shrimp[] = []; // empty until shrimp can be saved
-
 function profile(user: User) {
   const meta = user.user_metadata;
   const name: string = meta.full_name ?? meta.name ?? user.email ?? "Account";
@@ -64,6 +63,9 @@ function AccountMenu({ user }: { user: User }) {
   const icon = useProfileIcon(user.id);
   const locked = icon.locked !== null;
   const shrimp = icon.locked ?? unlocked_shrimp;
+  const scrapbook = useShrimpScrapbook(user.id);
+  const is_saved = scrapbook.has(shrimp);
+  const save_label = is_saved ? "Saved to the scrapbook" : "Save to the scrapbook";
   const [result, set_result] = useState<Shrimp["result"]>(null);
   const [open, set_open] = useState(false);
   const [scrapbook_open, set_scrapbook_open] = useState(false);
@@ -117,7 +119,7 @@ function AccountMenu({ user }: { user: User }) {
 
   const sign_out = async () => {
     set_signing_out(true);
-    await icon.save_now();
+    await Promise.all([icon.save_now(), scrapbook.save_now()]);
     await create_browser_supabase().auth.signOut();
     set_signing_out(false);
     set_open(false);
@@ -168,10 +170,20 @@ function AccountMenu({ user }: { user: User }) {
               >
                 <FontAwesomeIcon icon={locked ? faLock : faUnlock} className={styles.icon} />
               </button>
+              <button
+                type="button"
+                className={styles.icon_button}
+                onClick={() => scrapbook.add(shrimp)}
+                disabled={is_saved}
+                aria-label={save_label}
+                title={save_label}
+              >
+                <FontAwesomeIcon icon={faFloppyDisk} className={styles.icon} />
+              </button>
             </div>
             <button type="button" className={styles.menu_item} onClick={open_scrapbook}>
               Shrimp Scrapbook
-              <span className={styles.shrimp_count}>{saved_shrimp.length}</span>
+              <span className={styles.shrimp_count}>{scrapbook.saved.length}</span>
             </button>
             <button type="button" className={styles.sign_out} onClick={sign_out} disabled={signing_out}>
               {signing_out ? "Signing out..." : "Sign out"}
@@ -182,7 +194,7 @@ function AccountMenu({ user }: { user: User }) {
 
       <ShrimpScrapbookModal
         open={scrapbook_open}
-        saved_count={saved_shrimp.length}
+        saved={scrapbook.saved}
         on_close={() => set_scrapbook_open(false)}
       />
     </div>

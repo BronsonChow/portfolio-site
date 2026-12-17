@@ -1,13 +1,12 @@
 // Each user's locked shrimp and randomize count, kept in localStorage and synced to their account.
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { fetch_user_data, save_user_data } from "@/components/crusade/lab-5/lib/cloud-api";
 import { create_local_store } from "@/lib/local-store";
-import { parse_shrimp, type Shrimp } from "@/lib/shrimp-colors";
+import { parse_shrimp, shrimp_data, type Shrimp } from "@/lib/shrimp-colors";
+import { useAccountSync } from "@/lib/use-account-sync";
 
 const DATA_KEY = "profile-icon";
-const SAVE_DELAY_MS = 1500;
-const SIGN_OUT_WAIT_MS = 3000;
 
 type SavedIcon = { locked: Shrimp | null; count: number };
 type LocalIcon = SavedIcon & { unsaved_rolls: number; unsaved_locks: number };
@@ -56,8 +55,7 @@ async function sync(user_id: string) {
     count: (saved?.count ?? 0) + local.unsaved_rolls,
   };
   if (!saved || local.unsaved_rolls > 0 || local.unsaved_locks > 0) {
-    const locked = merged.locked && { colors: merged.locked.colors, star: merged.locked.star, is_dragon: merged.locked.is_dragon };
-    await save_user_data(DATA_KEY, { locked, count: merged.count });
+    await save_user_data(DATA_KEY, { locked: merged.locked && shrimp_data(merged.locked), count: merged.count });
   }
 
   // Keep anything that changed while this was saving
@@ -72,29 +70,14 @@ async function sync(user_id: string) {
   });
 }
 
-// One sync at a time across every tab, so no roll is sent twice. A failed one is retried on the next change or visit.
-async function sync_icon(user_id: string) {
-  try {
-    // Browsers only have locks on https and localhost
-    if (navigator.locks) await navigator.locks.request("profile-icon-sync", () => sync(user_id));
-    else await sync(user_id);
-  } catch {}
-}
-
 export function useProfileIcon(user_id: string) {
   useSyncExternalStore(store.subscribe, store.read, store.read);
   const { locked, count } = read_icon(user_id);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  useEffect(() => {
-    sync_icon(user_id);
-    return () => clearTimeout(timer.current);
-  }, [user_id]);
+  const { sync_soon, sync_now } = useAccountSync(DATA_KEY, user_id, sync);
 
   const change = (icon: LocalIcon) => {
     write_icon(user_id, icon);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => sync_icon(user_id), SAVE_DELAY_MS);
+    sync_soon();
   };
 
   return {
@@ -111,9 +94,7 @@ export function useProfileIcon(user_id: string) {
     // Call before signing out, while there's still a token to save with
     save_now: async () => {
       const icon = read_icon(user_id);
-      if (icon.unsaved_rolls === 0 && icon.unsaved_locks === 0) return;
-      clearTimeout(timer.current);
-      await Promise.race([sync_icon(user_id), new Promise((resolve) => setTimeout(resolve, SIGN_OUT_WAIT_MS))]);
+      if (icon.unsaved_rolls > 0 || icon.unsaved_locks > 0) await sync_now();
     },
   };
 }

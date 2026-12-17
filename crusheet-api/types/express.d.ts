@@ -31,13 +31,19 @@ export type Snapshot = {
   notes: Record<string, string>;
 };
 
+export type Shrimp = {
+  colors: { color: string; backgroundColor: string };
+  star: { color: string; stroke?: string } | null;
+  is_dragon: boolean;
+};
+
 export type ProfileIcon = {
-  locked: {
-    colors: { color: string; backgroundColor: string };
-    star: { color: string; stroke?: string } | null;
-    is_dragon: boolean;
-  } | null;
+  locked: Shrimp | null;
   count: number;
+};
+
+export type ShrimpScrapbook = {
+  shrimp: Shrimp[];
 };
 
 declare global {
@@ -53,7 +59,7 @@ declare global {
       listOptions?: ListOptions;
       datasheetId?: string;
       dataKey?: string;
-      snapshot?: Snapshot | ProfileIcon;
+      snapshot?: Snapshot | ProfileIcon | ShrimpScrapbook;
     }
   }
 }
