@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDumpster } from "@fortawesome/free-solid-svg-icons";
 import CrusadeSheet from "@/components/crusade/lab-5/components/CrusadeSheet";
@@ -28,7 +28,11 @@ function toggled(ids: ReadonlySet<number>, id: number) {
 }
 
 export default function CrusadeWorkspace() {
-  const { custom_units: units, add_unit, add_units, remove_units, remove_all } = useCustomUnits();
+  const { custom_units, add_unit, add_units, remove_units, remove_all } = useCustomUnits();
+  const units = useMemo(
+    () => custom_units.toSorted((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })),
+    [custom_units],
+  );
   const [hidden_ids, set_hidden_ids] = useState<ReadonlySet<number>>(EMPTY_IDS);
   const [adding_unit, set_adding_unit] = useState(false);
   const [searching_unit, set_searching_unit] = useState(false);
