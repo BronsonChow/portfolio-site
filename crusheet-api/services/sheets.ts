@@ -258,6 +258,20 @@ export async function getComposition(datasheetId: string): Promise<string[]> {
   return rows.map((row) => htmlToText(row.description ?? "")).filter(Boolean);
 }
 
+// GET /api/sheets/wargear_options?datasheet_id=1
+// Some options carry an HTML list of choices, which becomes "•" lines.
+export async function getWargearOptions(datasheetId: string): Promise<string[]> {
+  const rows = await allRows((from, to) =>
+    db()
+      .from("sheet_datasheets_options")
+      .select("description")
+      .eq("datasheet_id", datasheetId)
+      .order("sheet_row")
+      .range(from, to),
+  );
+  return rows.map((row) => htmlToText(row.description ?? "")).filter(Boolean);
+}
+
 // GET /api/sheets/supply_limits?datasheet_id=16 -> [{ models: 10, supply_limit: 80 }, { models: 20, supply_limit: 170 }]
 export async function getSupplyLimits(datasheetId: string): Promise<Composition[]> {
   const rows = await allRows((from, to) =>

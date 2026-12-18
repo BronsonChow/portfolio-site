@@ -18,7 +18,7 @@ Link : [crusheet-api.vercel.app](https://crusheet-api.vercel.app)
 | `PATCH` | /api/units/{id}/abilities/{index} | Need login, changes fields of an ability |
 | `DELETE` | /api/units/{id} | Need login, deletes a unit |
 | `GET` | /api/sheets/units | Lists every unit profile from the Google Sheet |
-| `GET` | /api/sheets/{sheet}?datasheet_id={id} | One datasheet's wargear, abilities, leader, composition, supply_limits, keywords or detachment_abilities |
+| `GET` | /api/sheets/{sheet}?datasheet_id={id} | One datasheet's wargear, wargear_options, abilities, leader, composition, supply_limits, keywords or detachment_abilities |
 | `GET` | /api/user-data/{key} | Need login, loads your saved data |
 | `PUT` | /api/user-data/{key} | Need login, replaces your saved data |
 

@@ -238,6 +238,31 @@ export type Database = {
         }
         Relationships: []
       }
+      sheet_datasheets_options: {
+        Row: {
+          button: string | null
+          datasheet_id: string | null
+          description: string | null
+          line: string | null
+          sheet_row: number
+        }
+        ComputedFields: never
+        Insert: {
+          button?: string | null
+          datasheet_id?: string | null
+          description?: string | null
+          line?: string | null
+          sheet_row: number
+        }
+        Update: {
+          button?: string | null
+          datasheet_id?: string | null
+          description?: string | null
+          line?: string | null
+          sheet_row?: number
+        }
+        Relationships: []
+      }
       sheet_datasheets_unit_composition: {
         Row: {
           datasheet_id: string | null

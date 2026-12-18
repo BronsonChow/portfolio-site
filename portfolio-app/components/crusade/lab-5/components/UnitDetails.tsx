@@ -20,6 +20,23 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
     sections.push({ key: "wargear", content: <Wargear unit={unit} weapons={weapons} notes={notes} /> });
   }
 
+  const wargear_options = unit.wargear_options ?? [];
+  if (wargear_options.length > 0) {
+    sections.push({
+      key: "wargear_options",
+      content: (
+        <>
+          <h4 className={styles.details_heading}>Wargear Options</h4>
+          <ul className={styles.details_list}>
+            {wargear_options.map((option, i) => (
+              <li key={`${i}-${option}`} className={styles.ability_item}>{option}</li>
+            ))}
+          </ul>
+        </>
+      ),
+    });
+  }
+
   if (core.length > 0 || faction || unit_abilities.length > 0) {
     sections.push({
       key: "abilities",

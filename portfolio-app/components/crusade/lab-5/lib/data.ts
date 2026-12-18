@@ -43,6 +43,7 @@ export type Unit = {
   keywords: string[];
   notes?: string;
   wargear?: (Weapon | Note)[];
+  wargear_options?: string[];
   abilities?: Abilities;
   det_abilities?: string[] | null;
 };
@@ -60,6 +61,7 @@ export type SheetUnitDetails = SheetAbilities & {
   wargear: Weapon[];
   leader: string[];
   composition: string[];
+  wargear_options: string[];
   supply_limits: Composition[];
   keywords: string[];
   detachment_abilities: string[];
@@ -83,7 +85,7 @@ function sheet_number(value: string) {
 }
 
 export function sheet_unit_to_unit(unit: SheetUnit, details: SheetUnitDetails): Omit<Unit, "id"> {
-  const { wargear, abilities, orders, leader, composition, supply_limits, keywords, detachment_abilities } = details;
+  const { wargear, wargear_options, abilities, orders, leader, composition, supply_limits, keywords, detachment_abilities } = details;
   return {
     name: unit.name,
     movement: sheet_number(unit.movement),
@@ -97,6 +99,7 @@ export function sheet_unit_to_unit(unit: SheetUnit, details: SheetUnitDetails): 
     ...(orders && { orders_desc: orders }),
     keywords,
     ...(wargear.length > 0 && { wargear }),
+    ...(wargear_options.length > 0 && { wargear_options }),
     abilities: abilities ?? undefined,
     det_abilities: detachment_abilities.length > 0 ? detachment_abilities : null,
   };

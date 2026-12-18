@@ -114,6 +114,18 @@ create table if not exists public.sheet_datasheets_unit_composition (
 create index if not exists sheet_datasheets_unit_composition_datasheet_id_idx
   on public.sheet_datasheets_unit_composition (datasheet_id);
 
+-- Datasheets_options: wargear options, e.g. "This model's big choppa can be replaced with 1 power klaw."
+-- description is HTML, sometimes with a list of choices.
+create table if not exists public.sheet_datasheets_options (
+  sheet_row     integer primary key,
+  datasheet_id  text,
+  line          text,
+  button        text, -- always "•"
+  description   text
+);
+create index if not exists sheet_datasheets_options_datasheet_id_idx
+  on public.sheet_datasheets_options (datasheet_id);
+
 -- Datasheets_keywords: one line per keyword per model, so keywords repeat.
 create table if not exists public.sheet_datasheets_keywords (
   sheet_row           integer primary key,
@@ -164,6 +176,7 @@ begin
     'sheet_abilities',
     'sheet_datasheets_leader',
     'sheet_datasheets_unit_composition',
+    'sheet_datasheets_options',
     'sheet_datasheets_keywords',
     'sheet_datasheets_detachment_abilities',
     'sheet_detachment_abilities'

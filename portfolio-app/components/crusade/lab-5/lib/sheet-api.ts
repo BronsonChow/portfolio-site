@@ -27,8 +27,9 @@ export async function fetch_unit_details(unit: SheetUnit, signal: AbortSignal): 
     return response.json();
   };
 
-  const [wargear, { abilities, orders }, leader, composition, supply_limits, keywords, detachment_abilities] = await Promise.all([
+  const [wargear, wargear_options, { abilities, orders }, leader, composition, supply_limits, keywords, detachment_abilities] = await Promise.all([
     fetch_sheet<Weapon[]>("wargear"),
+    fetch_sheet<string[]>("wargear_options").catch(() => []),
     fetch_sheet<SheetAbilities>("abilities"),
     fetch_sheet<string[]>("leader"),
     fetch_sheet<string[]>("composition"),
@@ -36,5 +37,5 @@ export async function fetch_unit_details(unit: SheetUnit, signal: AbortSignal): 
     fetch_sheet<string[]>("keywords"),
     fetch_sheet<string[]>("detachment_abilities"),
   ]);
-  return { wargear, abilities, orders, leader, composition, supply_limits, keywords, detachment_abilities };
+  return { wargear, wargear_options, abilities, orders, leader, composition, supply_limits, keywords, detachment_abilities };
 }

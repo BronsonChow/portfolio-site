@@ -11,6 +11,7 @@ const TABS = [
   "Abilities",
   "Datasheets_leader",
   "Datasheets_unit_composition",
+  "Datasheets_options",
   "Datasheets_keywords",
   "Datasheets_detachment_abilities",
   "Detachment_abilities",
