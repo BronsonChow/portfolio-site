@@ -49,7 +49,10 @@
   --spacing-sheet-gutter: 1rem;
   --spacing-hero-paragraph-gap: 1rem;
   --spacing-details-padding: 0.2rem;
+  --spacing-section-hide-icon: 1.2rem;
+  --spacing-section-indent: calc(var(--spacing-section-hide-icon) + 2 * var(--spacing-details-padding));
   --spacing-notes-box: 2.2rem;
+  --spacing-notes-top: 0.2rem;
   --spacing-cell-padding: 0.2rem;
   --spacing-name-column: 10rem;
   --spacing-faction-column: 14rem;

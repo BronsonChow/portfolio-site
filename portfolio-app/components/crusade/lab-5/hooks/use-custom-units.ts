@@ -40,6 +40,11 @@ function next_id(units: Unit[]) {
   return Math.max(Date.now(), highest + 1);
 }
 
+export function update_unit(id: number, changes: Partial<Omit<Unit, "id">>) {
+  store.write(store.read().map((unit) => (unit.id === id ? { ...unit, ...changes } : unit)));
+  mark_dirty();
+}
+
 export function useCustomUnits() {
   const custom_units = useSyncExternalStore(store.subscribe, store.read, () => EMPTY);
 

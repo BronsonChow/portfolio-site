@@ -14,9 +14,7 @@ export type UnitAbility = { name: string; desc: string };
 export type Composition = {
   models: number;
   supply_limit: number;
-  // The sheet's wording when "N models" isn't enough, e.g. "1 Spanner and 4 Burna Boyz" or "Attack Bike".
   desc?: string;
-  // An optional extra on top of another option (shown as "+55").
   add_on?: boolean;
 };
 
@@ -35,7 +33,6 @@ export type Unit = {
   save_invul: number | null;
   wounds: number;
   composition: Composition[];
-  // The sheet's composition lines (e.g. "1 Boss Nob", "9-19 Boyz") for units added from Search And Add.
   composition_desc?: string[];
   leader: string[] | null;
   orders?: number;
@@ -46,6 +43,7 @@ export type Unit = {
   wargear_options?: string[];
   abilities?: Abilities;
   det_abilities?: string[] | null;
+  hidden_sections?: string[];
 };
 
 export function is_weapon(entry: Weapon | Note): entry is Weapon {

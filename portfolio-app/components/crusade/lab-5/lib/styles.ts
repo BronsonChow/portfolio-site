@@ -46,6 +46,13 @@ export const styles = {
   details_inner: "noto-details min-h-0 overflow-hidden bg-details-background text-details-foreground",
   details_text: "p-details-padding font-details text-details noto-details-text",
   section_divider: "border-cell-t",
+  section: "group/section relative not-first:border-cell-t",
+  section_start: "transition-[padding] group-hover/section:pl-section-indent group-focus-within/section:pl-section-indent [@media(hover:none)]:pl-section-indent",
+  hide_button: "absolute top-0 left-0 box-content flex h-[1lh] items-center p-details-padding text-details-heading text-details-heading-foreground opacity-0 transition-opacity group-hover/section:opacity-50 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [@media(hover:none)]:opacity-50",
+  hide_icon: "size-section-hide-icon",
+  hidden_toggle: "mb-details-padding flex w-full items-center gap-details-padding text-left focus-visible:outline-2 focus-visible:outline-ring",
+  unhide_buttons: "flex flex-wrap gap-1.5 px-details-padding pb-details-padding font-details text-details noto-details-text",
+  unhide_button: "inline-flex items-center gap-1.5 rounded-icon-button bg-icon-button px-2 py-details-padding text-icon-button-foreground transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring",
   details_heading: "px-details-padding pt-details-padding font-details-heading text-details-heading text-details-heading-foreground noto-details-heading",
   details_list: "list-disc px-details-padding pb-details-padding pl-8 font-details text-details noto-details-text",
   details_body: "px-details-padding pb-details-padding font-details text-details noto-details-text",
@@ -55,7 +62,7 @@ export const styles = {
   ability_label: "noto-details-label text-ability-label-foreground",
   split: "grid grid-cols-2",
   split_right: "border-cell-l",
-  notes_wrap: "px-details-padding pb-details-padding",
+  notes_wrap: "px-details-padding pt-notes-top pb-details-padding",
   notes_box: "block min-h-notes-box w-full resize-y rounded-notes border-notes bg-notes-background p-cell-padding font-notes text-notes text-notes-foreground noto-notes focus-visible:outline-2 focus-visible:outline-ring",
 
   table_wrap: "overflow-x-auto",
@@ -67,7 +74,6 @@ export const styles = {
   weapon_abilities: "font-weapon-abilities text-weapon-abilities noto-weapon-abilities text-details-muted-foreground",
 };
 
-// The dialog shell (frame, size, title bar, close button) lives in components/general/Modal.tsx.
 const modal_form = "flex min-h-0 flex-1 flex-col";
 
 export const modal_styles = {
@@ -101,7 +107,6 @@ export const search_unit_modal_styles = {
   result_label: "cursor-pointer",
 };
 
-// Wide screens keep the stepper's space while it's hidden, so hovering doesn't move the rows.
 export const quantity_styles = {
   stepper: "shrink-0 gap-quantity-gap self-end p-cell-padding sm:self-start",
   shown: "flex",
