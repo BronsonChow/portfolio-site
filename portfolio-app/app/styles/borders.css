@@ -65,6 +65,7 @@
 
   --scrapbook-slot-border-width: 0.4rem;
   --scrapbook-slot-border-color: var(--default-border);
+  --scrapbook-slot-border-current-color: var(--login-button-border-hover);
 
   --modal-close-radius-top-left: 0rem;
   --modal-close-radius-top-right: calc(var(--radius-modal) - var(--modal-border-width));

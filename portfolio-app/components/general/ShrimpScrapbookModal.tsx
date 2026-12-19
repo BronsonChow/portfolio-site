@@ -22,7 +22,9 @@ const styles = {
   empty: "bg-scrapbook-slot opacity-(--fade-mobile) sm:opacity-(--fade)",
   icon: "size-scrapbook-icon",
   star: "absolute top-0 right-0 size-scrapbook-star user-button-star-border",
-  selectable: "cursor-pointer transition-opacity focus-visible:outline-2 focus-visible:outline-ring aria-pressed:opacity-(--scrapbook-selected-opacity) aria-pressed:[--scrapbook-slot-border-color:var(--delete)]",
+  button: "cursor-pointer transition focus-visible:outline-2 focus-visible:outline-ring",
+  pickable: "hover:[--scrapbook-slot-border-color:var(--scrapbook-slot-border-current-color)] aria-pressed:[--scrapbook-slot-border-color:var(--scrapbook-slot-border-current-color)]",
+  deletable: "aria-pressed:opacity-(--scrapbook-selected-opacity) aria-pressed:[--scrapbook-slot-border-color:var(--delete)]",
   footer: "grid shrink-0 grid-cols-[minmax(var(--spacing-modal-close),1fr)_auto_minmax(var(--spacing-modal-close),1fr)] items-center gap-modal-padding p-modal-padding",
   trash_button: "col-start-3 inline-flex self-end size-modal-close items-center justify-center justify-self-end rounded-icon-button bg-icon-button text-icon-button-foreground transition-colors enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60 aria-pressed:bg-delete aria-pressed:text-delete-foreground",
   trash_icon: "size-modal-close-icon",
@@ -37,6 +39,8 @@ const fade = (slot: number, saved: number, per_row: number) =>
 type ShrimpScrapbookModalProps = {
   open: boolean;
   saved: Shrimp[];
+  current: Shrimp;
+  on_pick: (shrimp: Shrimp) => void;
   on_delete: (ids: string[]) => void;
   on_close: () => void;
 };
@@ -44,42 +48,30 @@ type ShrimpScrapbookModalProps = {
 type SavedShrimpProps = {
   shrimp: Shrimp;
   delete_mode: boolean;
-  selected: boolean;
-  on_toggle: () => void;
+  pressed: boolean;
+  on_click: () => void;
 };
 
-function SavedShrimp({ shrimp, delete_mode, selected, on_toggle }: SavedShrimpProps) {
+function SavedShrimp({ shrimp, delete_mode, pressed, on_click }: SavedShrimpProps) {
   const label = `${shrimp.star ? "Star " : ""}${shrimp.is_dragon ? "Dragon" : "Shrimp"} ${shrimp.colors.color}`;
-  const icons = (
-    <>
-      <FontAwesomeIcon icon={shrimp.is_dragon ? faDragon : faShrimp} className={styles.icon} />
-      {shrimp.star && <FontAwesomeIcon icon={faStar} className={styles.star} style={shrimp.star} />}
-    </>
-  );
 
-  if (!delete_mode) {
-    return (
-      <div className={styles.slot} style={shrimp.colors} role="img" aria-label={label} title={label}>
-        {icons}
-      </div>
-    );
-  }
   return (
     <button
       type="button"
-      className={`${styles.slot} ${styles.selectable}`}
+      className={`${styles.slot} ${styles.button} ${delete_mode ? styles.deletable : styles.pickable}`}
       style={shrimp.colors}
-      onClick={on_toggle}
-      aria-pressed={selected}
-      aria-label={`Select ${label} for deletion`}
+      onClick={on_click}
+      aria-pressed={pressed}
+      aria-label={delete_mode ? `Select ${label} for deletion` : `Use ${label} as your profile picture`}
       title={label}
     >
-      {icons}
+      <FontAwesomeIcon icon={shrimp.is_dragon ? faDragon : faShrimp} className={styles.icon} />
+      {shrimp.star && <FontAwesomeIcon icon={faStar} className={styles.star} style={shrimp.star} />}
     </button>
   );
 }
 
-export default function ShrimpScrapbookModal({ open, saved, on_delete, on_close }: ShrimpScrapbookModalProps) {
+export default function ShrimpScrapbookModal({ open, saved, current, on_pick, on_delete, on_close }: ShrimpScrapbookModalProps) {
   const count = saved.length;
   const [slots, slots_mobile] = [slot_count(count, columns), slot_count(count, columns_mobile)];
 
@@ -87,6 +79,9 @@ export default function ShrimpScrapbookModal({ open, saved, on_delete, on_close 
   const [selected_ids, set_selected_ids] = useState<string[]>([]);
   const [confirming, set_confirming] = useState(false);
   const selected = saved.map(shrimp_id).filter((id) => selected_ids.includes(id));
+
+  const is_pressed = (shrimp: Shrimp) =>
+    delete_mode ? selected_ids.includes(shrimp_id(shrimp)) : shrimp_id(shrimp) === shrimp_id(current);
 
   const toggle_selected = (id: string) =>
     set_selected_ids((current) => (current.includes(id) ? current.filter((other) => other !== id) : [...current, id]));
@@ -123,8 +118,8 @@ export default function ShrimpScrapbookModal({ open, saved, on_delete, on_close 
                 key={shrimp_id(saved[slot])}
                 shrimp={saved[slot]}
                 delete_mode={delete_mode}
-                selected={selected_ids.includes(shrimp_id(saved[slot]))}
-                on_toggle={() => toggle_selected(shrimp_id(saved[slot]))}
+                pressed={is_pressed(saved[slot])}
+                on_click={() => (delete_mode ? toggle_selected(shrimp_id(saved[slot])) : on_pick(saved[slot]))}
               />
             ) : (
               <div
