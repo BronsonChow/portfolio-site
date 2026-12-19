@@ -8,6 +8,7 @@ import Sidebar from "@/components/crusade/lab-5/components/Sidebar";
 import AddUnitModal from "@/components/crusade/lab-5/components/AddUnitModal";
 import SearchUnitModal from "@/components/crusade/lab-5/components/SearchUnitModal";
 import AddFromListModal from "@/components/crusade/lab-5/components/AddFromListModal";
+import ToggleOptionsModal from "@/components/crusade/lab-5/components/ToggleOptionsModal";
 import SyncStatus from "@/components/crusade/lab-5/components/SyncStatus";
 import ConfirmDialog from "@/components/general/ConfirmDialog";
 import { sheet_unit_to_unit } from "@/components/crusade/lab-5/lib/data";
@@ -34,6 +35,7 @@ export default function CrusadeWorkspace() {
     [custom_units],
   );
   const [hidden_ids, set_hidden_ids] = useState<ReadonlySet<number>>(EMPTY_IDS);
+  const [toggle_options_open, set_toggle_options_open] = useState(false);
   const [adding_unit, set_adding_unit] = useState(false);
   const [searching_unit, set_searching_unit] = useState(false);
   const [adding_from_list, set_adding_from_list] = useState(false);
@@ -87,6 +89,7 @@ export default function CrusadeWorkspace() {
         hidden_ids={hidden_ids}
         on_toggle_unit={toggle_unit}
         on_toggle_all={toggle_all}
+        on_toggle_options={() => set_toggle_options_open(true)}
         on_add_unit={() => set_adding_unit(true)}
         on_add_from_list={() => set_adding_from_list(true)}
         on_search_unit={() => set_searching_unit(true)}
@@ -118,6 +121,7 @@ export default function CrusadeWorkspace() {
         )}
       </div>
       <SyncStatus />
+      <ToggleOptionsModal open={toggle_options_open} on_close={() => set_toggle_options_open(false)} />
       <AddUnitModal
         open={adding_unit}
         on_discard={() => set_adding_unit(false)}

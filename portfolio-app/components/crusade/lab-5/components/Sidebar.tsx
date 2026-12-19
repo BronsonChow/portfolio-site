@@ -58,7 +58,7 @@ const styles = {
 
 const units_tab = { title: "Toggle Army", icon: faUserGear, enabled: true };
 const toggle_all = { title: "Toggle All", icon: faUsersGear };
-const army_options = { title: "Advanced Army Options", icon: faSliders, enabled: false }; // placeholder
+const army_options = { title: "Advanced Toggle Options", icon: faSliders, enabled: true };
 
 const add_tab = { title: "Add Units", icon: faPlus, enabled: true };
 const add_one = { title: "Add One Manually", icon: faUserPlus, enabled: true };
@@ -92,6 +92,7 @@ type SidebarProps = {
   hidden_ids: ReadonlySet<number>;
   on_toggle_unit: (id: number) => void;
   on_toggle_all: () => void;
+  on_toggle_options: () => void;
   on_add_unit: () => void;
   on_add_from_list: () => void;
   on_search_unit: () => void;
@@ -105,6 +106,7 @@ export default function Sidebar({
   hidden_ids,
   on_toggle_unit,
   on_toggle_all,
+  on_toggle_options,
   on_add_unit,
   on_add_from_list,
   on_search_unit,
@@ -233,7 +235,7 @@ export default function Sidebar({
               on_click: on_toggle_all,
               tooltip: hidden_ids.size > 0 ? "Show all units" : "Hide all units",
             },
-            army_options,
+            { ...army_options, on_click: on_toggle_options },
           ],
           units.map((unit, i) => {
             const hidden = hidden_ids.has(unit.id);
