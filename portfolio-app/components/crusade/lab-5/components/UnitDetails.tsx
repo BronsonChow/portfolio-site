@@ -6,12 +6,14 @@ import { faCaretDown, faCaretUp, faEye, faEyeSlash } from "@fortawesome/free-sol
 import { is_weapon, type Note, type Unit } from "@/components/crusade/lab-5/lib/data";
 import PersonalNotes from "@/components/crusade/lab-5/components/PersonalNotes";
 import Wargear, { weapon_groups } from "@/components/crusade/lab-5/components/Wargear";
-import { update_unit } from "@/components/crusade/lab-5/hooks/use-custom-units";
+import { set_section_hidden } from "@/components/crusade/lab-5/hooks/use-custom-units";
+import { useHideScope } from "@/components/crusade/lab-5/hooks/use-hide-scope";
 import { styles } from "@/components/crusade/lab-5/lib/styles";
 
 const first_heading = `${styles.details_heading} ${styles.section_start}`;
 
 export default function UnitDetails({ unit }: { unit: Unit }) {
+  const [hide_scope] = useHideScope();
   const [hidden_open, set_hidden_open] = useState(false);
   const hidden_id = useId();
   const wargear = unit.wargear ?? [];
@@ -173,28 +175,31 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
     });
   }
 
+  sections.push({ key: "notes", title: "Personal Notes", content: <PersonalNotes unit={unit} /> });
+
   const hidden_keys = unit.hidden_sections ?? [];
+  const shown = sections.filter((s) => !hidden_keys.includes(s.key));
   const hidden = sections.filter((s) => hidden_keys.includes(s.key));
-  const set_hidden = (keys: string[]) => update_unit(unit.id, { hidden_sections: keys });
+  const for_army = hide_scope === "army";
+  const on_units = for_army ? " on all units" : "";
+  const set_hidden = (key: string, hide: boolean) => set_section_hidden(key, hide, for_army ? undefined : unit.id);
 
   return (
     <>
-      {sections
-        .filter((s) => !hidden.includes(s))
-        .map((s) => (
-          <div key={s.key} className={styles.section}>
-            <button
-              type="button"
-              className={styles.hide_button}
-              onClick={() => set_hidden([...hidden_keys, s.key])}
-              aria-label={`Hide ${s.title}`}
-              title={`Hide ${s.title}`}
-            >
-              <FontAwesomeIcon icon={faEyeSlash} className={styles.hide_icon} />
-            </button>
-            {s.content}
-          </div>
-        ))}
+      {shown.map((s) => (
+        <div key={s.key} className={styles.section}>
+          <button
+            type="button"
+            className={styles.hide_button}
+            onClick={() => set_hidden(s.key, true)}
+            aria-label={`Hide ${s.title}${on_units}`}
+            title={`Hide ${s.title}${on_units}`}
+          >
+            <FontAwesomeIcon icon={faEyeSlash} className={styles.hide_icon} />
+          </button>
+          {s.content}
+        </div>
+      ))}
 
       {hidden.length > 0 && (
         <div className={styles.section}>
@@ -216,8 +221,8 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
                 key={s.key}
                 type="button"
                 className={styles.unhide_button}
-                onClick={() => set_hidden(hidden_keys.filter((key) => key !== s.key))}
-                title={`Show ${s.title}`}
+                onClick={() => set_hidden(s.key, false)}
+                title={`Show ${s.title}${on_units}`}
               >
                 <FontAwesomeIcon icon={faEye} />
                 {s.title}
@@ -226,10 +231,6 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
           </div>
         </div>
       )}
-
-      <div className={styles.section}>
-        <PersonalNotes unit={unit} />
-      </div>
     </>
   );
 }

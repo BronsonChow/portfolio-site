@@ -171,4 +171,5 @@
 :root {
   --sheet-expand-duration: 100ms;
   --sidebar-duration: 200ms;
+  --toggle-duration: 200ms;
 }

@@ -40,8 +40,14 @@ function next_id(units: Unit[]) {
   return Math.max(Date.now(), highest + 1);
 }
 
-export function update_unit(id: number, changes: Partial<Omit<Unit, "id">>) {
-  store.write(store.read().map((unit) => (unit.id === id ? { ...unit, ...changes } : unit)));
+export function set_section_hidden(section: string, hidden: boolean, unit_id?: number) {
+  store.write(
+    store.read().map((unit) => {
+      if (unit_id !== undefined && unit.id !== unit_id) return unit;
+      const others = (unit.hidden_sections ?? []).filter((key) => key !== section);
+      return { ...unit, hidden_sections: hidden ? [...others, section] : others };
+    }),
+  );
   mark_dirty();
 }
 

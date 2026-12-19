@@ -11,7 +11,7 @@ export default function PersonalNotes({ unit }: { unit: Unit }) {
 
   return (
     <>
-      <h4 className={styles.details_heading}>
+      <h4 className={`${styles.details_heading} ${styles.section_start}`}>
         <label htmlFor={notes_id}>Personal Notes</label>
       </h4>
       <div className={styles.notes_wrap}>

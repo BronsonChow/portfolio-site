@@ -47,7 +47,7 @@ export const styles = {
   details_text: "p-details-padding font-details text-details noto-details-text",
   section_divider: "border-cell-t",
   section: "group/section relative not-first:border-cell-t",
-  section_start: "transition-[padding] group-hover/section:pl-section-indent group-focus-within/section:pl-section-indent [@media(hover:none)]:pl-section-indent",
+  section_start: "transition-[padding] group-hover/section:pl-section-indent group-has-[>button:focus-visible]/section:pl-section-indent [@media(hover:none)]:pl-section-indent",
   hide_button: "absolute top-0 left-0 box-content flex h-[1lh] items-center p-details-padding text-details-heading text-details-heading-foreground opacity-0 transition-opacity group-hover/section:opacity-50 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [@media(hover:none)]:opacity-50",
   hide_icon: "size-section-hide-icon",
   hidden_toggle: "mb-details-padding flex w-full items-center gap-details-padding text-left focus-visible:outline-2 focus-visible:outline-ring",
@@ -80,6 +80,15 @@ export const modal_styles = {
   body: "min-h-0 flex-1 overflow-y-auto p-modal-padding",
   footer: "flex shrink-0 justify-end border-modal-footer p-modal-padding",
   submit: "rounded-icon-button bg-icon-button px-modal-submit-x py-modal-submit-y font-modal text-modal-submit text-icon-button-foreground noto-modal-submit transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring",
+};
+
+export const toggle_options_modal_styles = {
+  list: "flex flex-col gap-modal-padding",
+  option: "flex flex-wrap items-center justify-between gap-modal-padding",
+  title: "font-modal text-modal-submit noto-modal-submit",
+  switch: "relative grid auto-cols-fr grid-flow-col overflow-hidden rounded-icon-button bg-accent",
+  slider: "absolute inset-y-0 left-0 rounded-icon-button bg-icon-button transition-transform duration-(--toggle-duration) ease-in-out motion-reduce:transition-none",
+  choice: "relative rounded-icon-button px-modal-submit-x py-modal-submit-y font-modal text-modal-submit text-accent-foreground noto-modal-submit transition-colors duration-(--toggle-duration) aria-pressed:text-icon-button-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
 };
 
 export const add_unit_modal_styles = {
