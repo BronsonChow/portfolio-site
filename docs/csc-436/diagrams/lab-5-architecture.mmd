@@ -40,7 +40,7 @@ flowchart TB
 
     subgraph Browser["Browser"]
         direction TB
-        NB["Navbar<br/>LoginModal · UserMenu"]:::ui
+        NB["Navbar<br/>LoginModal · UserMenu<br/>ShrimpScrapbookModal"]:::ui
         Page["Lab5Page<br/>/csc-436/lab-5"]:::ui
         BG["PageBackground"]:::ui
         WS["CrusadeWorkspace"]:::ui
@@ -54,11 +54,11 @@ flowchart TB
             UCU("useCustomUnits"):::logic
             UUN("useUnitNotes"):::logic
             UCS("useCloudSync<br/>merge · upload · retry"):::logic
-            UPI("useProfileIcon"):::logic
+            UPI("useProfileIcon<br/>useShrimpScrapbook<br/>useAccountSync"):::logic
             CA("cloud-api.ts<br/>adds Bearer token"):::logic
             AU("useUser · supabase/client.ts<br/>onAuthStateChange · getSession"):::logic
 
-        LS[("localStorage<br/>crusade-custom-units-lab5<br/>crusade-notes-lab5:{unit id}<br/>crusade-lab5-sync<br/>profile-icons")]:::store
+        LS[("localStorage<br/>crusade-custom-units-lab5<br/>crusade-notes-lab5:{unit id}<br/>crusade-lab5-sync<br/>profile-icons<br/>shrimp-scrapbooks")]:::store
         CK[("Cookies<br/>login session")]:::store
 
         Page --> BG

@@ -13,6 +13,8 @@ I figured that a website that I can edit to my exact preferences is what I neede
 
 ## System Architecture Diagram
 
+(Last Edit: v0.5.6.3)
+
 ![Lab 1 system architecture diagram](../../portfolio-app/public/csc-436/diagrams/lab-1-architecture.png)
 
 **Legend**
@@ -31,6 +33,8 @@ I figured that a website that I can edit to my exact preferences is what I neede
 - Dotted arrows are events, links or config
 
 ### Data flow
+
+(Last Edit: v0.5.6.3)
 
 ![Lab 1 data flow diagram](../../portfolio-app/public/csc-436/diagrams/lab-1-data-flow.png)
 

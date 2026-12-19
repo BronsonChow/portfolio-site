@@ -28,6 +28,8 @@ The policies are in [schema.sql](../../crusheet-api/db/schema.sql) for `units` a
 
 ## System Architecture Diagram
 
+(Last Edit: v0.5.30.3)
+
 ![Lab 5 system architecture diagram](../../portfolio-app/public/csc-436/diagrams/lab-5-architecture.png)
 
 **Legend**
@@ -48,6 +50,8 @@ The policies are in [schema.sql](../../crusheet-api/db/schema.sql) for `units` a
 ### Data flow
 
 Logging in, then saving a change to the account.
+
+(Last Edit: v0.5.17.4)
 
 ![Lab 5 data flow diagram](../../portfolio-app/public/csc-436/diagrams/lab-5-data-flow.png)
 

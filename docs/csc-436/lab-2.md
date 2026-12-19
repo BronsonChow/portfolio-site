@@ -10,6 +10,8 @@ It allows you to add/delete units to the localStorage and toggle visibility on u
 
 ## System Architecture Diagram
 
+(Last Edit: v0.5.6.3)
+
 ![Lab 2 system architecture diagram](../../portfolio-app/public/csc-436/diagrams/lab-2-architecture.png)
 
 **Legend**
@@ -25,6 +27,8 @@ It allows you to add/delete units to the localStorage and toggle visibility on u
 - Dotted arrows are events, links or config
 
 ### Data flow
+
+(Last Edit: v0.5.6.3)
 
 ![Lab 2 data flow diagram](../../portfolio-app/public/csc-436/diagrams/lab-2-data-flow.png)
 

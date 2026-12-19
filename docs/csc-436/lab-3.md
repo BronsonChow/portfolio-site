@@ -10,6 +10,8 @@ Error handling was also taken care of as well as a spinner loading icon.
 
 ## System Architecture Diagram
 
+(Last Edit: v0.5.6.3)
+
 ![Lab 3 system architecture diagram](../../portfolio-app/public/csc-436/diagrams/lab-3-architecture.png)
 
 **Legend**
@@ -28,6 +30,8 @@ Error handling was also taken care of as well as a spinner loading icon.
 - Dotted arrows are events, links or config
 
 ### Data flow
+
+(Last Edit: v0.5.6.3)
 
 ![Lab 3 data flow diagram](../../portfolio-app/public/csc-436/diagrams/lab-3-data-flow.png)
 
