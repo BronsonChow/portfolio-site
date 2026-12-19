@@ -557,13 +557,14 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 
   ### Profile icon
 
-  Loads and saves the same way at `/api/user-data/profile-icon`, with its own body. `locked` is the shrimp to keep showing, or `null` when it's unlocked. `count` is how many times it was randomized.
+  Loads and saves the same way at `/api/user-data/profile-icon`, with its own body. `locked` is the shrimp to keep showing, or `null` when it's unlocked. `count` is how many times it was randomized. `obtained_at` is when the shrimp was rolled, and can be left out.
   ```json
   {
     "locked": {
       "colors": { "color": "#f5fbf2", "backgroundColor": "#0a040d" },
       "star": { "color": "#FFD700", "stroke": "#7F6921" },
-      "is_dragon": false
+      "is_dragon": false,
+      "obtained_at": "2026-01-06T19:05:00.000Z"
     },
     "count": 12
   }
@@ -578,7 +579,8 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
       {
         "colors": { "color": "#f5fbf2", "backgroundColor": "#0a040d" },
         "star": { "color": "#FFD700", "stroke": "#7F6921" },
-        "is_dragon": false
+        "is_dragon": false,
+        "obtained_at": "2026-01-06T19:05:00.000Z"
       }
     ]
   }

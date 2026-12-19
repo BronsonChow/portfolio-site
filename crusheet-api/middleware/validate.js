@@ -368,10 +368,11 @@ export function validateSnapshot(req, res, next) {
 }
 
 const isColor = (value) => isText(value) && value.length <= 100;
+const isDate = (value) => isText(value) && value.length <= 100 && !Number.isNaN(Date.parse(value));
 
 // Returns { value } (the cleaned shrimp) or { error }. path says where it is, e.g. "locked".
 function checkShrimp(shrimp, path) {
-  const { colors, star, is_dragon } = shrimp;
+  const { colors, star, is_dragon, obtained_at } = shrimp;
   if (!isColor(colors?.color) || !isColor(colors.backgroundColor)) {
     return { error: `${path}.colors needs a color and a backgroundColor` };
   }
@@ -379,17 +380,20 @@ function checkShrimp(shrimp, path) {
     return { error: `${path}.star must be null or { color, stroke }` };
   }
   if (typeof is_dragon !== "boolean") return { error: `${path}.is_dragon must be true or false` };
+  // Optional: shrimp from before dates were kept don't have one
+  if (obtained_at !== undefined && !isDate(obtained_at)) return { error: `${path}.obtained_at must be a date` };
 
   return {
     value: {
       colors: { color: colors.color, backgroundColor: colors.backgroundColor },
       star: star && { color: star.color, ...(star.stroke && { stroke: star.stroke }) },
       is_dragon,
+      ...(obtained_at && { obtained_at }),
     },
   };
 }
 
-// PUT body: { locked: { colors, star, is_dragon } or null, count: 12 }
+// PUT body: { locked: { colors, star, is_dragon, obtained_at } or null, count: 12 }
 // locked is the shrimp to keep showing, count is how many times it was randomized.
 export function validateProfileIcon(req, res, next) {
   const { locked, count, ...unknown } = isPlainObject(req.body) ? req.body : {};
@@ -412,7 +416,7 @@ export function validateProfileIcon(req, res, next) {
   next();
 }
 
-// PUT body: { shrimp: [{ colors, star, is_dragon }] }
+// PUT body: { shrimp: [{ colors, star, is_dragon, obtained_at }] }
 export function validateScrapbook(req, res, next) {
   const { shrimp, ...unknown } = isPlainObject(req.body) ? req.body : {};
   if (Object.keys(unknown).length > 0) {

@@ -10,14 +10,16 @@ import type { Shrimp } from "@/lib/shrimp-colors";
 import { shrimp_id } from "@/lib/shrimp-scrapbook";
 
 const columns = 5;
-const columns_mobile = 5;
-const row_opacities = [1, 0.3, 0.1];
+const columns_mobile = 3;
+const row_opacities = [0.39, 0.1];
 
 const styles = {
   saved: "shrink-0 px-modal-padding pt-modal-padding text-scrapbook-count",
   saved_count: "text-shrimp-count",
   body: "min-h-0 flex-1 overflow-y-auto p-modal-padding",
-  grid: "grid grid-cols-[repeat(var(--columns-mobile),minmax(0,1fr))] gap-scrapbook-gap sm:grid-cols-[repeat(var(--columns),minmax(0,1fr))]",
+  grid: "grid items-start grid-cols-[repeat(var(--columns-mobile),minmax(0,1fr))] gap-scrapbook-gap sm:grid-cols-[repeat(var(--columns),minmax(0,1fr))]",
+  saved_shrimp: "flex flex-col gap-scrapbook-date-gap",
+  date: "text-center text-scrapbook-date-mobile sm:text-scrapbook-date",
   slot: "relative flex aspect-square items-center justify-center rounded-full border-scrapbook-slot",
   empty: "bg-scrapbook-slot opacity-(--fade-mobile) sm:opacity-(--fade)",
   icon: "size-scrapbook-icon",
@@ -35,6 +37,14 @@ const full_rows = (saved: number, per_row: number) => Math.floor(saved / per_row
 const slot_count = (saved: number, per_row: number) => (full_rows(saved, per_row) + row_opacities.length) * per_row;
 const fade = (slot: number, saved: number, per_row: number) =>
   row_opacities[Math.floor(slot / per_row) - full_rows(saved, per_row)];
+
+// "January 6, 2026 (14:05)", in the viewer's time zone
+function format_date(iso: string) {
+  const date = new Date(iso);
+  const day = date.toLocaleDateString("en-US", { dateStyle: "long" });
+  const time = date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  return `${day} (${time})`;
+}
 
 type ShrimpScrapbookModalProps = {
   open: boolean;
@@ -56,18 +66,25 @@ function SavedShrimp({ shrimp, delete_mode, pressed, on_click }: SavedShrimpProp
   const label = `${shrimp.star ? "Star " : ""}${shrimp.is_dragon ? "Dragon" : "Shrimp"} ${shrimp.colors.color}`;
 
   return (
-    <button
-      type="button"
-      className={`${styles.slot} ${styles.button} ${delete_mode ? styles.deletable : styles.pickable}`}
-      style={shrimp.colors}
-      onClick={on_click}
-      aria-pressed={pressed}
-      aria-label={delete_mode ? `Select ${label} for deletion` : `Use ${label} as your profile picture`}
-      title={label}
-    >
-      <FontAwesomeIcon icon={shrimp.is_dragon ? faDragon : faShrimp} className={styles.icon} />
-      {shrimp.star && <FontAwesomeIcon icon={faStar} className={styles.star} style={shrimp.star} />}
-    </button>
+    <div className={styles.saved_shrimp}>
+      <button
+        type="button"
+        className={`${styles.slot} ${styles.button} ${delete_mode ? styles.deletable : styles.pickable}`}
+        style={shrimp.colors}
+        onClick={on_click}
+        aria-pressed={pressed}
+        aria-label={delete_mode ? `Select ${label} for deletion` : `Use ${label} as your profile picture`}
+        title={label}
+      >
+        <FontAwesomeIcon icon={shrimp.is_dragon ? faDragon : faShrimp} className={styles.icon} />
+        {shrimp.star && <FontAwesomeIcon icon={faStar} className={styles.star} style={shrimp.star} />}
+      </button>
+      {shrimp.obtained_at ? (
+        <time dateTime={shrimp.obtained_at} className={styles.date}>{format_date(shrimp.obtained_at)}</time>
+      ) : (
+        <span className={styles.date}>Unknown date</span>
+      )}
+    </div>
   );
 }
 

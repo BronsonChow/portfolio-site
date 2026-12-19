@@ -35,6 +35,7 @@ export type Shrimp = {
   colors: { color: string; backgroundColor: string };
   star: { color: string; stroke?: string } | null;
   is_dragon: boolean;
+  obtained_at?: string;
 };
 
 export type ProfileIcon = {

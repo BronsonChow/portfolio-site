@@ -3,6 +3,7 @@ export type Shrimp = {
   colors: { color: string; backgroundColor: string };
   star: { color: string; stroke?: string } | null;
   is_dragon: boolean;
+  obtained_at?: string; // missing on shrimp from before dates were kept
   result: { text: string; bounce_ms: number } | null;
 };
 
@@ -133,21 +134,23 @@ export function random_shrimp(): Shrimp {
     colors,
     star: star ? { color: star.star_hex, stroke: star.star_border_hex } : null,
     is_dragon,
+    obtained_at: new Date().toISOString(),
     result: text ? { text, bounce_ms: star?.bounce_ms ?? bounce_ms } : null,
   };
 }
 
 // The parts worth keeping, without the roll's text
-export const shrimp_data = ({ colors, star, is_dragon }: Shrimp) => ({ colors, star, is_dragon });
+export const shrimp_data = ({ colors, star, is_dragon, obtained_at }: Shrimp) => ({ colors, star, is_dragon, obtained_at });
 
 export function parse_shrimp(data: unknown): Shrimp | null {
-  const { colors, star, is_dragon } = (data ?? {}) as Partial<Shrimp>;
+  const { colors, star, is_dragon, obtained_at } = (data ?? {}) as Partial<Shrimp>;
 
   if (typeof colors?.color !== "string" || typeof colors.backgroundColor !== "string") return null;
   return {
     colors: { color: colors.color, backgroundColor: colors.backgroundColor },
     star: typeof star?.color === "string" ? { color: star.color, stroke: star.stroke } : null,
     is_dragon: is_dragon === true,
+    obtained_at: typeof obtained_at === "string" && !Number.isNaN(Date.parse(obtained_at)) ? obtained_at : undefined,
     result: null,
   };
 }
