@@ -14,7 +14,9 @@ export type UnitAbility = { name: string; desc: string };
 export type Composition = {
   models: number;
   supply_limit: number;
+  // The sheet's wording when "N models" isn't enough, e.g. "1 Spanner and 4 Burna Boyz" or "Attack Bike".
   desc?: string;
+  // An optional extra on top of another option (shown as "+55").
   add_on?: boolean;
 };
 
@@ -33,6 +35,7 @@ export type Unit = {
   save_invul: number | null;
   wounds: number;
   composition: Composition[];
+  // The sheet's composition lines (e.g. "1 Boss Nob", "9-19 Boyz") for units added from Search And Add.
   composition_desc?: string[];
   leader: string[] | null;
   orders?: number;
@@ -40,10 +43,8 @@ export type Unit = {
   keywords: string[];
   notes?: string;
   wargear?: (Weapon | Note)[];
-  wargear_options?: string[];
   abilities?: Abilities;
   det_abilities?: string[] | null;
-  hidden_sections?: string[];
 };
 
 export function is_weapon(entry: Weapon | Note): entry is Weapon {
@@ -59,7 +60,6 @@ export type SheetUnitDetails = SheetAbilities & {
   wargear: Weapon[];
   leader: string[];
   composition: string[];
-  wargear_options: string[];
   supply_limits: Composition[];
   keywords: string[];
   detachment_abilities: string[];
@@ -69,7 +69,6 @@ export type SheetUnit = {
   key: string;
   datasheet_id: string;
   name: string;
-  factions?: string[];
   movement: string;
   toughness: string;
   save: string;
@@ -83,7 +82,7 @@ function sheet_number(value: string) {
 }
 
 export function sheet_unit_to_unit(unit: SheetUnit, details: SheetUnitDetails): Omit<Unit, "id"> {
-  const { wargear, wargear_options, abilities, orders, leader, composition, supply_limits, keywords, detachment_abilities } = details;
+  const { wargear, abilities, orders, leader, composition, supply_limits, keywords, detachment_abilities } = details;
   return {
     name: unit.name,
     movement: sheet_number(unit.movement),
@@ -97,7 +96,6 @@ export function sheet_unit_to_unit(unit: SheetUnit, details: SheetUnitDetails): 
     ...(orders && { orders_desc: orders }),
     keywords,
     ...(wargear.length > 0 && { wargear }),
-    ...(wargear_options.length > 0 && { wargear_options }),
     abilities: abilities ?? undefined,
     det_abilities: detachment_abilities.length > 0 ? detachment_abilities : null,
   };

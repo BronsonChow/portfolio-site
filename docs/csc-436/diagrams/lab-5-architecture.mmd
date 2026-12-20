@@ -40,50 +40,43 @@ flowchart TB
 
     subgraph Browser["Browser"]
         direction TB
-        NB["Navbar<br/>LoginModal · UserMenu<br/>ShrimpScrapbookModal"]:::ui
+        NB["Navbar<br/>LoginModal · UserMenu"]:::ui
         Page["Lab5Page<br/>/csc-436/lab-5"]:::ui
-        BG["PageBackground<br/>CrusadeFooter"]:::ui
+        BG["PageBackground"]:::ui
         WS["CrusadeWorkspace"]:::ui
         SB["Sidebar<br/>SidebarTabContent"]:::ui
         CS["CrusadeSheet<br/>UnitRow · UnitDetails<br/>Wargear · PersonalNotes"]:::ui
         AUM["AddUnitModal<br/>AddUnitForm"]:::ui
         SUM["SearchUnitModal<br/>AddFromListModal<br/>Fuse.js fuzzy search"]:::ui
-        TOM["AdvToggleOptModal"]:::ui
         SS["SyncStatus"]:::ui
 
             UF("useFetch · sheet-api.ts<br/>loading · error · retry"):::logic
             UCU("useCustomUnits"):::logic
             UUN("useUnitNotes"):::logic
-            UHS("useHideScope"):::logic
             UCS("useCloudSync<br/>merge · upload · retry"):::logic
-            UPI("useProfileIcon · useAccountSync<br/>useShrimpScrapbook"):::logic
+            UPI("useProfileIcon"):::logic
             CA("cloud-api.ts<br/>adds Bearer token"):::logic
             AU("useUser · supabase/client.ts<br/>onAuthStateChange · getSession"):::logic
 
-        LS[("localStorage<br/>crusade-custom-units-lab5<br/>crusade-notes-lab5:{unit id}<br/>crusade-lab5-sync<br/>crusade-lab5-sync-minimized<br/>crusade-lab5-hide-scope<br/>profile-icons<br/>shrimp-scrapbooks")]:::store
+        LS[("localStorage<br/>crusade-custom-units-lab5<br/>crusade-notes-lab5:{unit id}<br/>crusade-lab5-sync<br/>profile-icons")]:::store
         CK[("Cookies<br/>login session")]:::store
 
         Page --> BG
         Page --> WS
         WS --> SB
-        SB -.->|"add · search<br/>delete · options"| WS
+        SB -.->|"add · search · delete"| WS
         WS --> CS
         WS --> AUM
         WS --> SUM
-        WS --> TOM
         WS --> SS
         WS --> UCU
         CS --> UUN
-        CS --> UHS
-        TOM --> UHS
         SUM --> UF
         SS --> UCS
-        SS <--> LS
         NB --> AU
         NB --> UPI
         UCU <--> LS
         UUN <--> LS
-        UHS <--> LS
         UCS <--> LS
         UPI <--> LS
         UPI --> CA

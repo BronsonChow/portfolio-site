@@ -1,18 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDumpster } from "@fortawesome/free-solid-svg-icons";
-import CrusadeSheet from "@/components/crusade/lab-5/components/CrusadeSheet";
-import Sidebar from "@/components/crusade/lab-5/components/Sidebar";
-import AddUnitModal from "@/components/crusade/lab-5/components/AddUnitModal";
-import SearchUnitModal from "@/components/crusade/lab-5/components/SearchUnitModal";
-import AddFromListModal from "@/components/crusade/lab-5/components/AddFromListModal";
-import AdvToggleOptModal from "@/components/crusade/lab-5/components/AdvToggleOptModal";
-import SyncStatus from "@/components/crusade/lab-5/components/SyncStatus";
+import CrusadeSheet from "@/components/crusade/lab-5/CrusadeSheet";
+import Sidebar from "@/components/crusade/lab-5/Sidebar";
+import AddUnitModal from "@/components/crusade/lab-5/AddUnitModal";
+import SearchUnitModal from "@/components/crusade/lab-5/SearchUnitModal";
+import AddFromListModal from "@/components/crusade/lab-5/AddFromListModal";
+import SyncStatus from "@/components/crusade/lab-5/SyncStatus";
 import ConfirmDialog from "@/components/general/ConfirmDialog";
-import { sheet_unit_to_unit } from "@/components/crusade/lab-5/lib/data";
-import { styles } from "@/components/crusade/lab-5/lib/styles";
+import { sheet_unit_to_unit } from "@/components/crusade/lab-5/data";
+import { styles } from "@/components/crusade/lab-5/styles";
 import { useCustomUnits } from "@/components/crusade/lab-5/hooks/use-custom-units";
 
 const EMPTY_IDS: ReadonlySet<number> = new Set();
@@ -29,13 +28,8 @@ function toggled(ids: ReadonlySet<number>, id: number) {
 }
 
 export default function CrusadeWorkspace() {
-  const { custom_units, add_unit, add_units, remove_units, remove_all } = useCustomUnits();
-  const units = useMemo(
-    () => custom_units.toSorted((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })),
-    [custom_units],
-  );
+  const { custom_units: units, add_unit, add_units, remove_units, remove_all } = useCustomUnits();
   const [hidden_ids, set_hidden_ids] = useState<ReadonlySet<number>>(EMPTY_IDS);
-  const [toggle_options_open, set_toggle_options_open] = useState(false);
   const [adding_unit, set_adding_unit] = useState(false);
   const [searching_unit, set_searching_unit] = useState(false);
   const [adding_from_list, set_adding_from_list] = useState(false);
@@ -89,7 +83,6 @@ export default function CrusadeWorkspace() {
         hidden_ids={hidden_ids}
         on_toggle_unit={toggle_unit}
         on_toggle_all={toggle_all}
-        on_toggle_options={() => set_toggle_options_open(true)}
         on_add_unit={() => set_adding_unit(true)}
         on_add_from_list={() => set_adding_from_list(true)}
         on_search_unit={() => set_searching_unit(true)}
@@ -121,7 +114,6 @@ export default function CrusadeWorkspace() {
         )}
       </div>
       <SyncStatus />
-      <AdvToggleOptModal open={toggle_options_open} on_close={() => set_toggle_options_open(false)} />
       <AddUnitModal
         open={adding_unit}
         on_discard={() => set_adding_unit(false)}
@@ -133,8 +125,8 @@ export default function CrusadeWorkspace() {
       <SearchUnitModal
         open={searching_unit}
         on_close={() => set_searching_unit(false)}
-        on_submit={(unit, details, quantity) => {
-          add_units(Array.from({ length: quantity }, () => sheet_unit_to_unit(unit, details)));
+        on_submit={(unit, details) => {
+          add_unit(sheet_unit_to_unit(unit, details));
           set_searching_unit(false);
         }}
       />

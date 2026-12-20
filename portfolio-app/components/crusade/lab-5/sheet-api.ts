@@ -1,5 +1,9 @@
-import type { Composition, SheetAbilities, SheetUnit, SheetUnitDetails, Weapon } from "@/components/crusade/lab-5/lib/data";
-import { API_ORIGIN } from "@/lib/cloud-api";
+import type { Composition, SheetAbilities, SheetUnit, SheetUnitDetails, Weapon } from "@/components/crusade/lab-5/data";
+
+const API_URL = process.env.NEXT_PUBLIC_CRUSHEET_API_URL;
+if (!API_URL) throw new Error("NEXT_PUBLIC_CRUSHEET_API_URL is not set");
+
+export const API_ORIGIN = API_URL.replace(/\/+$/, "");
 
 export const API = `${API_ORIGIN}/api/sheets`;
 
@@ -23,9 +27,8 @@ export async function fetch_unit_details(unit: SheetUnit, signal: AbortSignal): 
     return response.json();
   };
 
-  const [wargear, wargear_options, { abilities, orders }, leader, composition, supply_limits, keywords, detachment_abilities] = await Promise.all([
+  const [wargear, { abilities, orders }, leader, composition, supply_limits, keywords, detachment_abilities] = await Promise.all([
     fetch_sheet<Weapon[]>("wargear"),
-    fetch_sheet<string[]>("wargear_options").catch(() => []),
     fetch_sheet<SheetAbilities>("abilities"),
     fetch_sheet<string[]>("leader"),
     fetch_sheet<string[]>("composition"),
@@ -33,5 +36,9 @@ export async function fetch_unit_details(unit: SheetUnit, signal: AbortSignal): 
     fetch_sheet<string[]>("keywords"),
     fetch_sheet<string[]>("detachment_abilities"),
   ]);
-  return { wargear, wargear_options, abilities, orders, leader, composition, supply_limits, keywords, detachment_abilities };
+  return { wargear, abilities, orders, leader, composition, supply_limits, keywords, detachment_abilities };
+}
+
+export function format_stats(unit: SheetUnit) {
+  return [unit.movement, unit.toughness, unit.save, unit.save_invul ?? "-", unit.wounds];
 }

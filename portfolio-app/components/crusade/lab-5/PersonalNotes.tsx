@@ -1,9 +1,9 @@
 "use client";
 
 import { useId } from "react";
-import type { Unit } from "@/components/crusade/lab-5/lib/data";
+import type { Unit } from "@/components/crusade/lab-5/data";
 import { useUnitNotes } from "@/components/crusade/lab-5/hooks/use-unit-notes";
-import { styles } from "@/components/crusade/lab-5/lib/styles";
+import { styles } from "@/components/crusade/lab-5/styles";
 
 export default function PersonalNotes({ unit }: { unit: Unit }) {
   const [notes, set_notes] = useUnitNotes(unit.id, unit.notes);
@@ -11,7 +11,7 @@ export default function PersonalNotes({ unit }: { unit: Unit }) {
 
   return (
     <>
-      <h4 className={`${styles.details_heading} ${styles.section_start}`}>
+      <h4 className={styles.details_heading}>
         <label htmlFor={notes_id}>Personal Notes</label>
       </h4>
       <div className={styles.notes_wrap}>

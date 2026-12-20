@@ -5,23 +5,19 @@ import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faAnglesLeft,
-  faArrowUpFromBracket,
   faCaretDown,
   faClipboardUser,
   faDumpsterFire,
   faMagnifyingGlassPlus,
   faMinus,
-  faPenToSquare,
   faPlus,
-  faSliders,
-  faTableColumns,
   faTrash,
   faUserGear,
   faUserPlus,
   faUsersGear,
 } from "@fortawesome/free-solid-svg-icons";
-import type { Unit } from "@/components/crusade/lab-5/lib/data";
-import SidebarTabContent, { type Tab } from "@/components/crusade/lab-5/components/SidebarTabContent";
+import type { Unit } from "@/components/crusade/lab-5/data";
+import SidebarTabContent, { type Tab } from "@/components/crusade/lab-5/SidebarTabContent";
 
 const styles = {
   aside: "noto-sidebar sticky top-sidebar-top flex h-sidebar-height shrink-0 flex-col overflow-hidden sidebar-border bg-sidebar/(--sidebar-opacity) text-sidebar-foreground transition-[width] duration-(--sidebar-duration) ease-in-out",
@@ -58,7 +54,6 @@ const styles = {
 
 const units_tab = { title: "Toggle Army", icon: faUserGear, enabled: true };
 const toggle_all = { title: "Toggle All", icon: faUsersGear };
-const army_options = { title: "Advanced Toggle Options", icon: faSliders, enabled: true };
 
 const add_tab = { title: "Add Units", icon: faPlus, enabled: true };
 const add_one = { title: "Add One Manually", icon: faUserPlus, enabled: true };
@@ -68,15 +63,6 @@ const add_search = { title: "Search And Add", icon: faMagnifyingGlassPlus, enabl
 const delete_tab = { title: "Delete Units", icon: faMinus, enabled: true };
 const delete_select = { title: "Select Units to Delete", icon: faTrash, enabled: true };
 const delete_all = { title: "Delete All Units", icon: faDumpsterFire };
-
-const tabs_after_add: (Tab & { enabled: boolean })[] = [
-  { title: "Edit Units", icon: faPenToSquare, enabled: false },
-];
-
-const tabs_after_delete: (Tab & { enabled: boolean })[] = [
-  { title: "Edit Layout", icon: faTableColumns, enabled: false },
-  { title: "Import/Export", icon: faArrowUpFromBracket, enabled: false },
-];
 
 type DropdownItem = {
   title: string;
@@ -92,7 +78,6 @@ type SidebarProps = {
   hidden_ids: ReadonlySet<number>;
   on_toggle_unit: (id: number) => void;
   on_toggle_all: () => void;
-  on_toggle_options: () => void;
   on_add_unit: () => void;
   on_add_from_list: () => void;
   on_search_unit: () => void;
@@ -106,7 +91,6 @@ export default function Sidebar({
   hidden_ids,
   on_toggle_unit,
   on_toggle_all,
-  on_toggle_options,
   on_add_unit,
   on_add_from_list,
   on_search_unit,
@@ -130,19 +114,6 @@ export default function Sidebar({
       set_open(!open);
     }
   };
-
-  const render_tab = (tab: Tab & { enabled: boolean }) => (
-    <li key={tab.title}>
-      <button
-        type="button"
-        className={styles.tab}
-        disabled={!tab.enabled}
-        title={expanded ? undefined : tab.title}
-      >
-        <SidebarTabContent {...tab} expanded={expanded} />
-      </button>
-    </li>
-  );
 
   const render_dropdown_tab = (
     tab: Tab & { enabled: boolean },
@@ -235,7 +206,6 @@ export default function Sidebar({
               on_click: on_toggle_all,
               tooltip: hidden_ids.size > 0 ? "Show all units" : "Hide all units",
             },
-            { ...army_options, on_click: on_toggle_options },
           ],
           units.map((unit, i) => {
             const hidden = hidden_ids.has(unit.id);
@@ -261,14 +231,10 @@ export default function Sidebar({
           { ...add_search, on_click: on_search_unit },
         ])}
 
-        {tabs_after_add.map(render_tab)}
-
         {render_dropdown_tab(delete_tab, delete_id, delete_open, set_delete_open, [
           { ...delete_select, active: delete_mode, on_click: on_toggle_delete_mode },
           { ...delete_all, enabled: units.length > 0, on_click: on_delete_all },
         ])}
-
-        {tabs_after_delete.map(render_tab)}
       </ul>
     </aside>
   );

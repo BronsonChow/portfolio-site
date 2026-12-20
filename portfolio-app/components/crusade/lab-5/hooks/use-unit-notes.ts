@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { mark_dirty } from "@/components/crusade/lab-5/lib/sync-state";
+import { mark_dirty } from "@/components/crusade/lab-5/sync-state";
 
 const KEY_PREFIX = "crusade-notes-lab5:";
 const listeners = new Set<() => void>();

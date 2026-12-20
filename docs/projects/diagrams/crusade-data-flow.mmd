@@ -1,0 +1,86 @@
+---
+config:
+  theme: base
+  themeCSS: "background-color: #FFFFFF;"
+  themeVariables:
+    fontFamily: "Segoe UI"
+    background: "#FFFFFF"
+    primaryColor: "#E0F2FE"
+    primaryBorderColor: "#0284C7"
+    primaryTextColor: "#0C4A6E"
+    lineColor: "#64748B"
+    edgeLabelBackground: "#FFFFFF"
+    clusterBkg: "#F8FAFC"
+    clusterBorder: "#94A3B8"
+    titleColor: "#334155"
+    actorBkg: "#E0F2FE"
+    actorBorder: "#0284C7"
+    actorTextColor: "#0C4A6E"
+    actorLineColor: "#94A3B8"
+    signalColor: "#64748B"
+    signalTextColor: "#64748B"
+    labelBoxBkgColor: "#FEF3C7"
+    labelBoxBorderColor: "#D97706"
+    labelTextColor: "#78350F"
+    loopTextColor: "#64748B"
+    noteBkgColor: "#FEF3C7"
+    noteBorderColor: "#D97706"
+    sequenceNumberColor: "#FFFFFF"
+  flowchart:
+    curve: basis
+    nodeSpacing: 40
+    rankSpacing: 50
+    wrappingWidth: 320
+  sequence:
+    mirrorActors: false
+---
+sequenceDiagram
+    autonumber
+    actor U as User
+    box rgba(148,163,184,0.12) Browser
+        participant UI as Crusade page
+        participant SYNC as useCloudSync
+        participant LS as localStorage
+    end
+    box rgba(148,163,184,0.12) Crusheet API
+        participant API as /api/user-data
+    end
+    box rgba(148,163,184,0.12) Supabase
+        participant AUTH as Supabase Auth
+        participant DB as user_data
+    end
+
+    U->>UI: Log in
+    UI->>AUTH: Email and password, or Google
+    AUTH-->>UI: Session with an access token
+    UI->>SYNC: useUser, signed in
+    SYNC->>API: GET crusade with Bearer token
+    API->>AUTH: getUser(token)
+    alt Token is valid
+        AUTH-->>API: User id
+        API->>DB: select as the user
+        DB-->>API: Only their row, by RLS
+        API-->>SYNC: Saved units and notes
+        SYNC->>LS: Use them, or merge with unsaved changes
+    else Token is invalid or expired
+        AUTH-->>API: Error
+        API-->>SYNC: 401
+        SYNC-->>U: Couldn't save to account, with a Retry button
+    end
+    U->>UI: Add a unit or write a note
+    UI->>LS: Save in the browser right away
+    UI->>SYNC: mark_dirty
+    SYNC->>SYNC: Wait 1.5 seconds
+    SYNC->>API: PUT units and notes with Bearer token
+    API->>AUTH: getUser(token)
+    AUTH-->>API: User id
+    API->>API: Check rate limit and body
+    alt Checks pass
+        API->>DB: upsert as the user
+        DB-->>API: updated_at
+        API-->>SYNC: 200
+        SYNC-->>U: Saved to account
+    else Any check fails
+        API-->>SYNC: 400, 413 or 429
+        SYNC-->>U: Couldn't save to account, with a Retry button
+    end

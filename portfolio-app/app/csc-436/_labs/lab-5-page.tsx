@@ -1,4 +1,4 @@
-import CrusadeWorkspace from "@/components/crusade/lab-5/components/CrusadeWorkspace";
+import CrusadeWorkspace from "@/components/crusade/lab-5/CrusadeWorkspace";
 import CrusadeFooter from "@/components/crusade/CrusadeFooter";
 import PageBackground from "@/components/general/PageBackground";
 

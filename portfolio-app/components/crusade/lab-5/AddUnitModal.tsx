@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import AddUnitForm from "@/components/crusade/lab-5/components/AddUnitForm";
+import AddUnitForm from "@/components/crusade/lab-5/AddUnitForm";
 import ConfirmDialog from "@/components/general/ConfirmDialog";
 import Modal from "@/components/general/Modal";
-import type { Unit } from "@/components/crusade/lab-5/lib/data";
+import type { Unit } from "@/components/crusade/lab-5/data";
 
 type AddUnitModalProps = {
   open: boolean;

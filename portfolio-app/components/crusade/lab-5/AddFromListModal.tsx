@@ -1,15 +1,14 @@
 "use client";
 
 import { useDeferredValue, useId, useMemo, useRef, useState, type SubmitEvent } from "react";
+import Fuse from "fuse.js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRotateRight, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import Modal from "@/components/general/Modal";
-import QuantityStepper, { to_quantity, type QuantityUpdate } from "@/components/crusade/lab-5/components/QuantityStepper";
-import { sheet_unit_to_unit, type SheetUnit, type SheetUnitDetails, type Unit } from "@/components/crusade/lab-5/lib/data";
-import { add_from_list_modal_styles, modal_styles, styles as sheet_styles } from "@/components/crusade/lab-5/lib/styles";
+import { sheet_unit_to_unit, type SheetUnit, type SheetUnitDetails, type Unit } from "@/components/crusade/lab-5/data";
+import { add_from_list_modal_styles, modal_styles, stat_columns, styles as sheet_styles } from "@/components/crusade/lab-5/styles";
 import { useFetch } from "@/components/crusade/lab-5/hooks/use-fetch";
-import { fetch_unit_details, units_url as get_units_url } from "@/components/crusade/lab-5/lib/sheet-api";
-import { create_unit_search } from "@/components/crusade/lab-5/lib/unit-search";
+import { fetch_unit_details, format_stats, units_url as get_units_url } from "@/components/crusade/lab-5/sheet-api";
 
 const styles = { ...modal_styles, ...add_from_list_modal_styles };
 
@@ -19,43 +18,17 @@ type Status = {
   retry?: "units" | "details";
 };
 
-type Entry = {
+type Match = {
   entry: string;
-  quantity: number;
-  part: number; // where it is in the split text
+  unit: SheetUnit | null;
+  fuzzy: boolean;
 };
 
-type Match = Entry & { unit: SheetUnit | null; fuzzy: boolean };
-
-// Commas inside brackets stay, e.g. "Captain (Adeptus Astartes, Blood Angels)".
-// The outer brackets keep the separators in the result, so the text can be joined back together.
-const separators = /(\n|,(?![^(\n]*\)))/;
-const entry_format = /^(\s*)(?:(\d+)\s*x\s*|x\s*(\d+)\s*)?(.*)$/i; // "3x Rhino" or "x3 Rhino"
-
-function read_entry(part_text: string) {
-  const [, space = "", before_x, after_x, entry = ""] = entry_format.exec(part_text) ?? [];
-  return { space, entry: entry.trim(), quantity: to_quantity(before_x ?? after_x ?? 1), x_first: after_x !== undefined };
-}
-
-function parse_entries(text: string): Entry[] {
+function parse_entries(text: string) {
   return text
-    .split(separators)
-    .map((part_text, part) => {
-      const { entry, quantity } = read_entry(part_text);
-      return { entry, quantity, part };
-    })
-    .filter(({ entry, part }) => entry && part % 2 === 0);
-}
-
-function update_entry_quantity(text: string, { entry, part }: Entry, update: QuantityUpdate) {
-  const parts = text.split(separators);
-  const current = read_entry(parts[part] ?? "");
-  // The text can change before its row does, so leave it alone if the entry moved or was deleted
-  if (current.entry !== entry) return text;
-  const quantity = update(current.quantity);
-  const amount = quantity === 1 ? "" : current.x_first ? `x${quantity} ` : `${quantity}x `;
-  parts[part] = `${current.space}${amount}${entry}`;
-  return parts.join("");
+    .split(/[\n,]/)
+    .map((entry) => entry.trim())
+    .filter(Boolean);
 }
 
 function plural(count: number, word: string) {
@@ -79,14 +52,29 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
   const add_request = useRef<AbortController | null>(null);
   const deferred_text = useDeferredValue(text);
 
-  const lookup = useMemo(() => units && create_unit_search(units), [units]);
-  const matches = useMemo<Match[]>(
-    () => (lookup ? parse_entries(deferred_text).map((entry) => ({ ...entry, ...lookup.match(entry.entry) })) : []),
-    [lookup, deferred_text],
-  );
+  const lookup = useMemo(() => {
+    if (!units) return null;
+    
+    const by_name = new Map<string, SheetUnit>();
+    for (const unit of units) {
+      const name = unit.name.toLowerCase();
+      if (!by_name.has(name)) by_name.set(name, unit);
+    }
+    return { by_name, fuse: new Fuse(units, { keys: ["name"], threshold: 0.3, ignoreLocation: true }) };
+  }, [units]);
 
-  const matched_units = matches.flatMap(({ unit, quantity }) => (unit ? Array<SheetUnit>(quantity).fill(unit) : []));
-  const unmatched_count = matches.filter((match) => !match.unit).length;
+  const matches = useMemo<Match[]>(() => {
+    if (!lookup) return [];
+    return parse_entries(deferred_text).map((entry) => {
+      const exact = lookup.by_name.get(entry.toLowerCase());
+      if (exact) return { entry, unit: exact, fuzzy: false };
+      const closest = lookup.fuse.search(entry, { limit: 1 })[0]?.item ?? null;
+      return { entry, unit: closest, fuzzy: closest !== null };
+    });
+  }, [lookup, deferred_text]);
+
+  const matched_units = matches.flatMap((match) => (match.unit ? [match.unit] : []));
+  const unmatched_count = matches.length - matched_units.length;
 
   const submit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -151,13 +139,13 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
       <form ref={form_ref} className={styles.form} onSubmit={submit}>
         <div className={styles.body}>
           <p id={hint_id} className={styles.hint}>
-            Enter one unit per line, or separate them with commas. The faction is optional.
+            Enter one unit per line, or separate them with commas.
           </p>
           <textarea
             name="units"
             aria-label="Unit names"
             aria-describedby={hint_id}
-            placeholder={"Custodian Guard\n3x Rhino (Grey Knights)"}
+            placeholder={"Custodian Guard\nCustodian Wardens"}
             autoComplete="off"
             spellCheck={false}
             autoFocus
@@ -192,27 +180,29 @@ export default function AddFromListModal({ open, on_close, on_submit }: AddFromL
             <ul className={styles.results} aria-label="Units to add">
               <li className={sheet_styles.header_row} aria-hidden>
                 <span className={`${sheet_styles.name} ${sheet_styles.name_title}`}>Name</span>
-                <span className={`${styles.faction} ${styles.faction_title} ${sheet_styles.name_title}`}>Faction</span>
+                {stat_columns.map((col) => (
+                  <abbr key={col.label} title={col.title} className={`${sheet_styles.stat} ${sheet_styles.abbr}`}>
+                    {col.label}
+                  </abbr>
+                ))}
               </li>
               {matches.map((match, i) => (
-                <li key={`${i}-${match.entry}`} className={`group/unit ${sheet_styles.row}`}>
+                <li key={`${i}-${match.entry}`} className={sheet_styles.row}>
                   {match.unit ? (
                     <>
-                      <div className={`${styles.unit_cell} ${sheet_styles.unit_name}`}>
-                        <span className={styles.unit_cell_name}>
-                          {match.unit.name}
-                          {match.fuzzy && <span className={styles.entry}>from &ldquo;{match.entry}&rdquo;</span>}
-                        </span>
-                        <QuantityStepper
-                          unit_name={match.unit.name}
-                          quantity={match.quantity}
-                          on_change={(update) => set_text((current) => update_entry_quantity(current, match, update))}
-                          show_on_touch
-                        />
-                      </div>
-                      <span className={`${styles.faction} ${styles.faction_name} ${sheet_styles.unit_name}`}>
-                        {match.unit.factions?.join(", ")}
+                      <span className={`${sheet_styles.name} ${sheet_styles.unit_name}`}>
+                        {match.unit.name}
+                        {match.fuzzy && <span className={styles.entry}>from &ldquo;{match.entry}&rdquo;</span>}
                       </span>
+                      {format_stats(match.unit).map((value, j) => (
+                        <span
+                          key={stat_columns[j].label}
+                          className={`${sheet_styles.stat} ${sheet_styles.stat_cell} ${sheet_styles.stat_value}`}
+                        >
+                          <span className={styles.sr_only}>{stat_columns[j].title} </span>
+                          {value}
+                        </span>
+                      ))}
                     </>
                   ) : (
                     <span className={`${sheet_styles.name} ${styles.unmatched}`}>

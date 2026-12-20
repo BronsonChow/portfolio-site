@@ -1,4 +1,4 @@
-import { delete_button, delete_button_icon, text_field, text_field_box } from "@/components/general/styles";
+import { text_field } from "@/components/general/styles";
 
 export const styles = {
   workspace_main: "flex min-w-0 flex-1 flex-col",
@@ -37,8 +37,8 @@ export const styles = {
   row_selectable: "cursor-pointer",
   row_selected: "bg-delete/(--delete-selected-opacity)",
   delete_bar: "pointer-events-none sticky bottom-delete-bar-bottom mt-auto mb-delete-bar-bottom flex justify-center",
-  delete_button,
-  delete_button_icon,
+  delete_button: "pointer-events-auto inline-flex items-center gap-delete-button-gap rounded-icon-button bg-delete px-delete-button-x py-delete-button-y font-delete-button text-delete-button text-delete-foreground noto-delete-button shadow-lg transition-colors enabled:hover:bg-delete-hover enabled:hover:text-delete-hover-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
+  delete_button_icon: "size-delete-button-icon",
 
   details: "grid",
   details_open: "details-panel-open",
@@ -46,15 +46,6 @@ export const styles = {
   details_inner: "noto-details min-h-0 overflow-hidden bg-details-background text-details-foreground",
   details_text: "p-details-padding font-details text-details noto-details-text",
   section_divider: "border-cell-t",
-  section: "group/section relative not-first:border-cell-t",
-  section_start: "transition-[padding] group-hover/section:pl-section-indent group-has-[>button:focus-visible]/section:pl-section-indent [@media(hover:none)]:pl-section-indent",
-  hide_button: "absolute top-0 left-0 box-content flex h-[1lh] items-center p-details-padding text-details-heading-foreground opacity-0 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [@media(hover:none)]:opacity-50",
-  section_hide: "text-details-heading group-hover/section:opacity-50",
-  weapon_hide: "group-hover/weapon:opacity-50",
-  hide_icon: "size-section-hide-icon",
-  hidden_toggle: "mb-details-padding flex w-full items-center gap-details-padding text-left focus-visible:outline-2 focus-visible:outline-ring",
-  unhide_buttons: "flex flex-wrap gap-1.5 px-details-padding pb-details-padding font-details text-details noto-details-text",
-  unhide_button: "inline-flex items-center gap-1.5 rounded-icon-button bg-icon-button px-2 py-details-padding text-icon-button-foreground transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring",
   details_heading: "px-details-padding pt-details-padding font-details-heading text-details-heading text-details-heading-foreground noto-details-heading",
   details_list: "list-disc px-details-padding pb-details-padding pl-8 font-details text-details noto-details-text",
   details_body: "px-details-padding pb-details-padding font-details text-details noto-details-text",
@@ -64,35 +55,25 @@ export const styles = {
   ability_label: "noto-details-label text-ability-label-foreground",
   split: "grid grid-cols-2",
   split_right: "border-cell-l",
-  notes_wrap: "px-details-padding pt-notes-top pb-details-padding",
+  notes_wrap: "px-details-padding pb-details-padding",
   notes_box: "block min-h-notes-box w-full resize-y rounded-notes border-notes bg-notes-background p-cell-padding font-notes text-notes text-notes-foreground noto-notes focus-visible:outline-2 focus-visible:outline-ring",
 
   table_wrap: "overflow-x-auto",
-  table: "w-full min-w-[calc(var(--spacing-weapon-table-min)+var(--spacing-weapon-name-shift))] table-fixed border-collapse",
+  table: "w-full min-w-weapon-table-min table-fixed border-collapse",
   th: "bg-weapon-header-row-background text-weapon-header-row-foreground p-cell-padding text-center font-weapon-header text-weapon-header noto-weapon-header",
   th_name: "bg-weapon-header-row-background text-weapon-title-foreground p-cell-padding text-left font-weapon-title text-weapon-title noto-weapon-title",
   td: "border-cell-t border-cell-l p-cell-padding text-center font-weapon-stat text-weapon-stat noto-weapon-stat",
-  weapon: "group/weapon",
-  td_name: "relative border-cell-t p-cell-padding text-left font-weapon-name text-weapon-name noto-weapon-name",
-  weapon_name: "mr-weapon-name-shift block transition-transform group-hover/weapon:translate-x-weapon-name-shift group-has-[button:focus-visible]/weapon:translate-x-weapon-name-shift [@media(hover:none)]:translate-x-weapon-name-shift",
+  td_name: "border-cell-t p-cell-padding text-left font-weapon-name text-weapon-name noto-weapon-name",
   weapon_abilities: "font-weapon-abilities text-weapon-abilities noto-weapon-abilities text-details-muted-foreground",
 };
 
+// The dialog shell (frame, size, title bar, close button) lives in components/general/Modal.tsx.
 const modal_form = "flex min-h-0 flex-1 flex-col";
 
 export const modal_styles = {
   body: "min-h-0 flex-1 overflow-y-auto p-modal-padding",
   footer: "flex shrink-0 justify-end border-modal-footer p-modal-padding",
   submit: "rounded-icon-button bg-icon-button px-modal-submit-x py-modal-submit-y font-modal text-modal-submit text-icon-button-foreground noto-modal-submit transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring",
-};
-
-export const adv_toggle_opt_modal_styles = {
-  list: "flex flex-col gap-modal-padding",
-  option: "flex flex-wrap items-center justify-between gap-modal-padding",
-  title: "font-modal text-modal-submit noto-modal-submit",
-  switch: "relative grid auto-cols-fr grid-flow-col overflow-hidden rounded-icon-button bg-accent",
-  slider: "absolute inset-y-0 left-0 rounded-icon-button bg-icon-button transition-transform duration-(--toggle-duration) ease-in-out motion-reduce:transition-none",
-  choice: "relative rounded-icon-button px-modal-submit-x py-modal-submit-y font-modal text-modal-submit text-accent-foreground noto-modal-submit transition-colors duration-(--toggle-duration) aria-pressed:text-icon-button-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
 };
 
 export const add_unit_modal_styles = {
@@ -111,23 +92,7 @@ export const search_unit_modal_styles = {
   status_icon: "shrink-0",
   retry_button: `${modal_styles.submit} inline-flex items-center gap-cell-padding`,
   results: "mt-modal-padding border-sheet bg-navbar",
-  unit_cell: "flex min-w-0 grow basis-name-column flex-col sm:flex-row",
-  unit_cell_name: "min-w-0 flex-1 p-cell-padding [overflow-wrap:anywhere]",
-  faction: "min-w-0 basis-faction-column p-cell-padding [overflow-wrap:anywhere]",
-  faction_title: "pl-[calc(var(--spacing-cell-padding)+var(--cell-border-width))]",
-  faction_name: "border-cell-l text-muted-foreground",
-  result: "cursor-pointer transition-colors hover:bg-accent has-checked:bg-accent has-checked:text-accent-foreground has-[[type=radio]:focus-visible]:outline-2 has-[[type=radio]:focus-visible]:-outline-offset-2 has-[[type=radio]:focus-visible]:outline-ring",
-  result_label: "cursor-pointer",
-};
-
-export const quantity_styles = {
-  stepper: "shrink-0 gap-quantity-gap self-end p-cell-padding sm:self-start",
-  shown: "flex",
-  on_hover: "hidden group-focus-within/unit:flex group-hover/unit:flex group-has-checked/unit:flex sm:invisible sm:flex sm:group-focus-within/unit:visible sm:group-hover/unit:visible sm:group-has-checked/unit:visible",
-  on_touch: "[@media(hover:none)]:visible [@media(hover:none)]:flex",
-  button: "flex size-quantity-button shrink-0 cursor-pointer items-center justify-center rounded-icon-button bg-icon-button text-icon-button-foreground transition-colors enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
-  icon: "size-quantity-icon",
-  input: `${text_field_box} h-quantity-button w-quantity-input text-center`,
+  result: "cursor-pointer transition-colors hover:bg-accent has-checked:bg-accent has-checked:text-accent-foreground has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ring",
 };
 
 export const add_from_list_modal_styles = {
