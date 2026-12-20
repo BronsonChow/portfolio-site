@@ -3,6 +3,7 @@ import { Noto_Sans, Cormorant_Garamond } from "next/font/google";
 import "./styles/globals.css";
 import { ThemeProvider } from "next-themes";
 import Navbar from "@/components/general/Navbar";
+import AnnouncementBanner from "@/components/general/AnnouncementBanner";
 
 const noto_sans = Noto_Sans({
   variable: "--font-noto-sans",
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <Navbar />
+          <AnnouncementBanner />
           {children}
         </ThemeProvider>
       </body>

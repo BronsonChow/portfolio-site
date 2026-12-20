@@ -9,6 +9,7 @@
   --spacing-nav-gap: 0;
   --spacing-brand-padding-x: 1rem;
   --spacing-brand-logo: 2rem;
+  --spacing-navbar-bottom: calc(var(--spacing-navbar-height) + var(--navbar-border-width));
 
   /* navbar buttons */
   --spacing-nav-button-inset: 0.2rem;
@@ -77,7 +78,7 @@
   --spacing-weapon-d-column: 3.2rem;
 
   /* sidebar */
-  --spacing-sidebar-top: calc(var(--spacing-navbar-height) + var(--navbar-border-width));
+  --spacing-sidebar-top: calc(var(--spacing-navbar-bottom) + var(--announcement-height, 0px));
   --spacing-sidebar-height: calc(100dvh - var(--spacing-sidebar-top));
   --spacing-sidebar-width: 20rem;
   --spacing-sidebar-padding: 0.4rem;
@@ -167,10 +168,24 @@
   --spacing-sync-status-x: var(--spacing-menu-item-padding);
   --spacing-sync-status-y: var(--spacing-cell-padding);
   --spacing-sync-status-gap: var(--spacing-cell-padding);
+
+  /* announcement banner (sticks under the navbar) */
+  --spacing-announcement-edge-x: 0.2rem;
+  --spacing-announcement-text-x: 0.4rem;
+  --spacing-announcement-text-y: 0.2rem;
+  --spacing-announcement-stripe-size: 2.4rem;
+  --animate-announcement-stripes: announcement-stripes var(--announcement-duration) linear infinite;
+
+  @keyframes announcement-stripes {
+    to {
+      transform: translateX(var(--spacing-announcement-stripe-size));
+    }
+  }
 }
 
 :root {
   --sheet-expand-duration: 100ms;
   --sidebar-duration: 200ms;
+  --announcement-duration: 1s;
   --toggle-duration: 200ms;
 }

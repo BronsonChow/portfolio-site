@@ -10,6 +10,11 @@
   /* cloud sync status pill (lab 5) */
   --text-sync-status: var(--text-menu-description);
 
+  /* announcement banner */
+  --text-announcement: 1.2rem;
+  --text-announcement--line-height: 1;
+  --font-announcement: var(--font-noto);
+
   /* page titles */
   --text-title: 2.4rem;
   --text-subtitle: 1.4rem;
@@ -165,6 +170,8 @@
   --noto-width-sync-status: var(--noto-width);
   --noto-weight-sync-status-link: var(--noto-weight-menu-link);
   --noto-width-sync-status-link: var(--noto-width-menu-link);
+  --noto-weight-announcement: 600;
+  --noto-width-announcement: var(--noto-width);
 
   /* crusade sheet hero */
   --noto-weight-hero-title: 400;
@@ -258,6 +265,10 @@
 @utility noto-sync-status-link {
   font-weight: var(--noto-weight-sync-status-link);
   font-stretch: var(--noto-width-sync-status-link);
+}
+@utility noto-announcement {
+  font-weight: var(--noto-weight-announcement);
+  font-stretch: var(--noto-width-announcement);
 }
 @utility noto-hero-title {
   font-weight: var(--noto-weight-hero-title);
