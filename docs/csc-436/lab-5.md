@@ -28,7 +28,7 @@ The policies are in [schema.sql](../../crusheet-api/db/schema.sql) for `units` a
 
 ## System Architecture Diagram
 
-(Last Edit: v0.5.30.3)
+(Last Edit: v0.5.30.4)
 
 ![Lab 5 system architecture diagram](../../portfolio-app/public/csc-436/diagrams/lab-5-architecture.png)
 
