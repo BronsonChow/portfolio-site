@@ -1,6 +1,7 @@
 "use client";
 
 import Modal from "@/components/general/Modal";
+import { apply_army_hidden } from "@/components/crusade/lab-5/hooks/use-custom-units";
 import { useHideScope, type HideScope } from "@/components/crusade/lab-5/hooks/use-hide-scope";
 import { modal_styles, toggle_options_modal_styles as styles } from "@/components/crusade/lab-5/lib/styles";
 
@@ -17,6 +18,11 @@ type ToggleOptionsModalProps = {
 export default function ToggleOptionsModal({ open, on_close }: ToggleOptionsModalProps) {
   const [hide_scope, set_hide_scope] = useHideScope();
 
+  const change_hide_scope = (scope: HideScope) => {
+    set_hide_scope(scope);
+    if (scope === "army") apply_army_hidden();
+  };
+
   return (
     <Modal open={open} title="Advanced Toggle Options" size="form" on_request_close={on_close} on_closed={on_close}>
       <ul className={`${modal_styles.body} ${styles.list}`}>
@@ -24,7 +30,7 @@ export default function ToggleOptionsModal({ open, on_close }: ToggleOptionsModa
           title="Unit Details - Apply hide to all units"
           choices={hide_scopes}
           value={hide_scope}
-          on_change={set_hide_scope}
+          on_change={change_hide_scope}
         />
       </ul>
     </Modal>

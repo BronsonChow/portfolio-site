@@ -9,6 +9,8 @@ const store = create_local_store<HideScope>("crusade-lab5-hide-scope", "individu
   data === "army" ? "army" : "individual",
 );
 
+export const read_hide_scope = store.read;
+
 export function useHideScope() {
   const scope = useSyncExternalStore(store.subscribe, store.read, () => "individual" as const);
   return [scope, store.write] as const;

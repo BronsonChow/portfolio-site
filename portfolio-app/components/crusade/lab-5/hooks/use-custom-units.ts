@@ -3,6 +3,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import type { Unit } from "@/components/crusade/lab-5/lib/data";
 import { create_local_store } from "@/lib/local-store";
+import { read_hide_scope } from "@/components/crusade/lab-5/hooks/use-hide-scope";
 import { delete_unit_notes } from "@/components/crusade/lab-5/hooks/use-unit-notes";
 import { mark_dirty } from "@/components/crusade/lab-5/lib/sync-state";
 
@@ -32,6 +33,10 @@ export function parse_units(data: unknown): Unit[] {
 
 const store = create_local_store<Unit[]>("crusade-custom-units-lab5", EMPTY, parse_units);
 
+const army_hidden_store = create_local_store<string[]>("crusade-lab5-army-hidden-sections", [], (data) =>
+  Array.isArray(data) ? data.filter((key) => typeof key === "string") : [],
+);
+
 export const read_units = store.read;
 export const replace_units = store.write;
 
@@ -40,13 +45,32 @@ function next_id(units: Unit[]) {
   return Math.max(Date.now(), highest + 1);
 }
 
+function with_section(sections: string[], section: string, hidden: boolean) {
+  const others = sections.filter((key) => key !== section);
+  return hidden ? [...others, section] : others;
+}
+
 export function set_section_hidden(section: string, hidden: boolean, unit_id?: number) {
+  if (unit_id === undefined) army_hidden_store.write(with_section(army_hidden_store.read(), section, hidden));
   store.write(
-    store.read().map((unit) => {
-      if (unit_id !== undefined && unit.id !== unit_id) return unit;
-      const others = (unit.hidden_sections ?? []).filter((key) => key !== section);
-      return { ...unit, hidden_sections: hidden ? [...others, section] : others };
-    }),
+    store.read().map((unit) =>
+      unit_id === undefined || unit.id === unit_id
+        ? { ...unit, hidden_sections: with_section(unit.hidden_sections ?? [], section, hidden) }
+        : unit,
+    ),
+  );
+  mark_dirty();
+}
+
+export function apply_army_hidden() {
+  const army_hidden = army_hidden_store.read();
+  const units = store.read();
+  if (units.every((unit) => army_hidden.every((key) => unit.hidden_sections?.includes(key)))) return;
+  store.write(
+    units.map((unit) => ({
+      ...unit,
+      hidden_sections: [...new Set([...(unit.hidden_sections ?? []), ...army_hidden])],
+    })),
   );
   mark_dirty();
 }
@@ -57,7 +81,8 @@ export function useCustomUnits() {
   const add_units = useCallback((new_units: Omit<Unit, "id">[]) => {
     const units = store.read();
     const first_id = next_id(units);
-    const created: Unit[] = new_units.map((unit, i) => ({ ...unit, id: first_id + i }));
+    const hidden_sections = read_hide_scope() === "army" ? army_hidden_store.read() : [];
+    const created: Unit[] = new_units.map((unit, i) => ({ ...unit, id: first_id + i, hidden_sections }));
     store.write([...units, ...created]);
     mark_dirty();
     return created;
