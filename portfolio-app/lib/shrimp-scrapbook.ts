@@ -1,7 +1,7 @@
 // Each user's saved shrimp, kept in localStorage and synced to their account.
 
 import { useSyncExternalStore } from "react";
-import { fetch_user_data, save_user_data } from "@/components/crusade/lab-5/lib/cloud-api";
+import { fetch_user_data, save_user_data } from "@/lib/cloud-api";
 import { create_local_store } from "@/lib/local-store";
 import { parse_shrimp, shrimp_data, type Shrimp } from "@/lib/shrimp-colors";
 import { useAccountSync } from "@/lib/use-account-sync";

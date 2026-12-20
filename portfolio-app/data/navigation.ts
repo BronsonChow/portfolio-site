@@ -14,6 +14,13 @@ export const site_projects: NavItem[] = [
     icon: "",
     disabled: true,
   },
+  {
+    title: "WH40k Crusade Sheet",
+    href: "/projects/crusade",
+    description: "Slightly Better Than Spreadsheets",
+    icon: "",
+    disabled: false,
+  },
 ];
 
 export const ext_projects: NavItem[] = [

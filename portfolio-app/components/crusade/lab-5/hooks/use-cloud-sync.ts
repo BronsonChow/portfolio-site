@@ -5,7 +5,7 @@ import type { Unit } from "@/components/crusade/lab-5/lib/data";
 import { parse_units, read_units, replace_units } from "@/components/crusade/lab-5/hooks/use-custom-units";
 import { read_all_notes, replace_all_notes } from "@/components/crusade/lab-5/hooks/use-unit-notes";
 import { on_local_change, read_meta, write_meta } from "@/components/crusade/lab-5/lib/sync-state";
-import { fetch_user_data, save_user_data, type SavedData } from "@/components/crusade/lab-5/lib/cloud-api";
+import { fetch_user_data, save_user_data, type SavedData } from "@/lib/cloud-api";
 import { useUser } from "@/lib/supabase/use-user";
 
 const DATA_KEY = "crusade-lab5";

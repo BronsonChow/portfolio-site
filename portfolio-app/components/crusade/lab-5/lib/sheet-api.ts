@@ -1,9 +1,5 @@
 import type { Composition, SheetAbilities, SheetUnit, SheetUnitDetails, Weapon } from "@/components/crusade/lab-5/lib/data";
-
-const API_URL = process.env.NEXT_PUBLIC_CRUSHEET_API_URL;
-if (!API_URL) throw new Error("NEXT_PUBLIC_CRUSHEET_API_URL is not set");
-
-export const API_ORIGIN = API_URL.replace(/\/+$/, "");
+import { API_ORIGIN } from "@/lib/cloud-api";
 
 export const API = `${API_ORIGIN}/api/sheets`;
 

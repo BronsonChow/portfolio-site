@@ -1,7 +1,11 @@
 // Saves and loads the signed-in user's data through crusheet-api's /api/user-data.
 
-import { API_ORIGIN } from "@/components/crusade/lab-5/lib/sheet-api";
 import { create_browser_supabase } from "@/lib/supabase/client";
+
+const API_URL = process.env.NEXT_PUBLIC_CRUSHEET_API_URL;
+if (!API_URL) throw new Error("NEXT_PUBLIC_CRUSHEET_API_URL is not set");
+
+export const API_ORIGIN = API_URL.replace(/\/+$/, "");
 
 const API = `${API_ORIGIN}/api/user-data`;
 
