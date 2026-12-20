@@ -3,7 +3,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { mark_dirty } from "@/components/crusade/sheet/lib/sync-state";
 
-const KEY_PREFIX = "crusade-notes-lab5:";
+const KEY_PREFIX = "crusade-notes:";
 const listeners = new Set<() => void>();
 const memory = new Map<string, string>();
 

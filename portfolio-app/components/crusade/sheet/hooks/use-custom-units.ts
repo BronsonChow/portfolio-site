@@ -31,9 +31,9 @@ export function parse_units(data: unknown): Unit[] {
   return Array.isArray(data) ? number_duplicates(data as Unit[]) : EMPTY;
 }
 
-const store = create_local_store<Unit[]>("crusade-custom-units-lab5", EMPTY, parse_units);
+const store = create_local_store<Unit[]>("crusade-custom-units", EMPTY, parse_units);
 
-const army_hidden_store = create_local_store<string[]>("crusade-lab5-army-hidden-sections", [], (data) =>
+const army_hidden_store = create_local_store<string[]>("crusade-army-hidden-sections", [], (data) =>
   Array.isArray(data) ? data.filter((key) => typeof key === "string") : [],
 );
 

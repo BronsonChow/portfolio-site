@@ -22,7 +22,7 @@ const messages: Record<Exclude<CloudSyncStatus, "loading">, { icon: IconDefiniti
   error: { icon: faTriangleExclamation, text: "Couldn't save to account." },
 };
 
-const minimized_store = create_local_store("crusade-lab5-sync-minimized", false, (data) => data === true);
+const minimized_store = create_local_store("crusade-sync-minimized", false, (data) => data === true);
 
 export default function SyncStatus() {
   const { status, retry } = useCloudSync();

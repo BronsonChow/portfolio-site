@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import type { Unit } from "@/components/crusade/sheet/lib/data";
 import { parse_units, read_units, replace_units } from "@/components/crusade/sheet/hooks/use-custom-units";
 import { read_all_notes, replace_all_notes } from "@/components/crusade/sheet/hooks/use-unit-notes";
+import { LAB5_DATA_KEY } from "@/components/crusade/sheet/lib/copy-lab5-data";
 import { on_local_change, read_meta, write_meta } from "@/components/crusade/sheet/lib/sync-state";
 import { fetch_user_data, save_user_data, type SavedData } from "@/lib/cloud-api";
 import { useUser } from "@/lib/supabase/use-user";
 
-const DATA_KEY = "crusade-lab5";
+const DATA_KEY = "crusade";
 const UPLOAD_DELAY_MS = 1500;
 
 type Snapshot = { units: Unit[]; notes: Record<string, string> };
@@ -85,8 +86,13 @@ export function useCloudSync() {
 
     const first_sync = async () => {
       let row: SavedData | null;
+      let from_lab5 = false;
       try {
         row = await fetch_user_data(DATA_KEY);
+        if (!row) {
+          row = await fetch_user_data(LAB5_DATA_KEY);
+          from_lab5 = row !== null;
+        }
       } catch {
         if (!cancelled) set_status("error");
         return;
@@ -100,11 +106,15 @@ export function useCloudSync() {
       const version = row?.updated_at ?? null;
       ready = true;
 
+      const finish = () => {
+        if (from_lab5) return upload();
+        set_status("saved");
+      };
+
       if (meta.owner !== null && meta.owner !== user_id) {
         apply_snapshot(remote ?? { units: [], notes: {} });
         write_meta({ owner: user_id, version, dirty: false });
-        set_status("saved");
-        return;
+        return finish();
       }
 
       const dirty = meta.dirty || (meta.owner === null && has_data(local));
@@ -119,8 +129,7 @@ export function useCloudSync() {
       if (!dirty) {
         if (version !== meta.version) apply_snapshot(remote);
         write_meta({ owner: user_id, version, dirty: false });
-        set_status("saved");
-        return;
+        return finish();
       }
 
       if (meta.owner === user_id && version === meta.version) return upload();

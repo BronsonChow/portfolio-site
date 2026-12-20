@@ -5,7 +5,7 @@ import { create_local_store } from "@/lib/local-store";
 
 export type HideScope = "individual" | "army";
 
-const store = create_local_store<HideScope>("crusade-lab5-hide-scope", "individual", (data) =>
+const store = create_local_store<HideScope>("crusade-hide-scope", "individual", (data) =>
   data === "army" ? "army" : "individual",
 );
 

@@ -499,23 +499,23 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 
   ### One saved document per user per key
 
-  Lab 5 keeps each signed-in user's units and notes here. The owner always comes from the token, so you can only ever read or replace your own.
+  The crusade sheet and Lab 5 each keep a signed-in user's units and notes here. The owner always comes from the token, so you can only ever read or replace your own.
   The API queries `user_data` as you (the publishable key plus your token), so Supabase's row level security enforces this too.
-  The keys are `crusade-lab5` (below), `profile-icon` (the navbar shrimp) and `shrimp-scrapbook` (the saved shrimp).
+  The keys are `crusade` (below), `crusade-lab5` (Lab 5's own copy, with the same body), `profile-icon` (the navbar shrimp) and `shrimp-scrapbook` (the saved shrimp).
 
   ### Load
 
   **PowerShell :**
   ```powershell
-  Invoke-RestMethod -Uri "$API/api/user-data/crusade-lab5" -Headers $AUTH
+  Invoke-RestMethod -Uri "$API/api/user-data/crusade" -Headers $AUTH
   ```
 
   **Git Bash :**
   ```sh
-  curl -i "$API/api/user-data/crusade-lab5" -H "Authorization: Bearer $TOKEN"
+  curl -i "$API/api/user-data/crusade" -H "Authorization: Bearer $TOKEN"
   ```
 
-  - **Path :** `GET /api/user-data/crusade-lab5`
+  - **Path :** `GET /api/user-data/crusade`
   - **Body :** none
   - **Response :** `200 OK`, the saved document and when it was saved, or `null` when nothing is saved yet
   ```json
@@ -536,19 +536,19 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
     notes = @{ "1765700000000" = "Took 3 wounds" }
   }
 
-  Invoke-RestMethod -Method Put -Uri "$API/api/user-data/crusade-lab5" -Headers $AUTH `
+  Invoke-RestMethod -Method Put -Uri "$API/api/user-data/crusade" -Headers $AUTH `
     -ContentType "application/json" -Body ($snapshot | ConvertTo-Json -Depth 10)
   ```
 
   **Git Bash :**
   ```sh
-  curl -i -X PUT "$API/api/user-data/crusade-lab5" \
+  curl -i -X PUT "$API/api/user-data/crusade" \
     -H "Authorization: Bearer $TOKEN" \
     -H "Content-Type: application/json" \
     -d '{ "units": [{ "id": 1765700000000, "name": "Boyz" }], "notes": { "1765700000000": "Took 3 wounds" } }'
   ```
 
-  - **Path :** `PUT /api/user-data/crusade-lab5`
+  - **Path :** `PUT /api/user-data/crusade`
   - **Body :** `{ "units": [...], "notes": { "<unit id>": "text" } }`, nothing else
   - **Response :** `200 OK`, the new save time. The database sets it, so it works as a version number
   ```json
@@ -681,9 +681,9 @@ curl -i -X PATCH "$API/api/units/$ID/abilities/0" \
 | 200 | `[]` from every `/api/sheets/...` path | The `sheet_*` tables are empty. Run `npm run sync:sheets`. |
 | 429 | `Too many requests. Try again in ... seconds.` | Over a rate limit. Wait the seconds given. See [Limits](#limits). |
 | 403 | `You can have at most 500 units...` | Delete one of your units before adding another. |
-| 404 | `No saved data called "..."` | The saved-data keys are `crusade-lab5`, `profile-icon` and `shrimp-scrapbook`. |
+| 404 | `No saved data called "..."` | The saved-data keys are `crusade`, `crusade-lab5`, `profile-icon` and `shrimp-scrapbook`. |
 | 400 | `units[0].name is required`, `notes key "..." must be a unit id`, `count must be...`, `locked...`, `shrimp...` | The saved-data body failed a check. The message names the spot. |
-| 400 | `Unknown field(s): ...` | A saved-data body can only have `units` and `notes` for `crusade-lab5`, `locked` and `count` for `profile-icon`, or `shrimp` for `shrimp-scrapbook`. |
+| 400 | `Unknown field(s): ...` | A saved-data body can only have `units` and `notes` for `crusade` and `crusade-lab5`, `locked` and `count` for `profile-icon`, or `shrimp` for `shrimp-scrapbook`. |
 | 413 | `The request body is too big...` / `Too much data to save...` | Over the size limit in [Limits](#limits). |
 
 **Seeing error bodies in PowerShell 5.1:** `Invoke-RestMethod` throws on 4xx/5xx and hides the JSON. Either use `curl.exe -i ...`, or catch the error:

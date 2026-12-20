@@ -311,7 +311,7 @@ export function mergeAbilityEntry(entry, changes, i) {
 // GET/PUT /api/user-data/:key
 // One saved document per user per key. Only the keys below are accepted.
 
-export const DATA_KEYS = ["crusade-lab5", "profile-icon", "shrimp-scrapbook"];
+export const DATA_KEYS = ["crusade", "crusade-lab5", "profile-icon", "shrimp-scrapbook"];
 export const MAX_SAVED_UNITS = 500;
 export const MAX_NOTE_LENGTH = 5000;
 
@@ -437,6 +437,7 @@ export function validateScrapbook(req, res, next) {
 }
 
 const DATA_CHECKS = {
+  crusade: validateSnapshot,
   "crusade-lab5": validateSnapshot,
   "profile-icon": validateProfileIcon,
   "shrimp-scrapbook": validateScrapbook,

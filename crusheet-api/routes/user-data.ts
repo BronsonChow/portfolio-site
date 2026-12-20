@@ -9,12 +9,12 @@ import { getUserData, saveUserData } from "../services/user-data.js";
 
 const router = Router();
 
-// GET /api/user-data/crusade-lab5 -> { data, updated_at }, or null when nothing is saved yet
+// GET /api/user-data/crusade -> { data, updated_at }, or null when nothing is saved yet
 router.get("/:key", requireAuth, checkDataKey, async (req, res) => {
   res.json(await getUserData(req.token!, req.user!.id, req.dataKey!));
 });
 
-// PUT /api/user-data/crusade-lab5   { units: [...], notes: {...} } -> { updated_at }
+// PUT /api/user-data/crusade   { units: [...], notes: {...} } -> { updated_at }   (crusade-lab5 is the same)
 // PUT /api/user-data/profile-icon   { locked: {...} or null, count: 12 } -> { updated_at }
 // PUT /api/user-data/shrimp-scrapbook   { shrimp: [...] } -> { updated_at }
 router.put("/:key", requireAuth, limitWrites, checkDataKey, validateSavedData, async (req, res) => {

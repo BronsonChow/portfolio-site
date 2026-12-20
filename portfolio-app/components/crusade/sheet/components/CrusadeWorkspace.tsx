@@ -11,6 +11,7 @@ import AddFromListModal from "@/components/crusade/sheet/components/AddFromListM
 import AdvToggleOptModal from "@/components/crusade/sheet/components/AdvToggleOptModal";
 import SyncStatus from "@/components/crusade/sheet/components/SyncStatus";
 import ConfirmDialog from "@/components/general/ConfirmDialog";
+import { copy_lab5_data } from "@/components/crusade/sheet/lib/copy-lab5-data";
 import { sheet_unit_to_unit } from "@/components/crusade/sheet/lib/data";
 import { styles } from "@/components/crusade/sheet/lib/styles";
 import { useCustomUnits } from "@/components/crusade/sheet/hooks/use-custom-units";
@@ -29,6 +30,7 @@ function toggled(ids: ReadonlySet<number>, id: number) {
 }
 
 export default function CrusadeWorkspace() {
+  useState(copy_lab5_data);
   const { custom_units, add_unit, add_units, remove_units, remove_all } = useCustomUnits();
   const units = useMemo(
     () => custom_units.toSorted((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })),

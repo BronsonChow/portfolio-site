@@ -1,6 +1,6 @@
-// Bookkeeping for syncing lab 5's localStorage data with the user's account.
+// Bookkeeping for syncing the sheet's localStorage data with the user's account.
 
-const META_KEY = "crusade-lab5-sync";
+const META_KEY = "crusade-sync";
 
 export type SyncMeta = {
   owner: string | null;
