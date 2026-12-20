@@ -1,4 +1,7 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import type { Unit, Weapon } from "@/components/crusade/lab-5/lib/data";
+import SectionToggle from "@/components/crusade/lab-5/components/SectionToggle";
 import { styles, weapon_columns } from "@/components/crusade/lab-5/lib/styles";
 
 function format_weapon(w: Weapon) {
@@ -13,13 +16,14 @@ function format_weapon(w: Weapon) {
 }
 
 export const weapon_groups = [
-  { key: "ranged", heading: "Ballistic Weapon", skill: { label: "BS", title: "Ballistic Skill" }, includes: (w: Weapon) => w.range !== "Melee" },
-  { key: "melee", heading: "Melee Weapon", skill: { label: "WS", title: "Weapon Skill" }, includes: (w: Weapon) => w.range === "Melee" },
+  { key: "ranged", type: "Ballistic", heading: "Ballistic Weapon", skill: { label: "BS", title: "Ballistic Skill" }, includes: (w: Weapon) => w.range !== "Melee" },
+  { key: "melee", type: "Melee", heading: "Melee Weapon", skill: { label: "WS", title: "Weapon Skill" }, includes: (w: Weapon) => w.range === "Melee" },
 ];
 
-type WargearProps = { unit: Unit; group: (typeof weapon_groups)[number]; weapons: Weapon[] };
+type WeaponRow = { key: string; title: string; weapon: Weapon };
+type WargearProps = { unit: Unit; group: (typeof weapon_groups)[number]; rows: WeaponRow[] };
 
-export default function Wargear({ unit, group, weapons }: WargearProps) {
+export default function Wargear({ unit, group, rows }: WargearProps) {
   return (
     <div className={styles.table_wrap}>
       <table className={styles.table}>
@@ -42,12 +46,24 @@ export default function Wargear({ unit, group, weapons }: WargearProps) {
               );
             })}
           </tr>
-          {weapons.map((w, row) => (
-            <tr key={`${row}-${w.name}`}>
+          {rows.map(({ key, title, weapon: w }) => (
+            <tr key={key} className={styles.weapon}>
               <th scope="row" className={styles.td_name}>
-                {w.name} {w.abilities && w.abilities.length > 0 && (
-                  <span className={styles.weapon_abilities}>[{w.abilities.join(", ")}]</span>
-                )}
+                <SectionToggle
+                  unit_id={unit.id}
+                  section={key}
+                  title={title}
+                  hide
+                  unit_only
+                  className={`${styles.hide_button} ${styles.weapon_hide}`}
+                >
+                  <FontAwesomeIcon icon={faEyeSlash} className={styles.hide_icon} />
+                </SectionToggle>
+                <span className={styles.weapon_name}>
+                  {w.name} {w.abilities && w.abilities.length > 0 && (
+                    <span className={styles.weapon_abilities}>[{w.abilities.join(", ")}]</span>
+                  )}
+                </span>
               </th>
               {format_weapon(w).map((value, i) => (
                 <td key={weapon_columns[i].key} className={styles.td}>{value}</td>

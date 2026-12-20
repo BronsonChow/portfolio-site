@@ -5,15 +5,13 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCaretDown, faCaretUp, faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import { is_weapon, type Note, type Unit } from "@/components/crusade/lab-5/lib/data";
 import PersonalNotes from "@/components/crusade/lab-5/components/PersonalNotes";
+import SectionToggle from "@/components/crusade/lab-5/components/SectionToggle";
 import Wargear, { weapon_groups } from "@/components/crusade/lab-5/components/Wargear";
-import { set_section_hidden } from "@/components/crusade/lab-5/hooks/use-custom-units";
-import { useHideScope } from "@/components/crusade/lab-5/hooks/use-hide-scope";
 import { styles } from "@/components/crusade/lab-5/lib/styles";
 
 const first_heading = `${styles.details_heading} ${styles.section_start}`;
 
 export default function UnitDetails({ unit }: { unit: Unit }) {
-  const [hide_scope] = useHideScope();
   const [hidden_open, set_hidden_open] = useState(false);
   const hidden_id = useId();
   const wargear = unit.wargear ?? [];
@@ -25,16 +23,27 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
   const det_abilities = unit.det_abilities ?? [];
   const leader = unit.leader ?? [];
 
-  const sections: { key: string; title: string; content: ReactNode }[] = [];
+  const hidden_keys = unit.hidden_sections ?? [];
+  const is_hidden = (key: string) => hidden_keys.includes(key);
+  const sections: { key: string; title: string; content: ReactNode; unit_only?: boolean }[] = [];
 
   for (const group of weapon_groups) {
-    const group_weapons = weapons.filter(group.includes);
-    if (group_weapons.length === 0) continue;
-    sections.push({
-      key: group.key,
-      title: `${group.heading}s`,
-      content: <Wargear unit={unit} group={group} weapons={group_weapons} />,
-    });
+    const rows = weapons
+      .filter(group.includes)
+      .map((weapon, i) => ({ key: `${group.key}:${i}`, title: `${weapon.name} (${group.type})`, weapon }));
+    if (rows.length === 0) continue;
+    const shown_rows = rows.filter((row) => !is_hidden(row.key));
+    if (shown_rows.length > 0 || is_hidden(group.key)) {
+      sections.push({
+        key: group.key,
+        title: `${group.heading}s`,
+        content: <Wargear unit={unit} group={group} rows={shown_rows} />,
+      });
+    }
+    if (is_hidden(group.key)) continue;
+    for (const { key, title } of rows) {
+      if (is_hidden(key)) sections.push({ key, title, content: null, unit_only: true });
+    }
   }
 
   if (notes.length > 0) {
@@ -177,26 +186,22 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
 
   sections.push({ key: "notes", title: "Personal Notes", content: <PersonalNotes unit={unit} /> });
 
-  const hidden_keys = unit.hidden_sections ?? [];
-  const shown = sections.filter((s) => !hidden_keys.includes(s.key));
-  const hidden = sections.filter((s) => hidden_keys.includes(s.key));
-  const for_army = hide_scope === "army";
-  const on_units = for_army ? " on all units" : "";
-  const set_hidden = (key: string, hide: boolean) => set_section_hidden(key, hide, for_army ? undefined : unit.id);
+  const shown = sections.filter((s) => !is_hidden(s.key));
+  const hidden = sections.filter((s) => is_hidden(s.key));
 
   return (
     <>
       {shown.map((s) => (
         <div key={s.key} className={styles.section}>
-          <button
-            type="button"
-            className={styles.hide_button}
-            onClick={() => set_hidden(s.key, true)}
-            aria-label={`Hide ${s.title}${on_units}`}
-            title={`Hide ${s.title}${on_units}`}
+          <SectionToggle
+            unit_id={unit.id}
+            section={s.key}
+            title={s.title}
+            hide
+            className={`${styles.hide_button} ${styles.section_hide}`}
           >
             <FontAwesomeIcon icon={faEyeSlash} className={styles.hide_icon} />
-          </button>
+          </SectionToggle>
           {s.content}
         </div>
       ))}
@@ -217,16 +222,18 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
           </h4>
           <div id={hidden_id} className={styles.unhide_buttons} hidden={!hidden_open}>
             {hidden.map((s) => (
-              <button
+              <SectionToggle
                 key={s.key}
-                type="button"
+                unit_id={unit.id}
+                section={s.key}
+                title={s.title}
+                hide={false}
+                unit_only={s.unit_only}
                 className={styles.unhide_button}
-                onClick={() => set_hidden(s.key, false)}
-                title={`Show ${s.title}${on_units}`}
               >
                 <FontAwesomeIcon icon={faEye} />
                 {s.title}
-              </button>
+              </SectionToggle>
             ))}
           </div>
         </div>

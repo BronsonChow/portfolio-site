@@ -48,7 +48,9 @@ export const styles = {
   section_divider: "border-cell-t",
   section: "group/section relative not-first:border-cell-t",
   section_start: "transition-[padding] group-hover/section:pl-section-indent group-has-[>button:focus-visible]/section:pl-section-indent [@media(hover:none)]:pl-section-indent",
-  hide_button: "absolute top-0 left-0 box-content flex h-[1lh] items-center p-details-padding text-details-heading text-details-heading-foreground opacity-0 transition-opacity group-hover/section:opacity-50 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [@media(hover:none)]:opacity-50",
+  hide_button: "absolute top-0 left-0 box-content flex h-[1lh] items-center p-details-padding text-details-heading-foreground opacity-0 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [@media(hover:none)]:opacity-50",
+  section_hide: "text-details-heading group-hover/section:opacity-50",
+  weapon_hide: "group-hover/weapon:opacity-50",
   hide_icon: "size-section-hide-icon",
   hidden_toggle: "mb-details-padding flex w-full items-center gap-details-padding text-left focus-visible:outline-2 focus-visible:outline-ring",
   unhide_buttons: "flex flex-wrap gap-1.5 px-details-padding pb-details-padding font-details text-details noto-details-text",
@@ -66,11 +68,13 @@ export const styles = {
   notes_box: "block min-h-notes-box w-full resize-y rounded-notes border-notes bg-notes-background p-cell-padding font-notes text-notes text-notes-foreground noto-notes focus-visible:outline-2 focus-visible:outline-ring",
 
   table_wrap: "overflow-x-auto",
-  table: "w-full min-w-weapon-table-min table-fixed border-collapse",
+  table: "w-full min-w-[calc(var(--spacing-weapon-table-min)+var(--spacing-weapon-name-shift))] table-fixed border-collapse",
   th: "bg-weapon-header-row-background text-weapon-header-row-foreground p-cell-padding text-center font-weapon-header text-weapon-header noto-weapon-header",
   th_name: "bg-weapon-header-row-background text-weapon-title-foreground p-cell-padding text-left font-weapon-title text-weapon-title noto-weapon-title",
   td: "border-cell-t border-cell-l p-cell-padding text-center font-weapon-stat text-weapon-stat noto-weapon-stat",
-  td_name: "border-cell-t p-cell-padding text-left font-weapon-name text-weapon-name noto-weapon-name",
+  weapon: "group/weapon",
+  td_name: "relative border-cell-t p-cell-padding text-left font-weapon-name text-weapon-name noto-weapon-name",
+  weapon_name: "mr-weapon-name-shift block transition-transform group-hover/weapon:translate-x-weapon-name-shift group-has-[button:focus-visible]/weapon:translate-x-weapon-name-shift [@media(hover:none)]:translate-x-weapon-name-shift",
   weapon_abilities: "font-weapon-abilities text-weapon-abilities noto-weapon-abilities text-details-muted-foreground",
 };
 
@@ -82,7 +86,7 @@ export const modal_styles = {
   submit: "rounded-icon-button bg-icon-button px-modal-submit-x py-modal-submit-y font-modal text-modal-submit text-icon-button-foreground noto-modal-submit transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-2 focus-visible:outline-ring",
 };
 
-export const toggle_options_modal_styles = {
+export const adv_toggle_opt_modal_styles = {
   list: "flex flex-col gap-modal-padding",
   option: "flex flex-wrap items-center justify-between gap-modal-padding",
   title: "font-modal text-modal-submit noto-modal-submit",

@@ -3,19 +3,19 @@
 import Modal from "@/components/general/Modal";
 import { apply_army_hidden } from "@/components/crusade/lab-5/hooks/use-custom-units";
 import { useHideScope, type HideScope } from "@/components/crusade/lab-5/hooks/use-hide-scope";
-import { modal_styles, toggle_options_modal_styles as styles } from "@/components/crusade/lab-5/lib/styles";
+import { modal_styles, adv_toggle_opt_modal_styles as styles } from "@/components/crusade/lab-5/lib/styles";
 
 const hide_scopes: Choice<HideScope>[] = [
   { value: "individual", label: "Individual" },
   { value: "army", label: "Army" },
 ];
 
-type ToggleOptionsModalProps = {
+type AdvToggleOptModalProps = {
   open: boolean;
   on_close: () => void;
 };
 
-export default function ToggleOptionsModal({ open, on_close }: ToggleOptionsModalProps) {
+export default function AdvToggleOptModal({ open, on_close }: AdvToggleOptModalProps) {
   const [hide_scope, set_hide_scope] = useHideScope();
 
   const change_hide_scope = (scope: HideScope) => {
