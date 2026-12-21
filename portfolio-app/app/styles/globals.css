@@ -62,6 +62,8 @@
   --weapon-header-row-foreground: var(--decal-foreground);
   --details-heading-foreground: var(--decal-foreground);
   --ability-label-foreground: var(--decal-foreground);
+  --hidden-details-heading-foreground: var(--icon-button-hover);
+  --hidden-details-item-foreground: var(--decal-foreground);
 
   /* titles */
   --name-title-foreground: var(--sheet-header-row-foreground);
@@ -171,6 +173,8 @@
   --color-weapon-header-row-foreground: var(--weapon-header-row-foreground);
   --color-details-heading-foreground: var(--details-heading-foreground);
   --color-ability-label-foreground: var(--ability-label-foreground);
+  --color-hidden-details-heading-foreground: var(--hidden-details-heading-foreground);
+  --color-hidden-details-item-foreground: var(--hidden-details-item-foreground);
 
   --color-name-title-foreground: var(--name-title-foreground);
   --color-weapon-title-foreground: var(--weapon-title-foreground);

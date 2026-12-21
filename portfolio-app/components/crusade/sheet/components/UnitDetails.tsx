@@ -11,6 +11,25 @@ import { styles } from "@/components/crusade/sheet/lib/styles";
 
 const first_heading = `${styles.details_heading} ${styles.section_start}`;
 
+type UnhideItem = { key: string; title: string; label?: string; unit_only?: boolean };
+
+function UnhideList({ unit_id, items }: { unit_id: number; items: UnhideItem[] }) {
+  return (
+    <ul className={styles.unhide_list}>
+      {items.map(({ key, title, label, unit_only }) => (
+        <li key={key}>
+          <SectionToggle unit_id={unit_id} section={key} title={title} hide={false} unit_only={unit_only} className={styles.unhide_item}>
+            <span className={styles.unhide_icon}>
+              <FontAwesomeIcon icon={faEye} />
+            </span>
+            {label ?? title}
+          </SectionToggle>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function UnitDetails({ unit }: { unit: Unit }) {
   const [hidden_open, set_hidden_open] = useState(false);
   const hidden_id = useId();
@@ -25,7 +44,8 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
 
   const hidden_keys = unit.hidden_sections ?? [];
   const is_hidden = (key: string) => hidden_keys.includes(key);
-  const sections: { key: string; title: string; content: ReactNode; unit_only?: boolean }[] = [];
+  const sections: { key: string; title: string; content: ReactNode }[] = [];
+  const hidden_weapons: { heading: string; items: UnhideItem[] }[] = [];
 
   for (const group of weapon_groups) {
     const rows = weapons
@@ -40,9 +60,12 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
         content: <Wargear unit={unit} group={group} rows={shown_rows} />,
       });
     }
-    if (is_hidden(group.key)) continue;
-    for (const { key, title } of rows) {
-      if (is_hidden(key)) sections.push({ key, title, content: null, unit_only: true });
+    const hidden_rows = rows.filter((row) => is_hidden(row.key));
+    if (!is_hidden(group.key) && hidden_rows.length > 0) {
+      hidden_weapons.push({
+        heading: group.heading,
+        items: hidden_rows.map(({ key, title, weapon }) => ({ key, title, label: weapon.name, unit_only: true })),
+      });
     }
   }
 
@@ -206,9 +229,9 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
         </div>
       ))}
 
-      {hidden.length > 0 && (
+      {(hidden.length > 0 || hidden_weapons.length > 0) && (
         <div className={styles.section}>
-          <h4 className={styles.details_heading}>
+          <h4 className={styles.hidden_heading}>
             <button
               type="button"
               className={styles.hidden_toggle}
@@ -220,21 +243,18 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
               <FontAwesomeIcon icon={hidden_open ? faCaretUp : faCaretDown} />
             </button>
           </h4>
-          <div id={hidden_id} className={styles.unhide_buttons} hidden={!hidden_open}>
-            {hidden.map((s) => (
-              <SectionToggle
-                key={s.key}
-                unit_id={unit.id}
-                section={s.key}
-                title={s.title}
-                hide={false}
-                unit_only={s.unit_only}
-                className={styles.unhide_button}
-              >
-                <FontAwesomeIcon icon={faEye} />
-                {s.title}
-              </SectionToggle>
-            ))}
+          <div id={hidden_id} hidden={!hidden_open}>
+            {hidden.length > 0 && <UnhideList unit_id={unit.id} items={hidden} />}
+            {hidden_weapons.length > 0 && (
+              <div className={`${styles.hidden_weapons} ${hidden_weapons.length > 1 ? styles.split : ""}`}>
+                {hidden_weapons.map(({ heading, items }, i) => (
+                  <div key={heading} className={i > 0 ? styles.split_right : undefined}>
+                    <h5 className={styles.hidden_subheading}>{heading}</h5>
+                    <UnhideList unit_id={unit.id} items={items} />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

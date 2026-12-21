@@ -51,6 +51,8 @@
   --text-weapon-stat: 1rem;
   --text-weapon-abilities: 0.8rem;
   --text-weapon-title: var(--text-weapon-header);
+  --text-hidden-details-subheading: var(--text-details-heading);
+  --text-hidden-details-item: var(--text-details);
 
   --font-details: var(--font-noto);
   --font-details-heading: var(--font-noto);
