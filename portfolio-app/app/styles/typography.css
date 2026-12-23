@@ -1,6 +1,5 @@
 @theme {
   /* navbar */
-  --text-brand: 1.4rem;
   --text-nav: 1.2rem;
   --text-menu-title: 1.2rem;
   --text-menu-description: 1rem;
@@ -46,11 +45,14 @@
   /* crusade sheet unit details panel */
   --text-details: 1rem;
   --text-details-heading: 1.2rem;
-  --text-weapon-header: 1.2rem;
+  --text-details-heading--line-height: 1;
+  --text-weapon-header: 1rem;
+  --text-weapon-header--line-height: 1;
   --text-weapon-name: 1rem;
   --text-weapon-stat: 1rem;
-  --text-weapon-abilities: 0.8rem;
+  --text-weapon-abilities: 1rem;
   --text-weapon-title: var(--text-weapon-header);
+  --text-weapon-title--line-height: 1;
   --text-hidden-details-subheading: var(--text-details-heading);
   --text-hidden-details-item: var(--text-details);
 

@@ -38,21 +38,19 @@ const styles = {
   caret:
     "relative top-px ml-1 size-caret transition duration-300 group-data-[state=open]:rotate-180",
   content:
-    "left-0 top-0 w-full bg-popover p-1 pr-1.5 pb-1.5 data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 md:absolute md:w-auto",
-  dropdown_grid: "grid w-dropdown-width grid-cols-2 gap-dropdown-gap rounded-dropdown border-dropdown-grid bg-popover p-dropdown-padding shadow",
+    "left-0 top-0 w-full bg-popover p-1 data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 md:absolute md:w-auto",
+  popover_grid: "grid w-popover-width grid-cols-2 gap-popover-gap rounded-popover popover-grid-border bg-popover-grid-background p-popover-padding shadow",
   dropdown_note: "text-menu-note text-muted-foreground",
   dropdown_note_link: "noto-menu-link text-foreground hover:underline",
   viewport_wrapper: "absolute top-full left-0 flex justify-center",
   viewport:
-    "relative mt-dropdown-offset h-[var(--radix-navigation-menu-viewport-height)] w-full origin-top overflow-hidden rounded-dropdown border-dropdown bg-popover text-popover-foreground shadow data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:slide-in-from-top-4 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:slide-out-to-top-4 md:w-[var(--radix-navigation-menu-viewport-width)]",
+    "relative box-content mt-popover-offset h-[var(--radix-navigation-menu-viewport-height)] w-full origin-top overflow-hidden rounded-popover popover-border bg-popover text-popover-foreground shadow data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:slide-in-from-top-4 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:slide-out-to-top-4 md:w-[var(--radix-navigation-menu-viewport-width)]",
 
   // menu items (global)
   menu_item:
     "flex w-full flex-row gap-x-menu-item-gap rounded-menu-item p-menu-item-padding hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none",
   menu_item_disabled:
     "flex w-full flex-row gap-x-menu-item-gap rounded-menu-item p-menu-item-padding cursor-not-allowed opacity-50",
-  menu_item_icon:
-    "flex aspect-square size-menu-item-icon shrink-0 items-center justify-center rounded-icon-box border-icon-box bg-background/40 shadow-sm",
   menu_item_title: "text-menu-title noto-menu-title",
   menu_item_description: "text-menu-description text-muted-foreground",
 
@@ -114,14 +112,14 @@ export default function Navbar() {
                   Site Projects <FontAwesomeIcon icon={faCaretDown} className={styles.caret} />
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content className={styles.content} {...click_only_panel}>
-                  <ul className={styles.dropdown_grid}>
+                  <ul className={styles.popover_grid}>
                     {site_projects.map((item) => (
                       <li key={item.title}>
                         <ListItem {...item} />
                       </li>
                     ))}
                   </ul>
-                  <div className="p-dropdown-padding">
+                  <div className="p-popover-padding">
                     <p className={styles.dropdown_note}>
                       Under construction{" "}:{" "}
                       <Link href="https://bchow.netlify.app/index.html" className={styles.dropdown_note_link}>
@@ -137,14 +135,14 @@ export default function Navbar() {
                   External Projects <FontAwesomeIcon icon={faCaretDown} className={styles.caret} />
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content className={styles.content} {...click_only_panel}>
-                  <ul className={styles.dropdown_grid}>
+                  <ul className={styles.popover_grid}>
                     {ext_projects.map((item) => (
                       <li key={item.title}>
                         <ListItem {...item} />
                       </li>
                     ))}
                   </ul>
-                  <div className="p-dropdown-padding">
+                  <div className="p-popover-padding">
                     <p className={styles.dropdown_note}>
                       Completion time: Heat Death of the Universe
                     </p>
@@ -157,14 +155,14 @@ export default function Navbar() {
                   CSC 436 <FontAwesomeIcon icon={faCaretDown} className={styles.caret} />
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content className={styles.content} {...click_only_panel}>
-                  <ul className={styles.dropdown_grid}>
+                  <ul className={styles.popover_grid}>
                     {csc_436.map((item) => (
                       <li key={item.title}>
                         <ListItem {...item} />
                       </li>
                     ))}
                   </ul>
-                  <div className="p-dropdown-padding">
+                  <div className="p-popover-padding">
                     <p className={styles.dropdown_note}>
                       CSC 436 - Modern Web Development Projects
                     </p>

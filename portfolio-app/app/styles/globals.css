@@ -8,139 +8,140 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --brand-logo: #0954AE;
-  --brand-logo-hover: #8BBCF9;
-
+  --primary: #0954AE;
+  --primary-light: #3D90F5;
+  --secondary: #3900BC;
+  --secondary-light: #9B70FF;
   --background: #DAEBFF;
+  --background-overlay: color-mix(in oklab, var(--background), var(--primary) 20%);
+  --hero-background: var(--background);
+  --hero-foreground: var(--foreground);
+  --hero-paragraph-background: var(--background);
   --navbar: #FFFFFF;
   --foreground: #021327;
   --popover: var(--navbar);
-  --popover-foreground: #021327;
-  --accent: #DAEBFF;
-  --accent-foreground: #021327;
-  --muted-foreground: #0954AE;
-  --ring: #8BBCF9;
-  --decal: #C8B1FF;
-  --decal-foreground: #3900BC;
-  --decal-background: #E1D4FF;
+  --popover-foreground: var(--foreground);
+  --popover-grid-background: var(--background);
+  --accent: color-mix(in oklab, var(--primary), var(--background) 80%);
+  --accent-foreground: var(--foreground);
+  --muted-foreground: var(--primary);
+  --keyb-ring: var(--primary-light);
 
-  --icon-button: #3900BC;
+  --icon-button: var(--secondary);
   --icon-button-foreground: #FFFFFF;
-  --icon-button-hover: #9B70FF;
-  --icon-button-hover-foreground: #021327;
+  --icon-button-hover: color-mix(in oklab, var(--icon-button), var(--secondary-light) 80%);
+  --icon-button-hover-foreground: #FFFFFF;
 
+  --decal: color-mix(in oklab, var(--decal-foreground), #FFFFFF 60%);
+  --decal-foreground: var(--icon-button);
+  --decal-background: color-mix(in oklab, var(--decal-foreground), #FFFFFF 80%);
+
+  --delete: #FF0000;
+  --delete-foreground: #FFFFFF;
+  --delete-hover: color-mix(in oklab, var(--delete), #FFFFFF 40%);
+  --delete-hover-foreground: #021327;
+
+  --announcement-background: color-mix(in oklab, var(--delete), #000000 60%);
+  --announcement-stripe: #FF0000;
+  --announcement-foreground: #FFFF00;
+  
+  --background-overlay-opacity: 40%;
+  --hero-opacity: 40%;
+  --hero-paragraph-opacity: 60%;
+  --sidebar-opacity: 40%;
+  --sidebar-unit-opacity: 100%;
+  --sidebar-tab-open-opacity: 60%;
+  --modal-backdrop-opacity: 60%;
+  --text-field-placeholder-opacity: 60%;
+  --delete-selected-opacity: 40%;
+  --scrapbook-selected-opacity: 60%;
   --user-button-hover-brightness: 100%;
 
-  /* cloud sync status pill (lab 5, bottom-right corner) */
-  --sync-status-background: var(--popover);
-  --sync-status-foreground: var(--popover-foreground);
-  --sync-status-icon: var(--sync-status-foreground);
+  --sync-status-background: var(--navbar);
+  --sync-status-foreground: var(--foreground);
+  --sync-status-icon: var(--icon-button);
   --sync-status-error: var(--delete);
   --sync-status-link: var(--sync-status-foreground);
-  --sync-status-link-hover: var(--accent-foreground);
+  --sync-status-link-hover: var(--sync-status-foreground);
 
-  --sidebar: var(--navbar);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-unit: #DAEBFF;
-  --sidebar-unit-hover: #8BBCF9;
+  --sidebar: var(--background);
+  --sidebar-foreground: color-mix(in oklab, var(--foreground), var(--primary) 40%);
+  --sidebar-tab-open: color-mix(in oklab, var(--primary), var(--sidebar) 20%);
+  --sidebar-option-hover: color-mix(in oklab, var(--primary), var(--sidebar) 80%);
+  --sidebar-option-pressed: var(--sidebar-tab-open);
+  --sidebar-unit: var(--navbar);
+  --sidebar-unit-foreground: var(--foreground);
+  --sidebar-unit-hover: var(--sidebar-option-hover);
 
-  /* crusade sheet rows */
   --sheet-header-row-background: var(--accent);
   --sheet-header-row-foreground: var(--foreground);
   --unit-row-background: var(--navbar);
-  --unit-row-foreground: var(--foreground);
+  --unit-row-foreground: var(--sheet-header-row-foreground);
   --unit-name-foreground: var(--unit-row-foreground);
   --unit-stat-foreground: var(--unit-row-foreground);
 
-  /* unit details panel */
   --details-background: var(--decal-background);
-  --details-foreground: var(--foreground);
+  --details-foreground: var(--sheet-header-row-foreground);
   --details-muted-foreground: var(--decal-foreground);
-  --notes-background: var(--navbar);
-  --notes-foreground: var(--foreground);
+  --notes-background: var(--unit-row-background);
+  --notes-foreground: var(--unit-row-foreground);
   --weapon-header-row-background: var(--decal);
   --weapon-header-row-foreground: var(--decal-foreground);
   --details-heading-foreground: var(--decal-foreground);
   --ability-label-foreground: var(--decal-foreground);
-  --hidden-details-heading-foreground: var(--icon-button-hover);
-  --hidden-details-item-foreground: var(--decal-foreground);
+  --hidden-details-heading-foreground: color-mix(in oklab, var(--details-heading-foreground) 40%, var(--primary-light) 60%);
+  --hidden-details-item-foreground: var(--hidden-details-heading-foreground);
 
-  /* titles */
-  --name-title-foreground: var(--sheet-header-row-foreground);
-  --weapon-title-foreground: var(--weapon-header-row-foreground);
-
-  --modal: var(--default-border);
+  --modal: color-mix(in oklab, var(--primary), var(--background) 60%);
   --modal-foreground: var(--foreground);
-  --modal-backdrop: #021327;
-  --modal-header: var(--accent);
-  --modal-header-foreground: var(--accent-foreground);
+  --modal-backdrop: color-mix(in oklab, var(--primary), var(--foreground) 80%);
+  --modal-header: var(--navbar);
+  --modal-header-foreground: var(--foreground);
   
   --add-unit-form: var(--modal);
   --search-unit-form: var(--modal);
-  --text-field-background: #FFFFFF;
-  --text-field-foreground: var(--foreground);
+  --text-field-background: var(--modal-header);
+  --text-field-foreground: var(--modal-foreground);
   --text-field-placeholder: var(--text-field-foreground);
 
-  /* empty circles in the shrimp scrapbook */
   --scrapbook-slot: var(--background);
-
-  --delete: #FF0000;
-  --delete-foreground: #FFFFFF;
-  --delete-hover: #FF7070;
-  --delete-hover-foreground: #021327;
-
-  /* announcement banner */
-  --announcement-background: #520000;
-  --announcement-stripe: #FF0000;
-  --announcement-foreground: #FFFF00;
-
-  /* opacities */
-  --bg-overlay-opacity: 39%;
-  --hero-opacity: 60%;
-  --hero-paragraph-opacity: 60%;
-  --sidebar-opacity: 20%;
-  --sidebar-unit-opacity: 60%;
-  --modal-backdrop-opacity: 60%;
-  --text-field-placeholder-opacity: 60%;
-  --delete-selected-opacity: 39%;
-  --scrapbook-selected-opacity: 60%;
 }
 
 .dark {
-  --background: #010C18;
+  --primary: #3D90F5;
+  --primary-light: #8BBCF9;
+  --background: #031C3A;
   --navbar: #021327;
   --foreground: #DAEBFF;
-  --popover-foreground: #DAEBFF;
-  --accent: #04254E;
-  --accent-foreground: #DAEBFF;
-  --muted-foreground: #8BBCF9;
-  --ring: #063A74;
-  --decal: #2E1470;
-  --decal-foreground: #C8B1FF;
-  --decal-background: #1A0B3D;
 
-  --sidebar-unit: #031C3A;
-  --sidebar-unit-hover: #04254E;
+  --decal: color-mix(in oklab, var(--decal-foreground), var(--secondary) 40%, #000000 40%);
+  --decal-foreground: color-mix(in oklab, var(--secondary), var(--foreground) 40%);
+  --decal-background: color-mix(in oklab, var(--decal-foreground), var(--secondary) 40%, #000000 60%);
 
-  --modal: var(--navbar);
-  --modal-backdrop: #000000;
+  --sidebar-tab-open: var(--background);
 
-  --text-field-background: #010C18;
+  --modal: var(--background);
+  --modal-backdrop: var(--navbar);
 }
 
 @theme inline {
-  --color-brand-logo: var(--brand-logo);
-  --color-brand-logo-hover: var(--brand-logo-hover);
+  --color-brand-logo: var(--primary);
+  --color-brand-logo-hover: var(--primary-light);
 
   --color-background: var(--background);
+  --color-background-overlay: var(--background-overlay);
+  --color-hero-background: var(--hero-background);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-paragraph-background: var(--hero-paragraph-background);
   --color-navbar: var(--navbar);
   --color-foreground: var(--foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-popover-grid-background: var(--popover-grid-background);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted-foreground: var(--muted-foreground);
-  --color-ring: var(--ring);
+  --color-ring: var(--keyb-ring);
   --color-icon-button: var(--icon-button);
   --color-icon-button-foreground: var(--icon-button-foreground);
   --color-icon-button-hover: var(--icon-button-hover);
@@ -154,7 +155,11 @@
   --color-sync-status-link-hover: var(--sync-status-link-hover);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-tab-open: var(--sidebar-tab-open);
+  --color-sidebar-option-hover: var(--sidebar-option-hover);
+  --color-sidebar-option-pressed: var(--sidebar-option-pressed);
   --color-sidebar-unit: var(--sidebar-unit);
+  --color-sidebar-unit-foreground: var(--sidebar-unit-foreground);
   --color-sidebar-unit-hover: var(--sidebar-unit-hover);
   
   --color-sheet-header-row-background: var(--sheet-header-row-background);
@@ -175,9 +180,6 @@
   --color-ability-label-foreground: var(--ability-label-foreground);
   --color-hidden-details-heading-foreground: var(--hidden-details-heading-foreground);
   --color-hidden-details-item-foreground: var(--hidden-details-item-foreground);
-
-  --color-name-title-foreground: var(--name-title-foreground);
-  --color-weapon-title-foreground: var(--weapon-title-foreground);
 
   --color-modal: var(--modal);
   --color-modal-foreground: var(--modal-foreground);

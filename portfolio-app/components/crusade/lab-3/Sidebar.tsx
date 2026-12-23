@@ -29,7 +29,7 @@ const styles = {
   collapse_icon_closed: "rotate-180",
 
   list: "flex flex-col gap-sidebar-gap overflow-y-auto overflow-x-hidden px-sidebar-padding pb-sidebar-padding",
-  tab: "flex w-full items-center gap-sidebar-gap rounded-sidebar-item text-left font-sidebar text-sidebar-tab whitespace-nowrap transition-colors enabled:hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring aria-expanded:bg-accent/50 disabled:cursor-not-allowed disabled:opacity-40",
+  tab: "flex w-full items-center gap-sidebar-gap rounded-sidebar-item text-left font-sidebar text-sidebar-tab whitespace-nowrap transition-colors enabled:hover:bg-sidebar-option-hover focus-visible:outline-2 focus-visible:outline-ring aria-expanded:bg-sidebar-tab-open/(--sidebar-tab-open-opacity) disabled:cursor-not-allowed disabled:opacity-40",
   caret: "mr-sidebar-padding size-sidebar-caret shrink-0 transition-transform duration-(--sidebar-duration)",
   caret_open: "rotate-180",
   caret_hidden: "opacity-0",
@@ -41,12 +41,12 @@ const styles = {
   
   dropdown_list: "ml-sidebar-dropdown-indent flex flex-col gap-sidebar-dropdown-gap border-sidebar-dropdown py-sidebar-dropdown-gap pl-sidebar-padding",
   dropdown_item: "w-full rounded-sidebar-item text-left font-sidebar text-sidebar-item whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-40",
-  dropdown_item_shown: "enabled:hover:bg-accent aria-pressed:bg-accent",
+  dropdown_item_shown: "enabled:hover:bg-sidebar-option-hover aria-pressed:bg-sidebar-option-pressed",
   dropdown_item_hidden: "bg-icon-button text-icon-button-foreground enabled:hover:bg-icon-button-hover enabled:hover:text-icon-button-hover-foreground",
   
   dropdown_unit: "sidebar-unit-border px-sidebar-unit-x py-sidebar-unit-y",
   dropdown_first_unit: "mt-sidebar-units-gap",
-  dropdown_unit_shown: "bg-sidebar-unit/(--sidebar-unit-opacity) enabled:hover:bg-sidebar-unit-hover/(--sidebar-unit-opacity)",
+  dropdown_unit_shown: "bg-sidebar-unit/(--sidebar-unit-opacity) text-sidebar-unit-foreground enabled:hover:bg-sidebar-unit-hover/(--sidebar-unit-opacity)",
   dropdown_item_with_icon: "flex items-center gap-sidebar-padding px-sidebar-padding py-sidebar-dropdown-item-y",
   dropdown_icon: "size-sidebar-dropdown-icon shrink-0",
 };

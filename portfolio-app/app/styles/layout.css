@@ -5,8 +5,8 @@
 
   /* navbar */
   --spacing-navbar-height: 3rem;
-  --spacing-navbar-padding: 1rem;
-  --spacing-nav-gap: 0;
+  --spacing-navbar-padding: var(--spacing-brand-padding-x);
+  --spacing-nav-gap: 0rem;
   --spacing-brand-padding-x: 1rem;
   --spacing-brand-logo: 2rem;
   --spacing-navbar-bottom: calc(var(--spacing-navbar-height) + var(--navbar-border-width));
@@ -16,17 +16,17 @@
   --spacing-nav-button: calc(var(--spacing-navbar-height) - 2 * var(--spacing-nav-button-inset));
   --spacing-nav-button-padding-x: 1rem;
   --spacing-nav-button-padding-y: 0rem;
-  --spacing-nav-button-gap: 0;
+  --spacing-nav-button-gap: 0rem;
   --spacing-icon-button-gap: 0.4rem;
-  --spacing-icon: 1.4rem;
-  --spacing-caret: 1.2rem;
+  --spacing-icon: 1.6rem;
+  --spacing-caret: 1.4rem;
 
-  /* dropdown panels */
-  --spacing-dropdown-width: 39rem;
-  --spacing-dropdown-offset: 0.4rem;
-  --spacing-dropdown-padding: 0.4rem;
-  --spacing-dropdown-gap: 0.4rem;
-  --spacing-user-menu-width: 26rem;
+  /* popover panels */
+  --spacing-popover-width: 39rem;
+  --spacing-popover-offset: 0.4rem;
+  --spacing-popover-padding: 0.4rem;
+  --spacing-popover-gap: 0.1rem;
+  --spacing-user-menu-width: 30rem;
   --spacing-user-menu-width-mobile: calc(100vw - 2 * var(--spacing-navbar-padding));
   --spacing-user-menu-button-height: 2rem;
   --spacing-user-menu-button-width: 100%;
@@ -34,48 +34,49 @@
   --spacing-sign-out-width: 100%;
   --spacing-user-button: var(--spacing-nav-button);
   --spacing-user-button-icon: var(--spacing-icon);
-  --spacing-roll-result-width: 16rem;
+  --spacing-roll-result-width: 20rem;
   --spacing-roll-result-width-mobile: calc(100vw - 10.4rem);
   --spacing-user-button-star: 0.8rem;
 
   /* menu items (dropdowns and mobile menu) */
   --spacing-menu-item-padding: 0.4rem;
   --spacing-menu-item-gap: 0.4rem;
-  --spacing-menu-item-icon: 3rem;
-  --spacing-mobile-menu-gap: 0.4rem;
+  --spacing-mobile-menu-gap: var(--spacing-mobile-menu-gap);
 
   /* crusade sheet */
   --spacing-sheet-width: 39rem;
   --spacing-sheet-width-mobile: 95%;
   --spacing-sheet-gutter: 1rem;
   --spacing-hero-paragraph-gap: 1rem;
-  --spacing-details-padding: 0.2rem;
+  --spacing-details-padding-x: var(--spacing-cell-padding-x);
+  --spacing-details-padding-y: var(--spacing-cell-padding-y);
   --spacing-section-hide-icon: 1.2rem;
-  --spacing-section-indent: calc(var(--spacing-section-hide-icon) + 2 * var(--spacing-details-padding));
-  --spacing-notes-box: 2.2rem;
-  --spacing-notes-top: 0.2rem;
-  --spacing-cell-padding: 0.2rem;
+  --spacing-section-indent: calc(var(--spacing-section-hide-icon) + 2 * var(--spacing-details-padding-x));
+  --spacing-notes-box: 3rem;
+  --spacing-notes-top: var(--spacing-cell-padding-y);
+  --spacing-cell-padding-x: 0.4rem;
+  --spacing-cell-padding-y: 0.2rem;
   --spacing-name-column: 10rem;
-  --spacing-faction-column: 14rem;
+  --spacing-faction-column: 15rem;
   --spacing-quantity-button: 1.8rem;
-  --spacing-quantity-icon: 1rem;
-  --spacing-quantity-input: 2.2rem;
+  --spacing-quantity-icon: 1.2rem;
+  --spacing-quantity-input: 2rem;
   --spacing-quantity-gap: 0.2rem;
   --spacing-toggle-column: 2rem;
-  --spacing-toggle-book: 1.4rem;
-  --spacing-stat-column: 3.2rem;
+  --spacing-toggle-book: 1.6rem;
+  --spacing-stat-column: 2.8rem;
   --spacing-delete-column: 2rem;
   --spacing-delete-icon: 1.4rem;
 
   /* crusade sheet weapons table (details panel) */
-  --spacing-weapon-name-shift: calc(var(--spacing-section-indent) - var(--spacing-cell-padding));
-  --spacing-weapon-table-min: 26rem;
-  --spacing-weapon-range-column: 4rem;
-  --spacing-weapon-a-column: 3.2rem;
-  --spacing-weapon-bs-column: 3.2rem;
-  --spacing-weapon-s-column: 3.2rem;
-  --spacing-weapon-ap-column: 3.2rem;
-  --spacing-weapon-d-column: 3.2rem;
+  --spacing-weapon-name-shift: calc(var(--spacing-section-indent) - var(--spacing-cell-padding-x));
+  --spacing-weapon-table-min: var(--spacing-name-column);
+  --spacing-weapon-range-column: calc(var(--spacing-stat-column) + 1rem);
+  --spacing-weapon-a-column: var(--spacing-stat-column);
+  --spacing-weapon-bs-column: var(--spacing-stat-column);
+  --spacing-weapon-s-column: var(--spacing-stat-column);
+  --spacing-weapon-ap-column: var(--spacing-stat-column);
+  --spacing-weapon-d-column: var(--spacing-stat-column);
 
   /* sidebar */
   --spacing-sidebar-top: calc(var(--spacing-navbar-bottom) + var(--announcement-height, 0px));
@@ -84,15 +85,15 @@
   --spacing-sidebar-padding: 0.4rem;
   --spacing-sidebar-icon-box: 2.4rem;
   --spacing-sidebar-collapsed: calc(var(--spacing-sidebar-icon-box) + 2 * var(--spacing-sidebar-padding) + var(--sidebar-border-width));
-  --spacing-sidebar-icon: 1.4rem;
-  --spacing-sidebar-gap: 0;
-  --spacing-sidebar-caret: 1.2rem;
+  --spacing-sidebar-icon: 1.6rem;
+  --spacing-sidebar-gap: 0rem;
+  --spacing-sidebar-caret: var(--spacing-caret);
   --spacing-sidebar-dropdown-indent: calc(var(--spacing-sidebar-icon-box) / 2);
-  --spacing-sidebar-dropdown-gap: 0.2rem;
+  --spacing-sidebar-dropdown-gap: 0rem;
   --spacing-sidebar-dropdown-item-y: 0.2rem;
   --spacing-sidebar-dropdown-icon: 1rem;
   --spacing-sidebar-unit-x: 0.4rem;
-  --spacing-sidebar-unit-y: 0.1rem;
+  --spacing-sidebar-unit-y: 0rem;
   --spacing-sidebar-units-gap: 0.4rem;
 
   /* modals */
@@ -102,7 +103,7 @@
   --spacing-modal-max-height: 90dvh;
   --spacing-modal-padding: 0.4rem;
   --spacing-modal-close: 2.4rem;
-  --spacing-modal-close-icon: 1.4rem;
+  --spacing-modal-close-icon: 1.2rem;
 
   --spacing-modal-submit-x: 1rem;
   --spacing-modal-submit-y: 0.2rem;
@@ -141,14 +142,14 @@
   /* confirm dialog (discard changes, delete confirmations) */
   --spacing-confirm-width: 22rem;
   --spacing-confirm-width-mobile: 90%;
-  --spacing-confirm-padding: 0.6rem;
+  --spacing-confirm-padding: 0.4rem;
   --spacing-confirm-gap: 0.4rem;
   --spacing-confirm-button-x: 2rem;
   --spacing-confirm-button-y: 0.2rem;
   --spacing-confirm-list-max-height: 50dvh;
 
   /* delete selected units button (stays at the bottom of the screen) */
-  --spacing-delete-bar-bottom: 1rem;
+  --spacing-delete-bar-bottom: 2rem;
   --spacing-delete-button-x: 1rem;
   --spacing-delete-button-y: 0.4rem;
   --spacing-delete-button-gap: 0.4rem;
@@ -166,8 +167,8 @@
   --spacing-sync-status-right: calc(var(--spacing-content-inset) + var(--spacing-sync-status-offset));
   --spacing-sync-status-max-width: calc(100% - 2 * var(--spacing-sync-status-right));
   --spacing-sync-status-x: var(--spacing-menu-item-padding);
-  --spacing-sync-status-y: var(--spacing-cell-padding);
-  --spacing-sync-status-gap: var(--spacing-cell-padding);
+  --spacing-sync-status-y: var(--spacing-cell-padding-y);
+  --spacing-sync-status-gap: var(--spacing-cell-padding-x);
 
   /* announcement banner (sticks under the navbar) */
   --spacing-announcement-edge-x: 0.2rem;

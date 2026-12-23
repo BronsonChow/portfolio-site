@@ -1,95 +1,93 @@
 :root {
-  --default-border: #8BBCF9;
-  --sidebar-inner-border: #0954AE;
-  --login-button-border: #3900BC;
-  --login-button-border-hover: #9B70FF;
+  --default-border: color-mix(in oklab, var(--primary), var(--background) 60%);
+  --accent-border: #3900BC;
+  --accent-border-hover: color-mix(in oklab, var(--accent-border), #9B70FF 80%);
 
-  --navbar-border-width: 0.2rem;
+  --no-border: 0px;
+  --S-border: 1px;
+  --M-border: 3px;
+  --L-border: 6px;
+  --XL-border: 12px;
+  --XXL-border: 16px;
+
+  --navbar-border-width: var(--M-border);
   --navbar-border-color: var(--default-border);
 
   --footer-border-width: var(--navbar-border-width);
   --footer-border-color: var(--navbar-border-color);
 
-  --dropdown-border-width: 0.1rem;
-  --dropdown-border-color: var(--default-border);
+  --popover-border-width: var(--M-border);
+  --popover-border-color: var(--default-border);
 
-  --dropdown-grid-border-width: 0.1rem;
-  --dropdown-grid-border-color: var(--default-border);
+  --popover-grid-border-width: var(--S-border);
+  --popover-grid-border-color: var(--default-border);
 
-  --icon-button-border-width: 0rem;
+  --icon-button-border-width: var(--no-border);
   --icon-button-border-color: var(--default-border);
 
-  --user-button-border-width: 0.2rem;
-  --user-button-border-color: var(--login-button-border);
-  --user-button-border-hover-color: var(--login-button-border-hover);
-  --user-button-star-border-width: 0.1rem;
+  --user-button-border-width: var(--M-border);
+  --user-button-border-color: var(--accent-border);
+  --user-button-border-hover-color: var(--accent-border-hover);
+  --user-button-star-border-width: var(--S-border);
 
   --sync-status-border-width: var(--navbar-border-width);
   --sync-status-border-color: var(--navbar-border-color);
 
-  --icon-box-border-width: 0rem;
-  --icon-box-border-color: var(--default-border);
-
-  --mobile-menu-border-width: 0.1rem;
+  --mobile-menu-border-width: var(--S-border);
   --mobile-menu-border-color: var(--default-border);
 
-  --sheet-border-width: 0.2rem;
+  --sheet-border-width: var(--M-border);
   --sheet-border-color: var(--default-border);
 
-  --cell-border-width: 0.2rem;
+  --cell-border-width: var(--M-border);
   --cell-border-color: var(--default-border);
 
-  --sidebar-border-width: 0.2rem;
+  --sidebar-border-width: var(--M-border);
   --sidebar-border-color: var(--default-border);
 
-  --sidebar-dropdown-border-width: 0.2rem;
-  --sidebar-dropdown-border-color: var(--sidebar-inner-border);
+  --sidebar-dropdown-border-width: var(--M-border);
+  --sidebar-dropdown-border-color: var(--default-border);
 
-  --sidebar-unit-border-width: 0rem;
-  --sidebar-unit-border-color: var(--sidebar-inner-border);
+  --sidebar-unit-border-width: var(--no-border);
+  --sidebar-unit-border-color: var(--default-border);
 
-  --notes-border-width: 0.1rem;
+  --notes-border-width: var(--S-border);
   --notes-border-color: var(--default-border);
 
-  --modal-border-width: 0.2rem;
+  --modal-border-width: var(--M-border);
   --modal-border-color: var(--default-border);
 
-  --modal-header-border-width: 0.2rem;
+  --modal-header-border-width: var(--M-border);
   --modal-header-border-color: var(--default-border);
 
-  --modal-footer-border-width: 0.2rem;
+  --modal-footer-border-width: var(--M-border);
   --modal-footer-border-color: var(--default-border);
 
-  --text-field-border-width: 0.1rem;
+  --text-field-border-width: var(--S-border);
   --text-field-border-color: var(--default-border);
 
-  --scrapbook-slot-border-width: 0.4rem;
+  --scrapbook-slot-border-width: var(--L-border);
   --scrapbook-slot-border-color: var(--default-border);
-  --scrapbook-slot-border-current-color: var(--login-button-border-hover);
+  --scrapbook-slot-border-current-color: var(--accent-border-hover);
 
-  --modal-close-radius-top-left: 0rem;
+  --modal-close-radius-top-left: var(--no-border);
   --modal-close-radius-top-right: calc(var(--radius-modal) - var(--modal-border-width));
-  --modal-close-radius-bottom-right: 0rem;
-  --modal-close-radius-bottom-left: 0rem;
-}
-
-.dark {
-  --default-border: #063A74;
+  --modal-close-radius-bottom-right: var(--no-border);
+  --modal-close-radius-bottom-left: var(--no-border);
 }
 
 @theme {
-  --radius-nav-button: 0.4rem;
-  --radius-icon-button: 0.4rem;
+  --radius-nav-button: var(--L-border);
+  --radius-icon-button: var(--L-border);
   --radius-user-button: 9999px;
-  --radius-google-button: 0.28rem; /* SVG radius */
-  --radius-dropdown: 1rem;
-  --radius-sync-status: var(--radius-dropdown);
-  --radius-menu-item: 0.4rem;
-  --radius-icon-box: 0.4rem;
-  --radius-sidebar-item: 0.4rem;
-  --radius-notes: 0.4rem;
-  --radius-modal: 1rem;
-  --radius-text-field: 0.2rem;
+  --radius-google-button: var(--L-border);
+  --radius-popover: var(--XL-border);
+  --radius-sync-status: var(--radius-popover);
+  --radius-menu-item: var(--XL-border);
+  --radius-sidebar-item: var(--L-border);
+  --radius-notes: var(--L-border);
+  --radius-modal: var(--XL-border);
+  --radius-text-field: var(--L-border);
 }
 
 @utility navbar-border {
@@ -98,11 +96,11 @@
 @utility footer-border {
   border-top: var(--footer-border-width) solid var(--footer-border-color);
 }
-@utility border-dropdown {
-  border: var(--dropdown-border-width) solid var(--dropdown-border-color);
+@utility popover-border {
+  border: var(--popover-border-width) solid var(--popover-border-color);
 }
-@utility border-dropdown-grid {
-  border: var(--dropdown-grid-border-width) solid var(--dropdown-grid-border-color);
+@utility popover-grid-border {
+  border: var(--popover-grid-border-width) solid var(--popover-grid-border-color);
 }
 @utility icon-button-border {
   border: var(--icon-button-border-width) solid var(--icon-button-border-color);
@@ -110,7 +108,6 @@
 @utility user-button-border {
   border: var(--user-button-border-width) solid var(--user-button-border-color);
 }
-/* The fill covers the inner half of the stroke, so it's drawn at twice the width */
 @utility user-button-star-border {
   stroke-width: calc(2 * var(--user-button-star-border-width));
   stroke-linejoin: miter;
@@ -119,20 +116,16 @@
     vector-effect: non-scaling-stroke;
   }
 }
-@utility border-scrapbook-slot {
+@utility scrapbook-slot-border {
   border: var(--scrapbook-slot-border-width) solid var(--scrapbook-slot-border-color);
 }
 @utility border-sync-status {
   border: var(--sync-status-border-width) solid var(--sync-status-border-color);
 }
-@utility border-icon-box {
-  border: var(--icon-box-border-width) solid var(--icon-box-border-color);
-}
 @utility border-mobile-menu {
   border-top: var(--mobile-menu-border-width) solid var(--mobile-menu-border-color);
   border-bottom: var(--mobile-menu-border-width) solid var(--mobile-menu-border-color);
 }
-
 @utility border-sheet {
   border: var(--sheet-border-width) solid var(--sheet-border-color);
 }
@@ -142,7 +135,6 @@
 @utility border-cell-l {
   border-left: var(--cell-border-width) solid var(--cell-border-color);
 }
-
 @utility sidebar-border {
   border-right: var(--sidebar-border-width) solid var(--sidebar-border-color);
 }
@@ -152,11 +144,9 @@
 @utility sidebar-unit-border {
   border: var(--sidebar-unit-border-width) solid var(--sidebar-unit-border-color);
 }
-
 @utility border-notes {
   border: var(--notes-border-width) solid var(--notes-border-color);
 }
-
 @utility modal-border {
   border: var(--modal-border-width) solid var(--modal-border-color);
 }
@@ -176,7 +166,6 @@
 @utility modal-header-border {
   border-bottom: var(--modal-header-border-width) solid var(--modal-header-border-color);
 }
-
 @utility details-panel-open {
   grid-template-rows: 1fr;
   border-top: var(--cell-border-width) solid var(--cell-border-color);

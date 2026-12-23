@@ -94,7 +94,7 @@ const styles = {
   input: `w-full ${text_field_box}`,
   input_center: "text-center",
   input_inline: `inline-block w-form-inline-input text-center ${text_field_box}`,
-  cell_padding: "p-cell-padding",
+  cell_padding: "px-cell-padding-x py-cell-padding-y",
   field_row: "flex items-center gap-form-gap",
   field_stack: "flex flex-col gap-form-gap",
 

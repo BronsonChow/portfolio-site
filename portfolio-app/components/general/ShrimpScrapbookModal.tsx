@@ -20,7 +20,7 @@ const styles = {
   grid: "grid items-start grid-cols-[repeat(var(--columns-mobile),minmax(0,1fr))] gap-scrapbook-gap sm:grid-cols-[repeat(var(--columns),minmax(0,1fr))]",
   saved_shrimp: "flex flex-col gap-scrapbook-date-gap",
   date: "text-center text-scrapbook-date-mobile sm:text-scrapbook-date",
-  slot: "relative flex aspect-square items-center justify-center rounded-full border-scrapbook-slot",
+  slot: "relative flex aspect-square items-center justify-center rounded-full scrapbook-slot-border",
   empty: "bg-scrapbook-slot opacity-(--fade-mobile) sm:opacity-(--fade)",
   icon: "size-scrapbook-icon",
   star: "absolute top-0 right-0 size-scrapbook-star user-button-star-border",
