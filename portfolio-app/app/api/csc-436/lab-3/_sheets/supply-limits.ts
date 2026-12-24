@@ -1,4 +1,4 @@
-import type { Composition } from "@/components/crusade/lab-3/data";
+import type { Composition } from "@/components/labs/lab-3/data";
 import { define_sheet, html_to_text, select_by_datasheet } from "@/app/api/csc-436/lab-3/_sheets/google-sheets";
 
 // GET /api/csc-436/lab-3/supply_limits?datasheet_id=16 -> [{ models: 10, supply_limit: 80 }, { models: 20, supply_limit: 170 }]

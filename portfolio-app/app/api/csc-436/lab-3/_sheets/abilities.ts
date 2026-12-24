@@ -1,4 +1,4 @@
-import type { Abilities, SheetAbilities, UnitAbility } from "@/components/crusade/lab-3/data";
+import type { Abilities, SheetAbilities, UnitAbility } from "@/components/labs/lab-3/data";
 import { define_sheet, html_to_text, SheetQueryError } from "@/app/api/csc-436/lab-3/_sheets/google-sheets";
 
 export const abilities = define_sheet({

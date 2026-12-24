@@ -1,4 +1,4 @@
-import type { SheetUnit } from "@/components/crusade/lab-3/data";
+import type { SheetUnit } from "@/components/labs/lab-3/data";
 import { define_sheet } from "@/app/api/csc-436/lab-3/_sheets/google-sheets";
 
 export const units = define_sheet({

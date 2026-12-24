@@ -1,0 +1,185 @@
+:root {
+  --default-border: color-mix(in oklab, var(--primary), var(--background) 60%);
+  --accent-border: #3900BC;
+  --accent-border-hover: color-mix(in oklab, var(--accent-border), #9B70FF 80%);
+
+  --no-border: 0px;
+  --S-border: 1px;
+  --M-border: 3px;
+  --L-border: 6px;
+  --XL-border: 12px;
+
+  --navbar-border-width: var(--M-border);
+  --navbar-border-color: var(--default-border);
+
+  --footer-border-width: var(--navbar-border-width);
+  --footer-border-color: var(--navbar-border-color);
+
+  --popover-border-width: var(--M-border);
+  --popover-border-color: var(--default-border);
+
+  --popover-grid-border-width: var(--S-border);
+  --popover-grid-border-color: var(--default-border);
+
+  --icon-button-border-width: var(--no-border);
+  --icon-button-border-color: var(--default-border);
+
+  --user-button-border-width: var(--M-border);
+  --user-button-border-color: var(--accent-border);
+  --user-button-border-hover-color: var(--accent-border-hover);
+  --user-button-star-border-width: var(--S-border);
+
+  --sync-status-border-width: var(--navbar-border-width);
+  --sync-status-border-color: var(--navbar-border-color);
+
+  --mobile-menu-border-width: var(--S-border);
+  --mobile-menu-border-color: var(--default-border);
+
+  --sheet-border-width: var(--M-border);
+  --sheet-border-color: var(--default-border);
+
+  --cell-border-width: var(--M-border);
+  --cell-border-color: var(--default-border);
+
+  --sidebar-border-width: var(--M-border);
+  --sidebar-border-color: var(--default-border);
+
+  --sidebar-dropdown-border-width: var(--M-border);
+  --sidebar-dropdown-border-color: var(--default-border);
+
+  --sidebar-unit-border-width: var(--no-border);
+  --sidebar-unit-border-color: var(--default-border);
+
+  --notes-border-width: var(--S-border);
+  --notes-border-color: var(--default-border);
+
+  --modal-border-width: var(--M-border);
+  --modal-border-color: var(--default-border);
+
+  --modal-header-border-width: var(--M-border);
+  --modal-header-border-color: var(--default-border);
+
+  --modal-footer-border-width: var(--M-border);
+  --modal-footer-border-color: var(--default-border);
+
+  --text-field-border-width: var(--S-border);
+  --text-field-border-color: var(--default-border);
+
+  --scrapbook-slot-border-width: var(--L-border);
+  --scrapbook-slot-border-color: var(--default-border);
+  --scrapbook-slot-border-current-color: var(--accent-border-hover);
+
+  --modal-close-radius-top-left: var(--no-border);
+  --modal-close-radius-top-right: calc(var(--radius-modal) - var(--modal-border-width));
+  --modal-close-radius-bottom-right: var(--no-border);
+  --modal-close-radius-bottom-left: var(--no-border);
+}
+
+@theme {
+  --radius-nav-button: var(--L-border);
+  --radius-icon-button: var(--L-border);
+  --radius-user-button: 9999px;
+  --radius-google-button: var(--L-border);
+  --radius-popover: var(--XL-border);
+  --radius-sync-status: var(--radius-popover);
+  --radius-menu-item: var(--XL-border);
+  --radius-sidebar-item: var(--L-border);
+  --radius-notes: var(--L-border);
+  --radius-modal: var(--XL-border);
+  --radius-text-field: var(--L-border);
+}
+
+@utility navbar-border {
+  border-bottom: var(--navbar-border-width) solid var(--navbar-border-color);
+}
+@utility footer-border {
+  border-top: var(--footer-border-width) solid var(--footer-border-color);
+}
+@utility popover-border {
+  border: var(--popover-border-width) solid var(--popover-border-color);
+}
+@utility popover-grid-border {
+  border: var(--popover-grid-border-width) solid var(--popover-grid-border-color);
+}
+@utility icon-button-border {
+  border: var(--icon-button-border-width) solid var(--icon-button-border-color);
+}
+@utility user-button-border {
+  border: var(--user-button-border-width) solid var(--user-button-border-color);
+}
+@utility user-button-star-border {
+  stroke-width: calc(2 * var(--user-button-star-border-width));
+  stroke-linejoin: miter;
+  paint-order: stroke;
+  path {
+    vector-effect: non-scaling-stroke;
+  }
+}
+@utility scrapbook-slot-border {
+  border: var(--scrapbook-slot-border-width) solid var(--scrapbook-slot-border-color);
+}
+@utility border-sync-status {
+  border: var(--sync-status-border-width) solid var(--sync-status-border-color);
+}
+@utility border-mobile-menu {
+  border-top: var(--mobile-menu-border-width) solid var(--mobile-menu-border-color);
+  border-bottom: var(--mobile-menu-border-width) solid var(--mobile-menu-border-color);
+}
+@utility border-sheet {
+  border: var(--sheet-border-width) solid var(--sheet-border-color);
+}
+@utility border-cell-t {
+  border-top: var(--cell-border-width) solid var(--cell-border-color);
+}
+@utility border-cell-l {
+  border-left: var(--cell-border-width) solid var(--cell-border-color);
+}
+@utility sidebar-border {
+  border-right: var(--sidebar-border-width) solid var(--sidebar-border-color);
+}
+@utility border-sidebar-dropdown {
+  border-left: var(--sidebar-dropdown-border-width) solid var(--sidebar-dropdown-border-color);
+}
+@utility sidebar-unit-border {
+  border: var(--sidebar-unit-border-width) solid var(--sidebar-unit-border-color);
+}
+@utility border-notes {
+  border: var(--notes-border-width) solid var(--notes-border-color);
+}
+@utility modal-border {
+  border: var(--modal-border-width) solid var(--modal-border-color);
+}
+@utility rounded-modal-close {
+  border-radius:
+    var(--modal-close-radius-top-left)
+    var(--modal-close-radius-top-right)
+    var(--modal-close-radius-bottom-right)
+    var(--modal-close-radius-bottom-left);
+}
+@utility border-modal-footer {
+  border-top: var(--modal-footer-border-width) solid var(--modal-footer-border-color);
+}
+@utility border-text-field {
+  border: var(--text-field-border-width) solid var(--text-field-border-color);
+}
+@utility modal-header-border {
+  border-bottom: var(--modal-header-border-width) solid var(--modal-header-border-color);
+}
+@utility details-panel-open {
+  grid-template-rows: 1fr;
+  border-top: var(--cell-border-width) solid var(--cell-border-color);
+  transition: grid-template-rows var(--sheet-expand-duration) ease-in-out;
+}
+@utility details-panel-closed {
+  grid-template-rows: 0fr;
+  border-top: 0 solid var(--cell-border-color);
+  transition:
+    grid-template-rows var(--sheet-expand-duration) ease-in-out,
+    border-top-width 0s var(--sheet-expand-duration);
+}
+
+@layer base {
+  * {
+    border-color: var(--default-border);
+  }
+}

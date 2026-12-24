@@ -1,0 +1,237 @@
+@import "tailwindcss" source(none);
+@import "@fortawesome/fontawesome-svg-core/styles.css" layer(base);
+@import "tw-animate-css";
+@import "./typography.css";
+@import "./layout.css";
+@import "./borders.css";
+
+@source "../../(projects)";
+@source "../../../components/general";
+@source "../../../components/crusade/sheet";
+@source "../../../components/crusade/CrusadeFooter.tsx";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --primary: #0954AE;
+  --primary-light: #3D90F5;
+  --secondary: #3900BC;
+  --secondary-light: #9B70FF;
+  --background: #DAEBFF;
+  --background-overlay: color-mix(in oklab, var(--background), var(--primary) 20%);
+  --hero-background: var(--background);
+  --hero-foreground: var(--foreground);
+  --hero-paragraph-background: var(--background);
+  --navbar: #FFFFFF;
+  --foreground: #021327;
+  --popover: var(--navbar);
+  --popover-foreground: var(--foreground);
+  --popover-grid-background: var(--background);
+  --accent: color-mix(in oklab, var(--primary), var(--background) 80%);
+  --accent-foreground: var(--foreground);
+  --muted-foreground: var(--primary);
+  --keyb-ring: var(--primary-light);
+
+  --icon-button: var(--secondary);
+  --icon-button-foreground: #FFFFFF;
+  --icon-button-hover: color-mix(in oklab, var(--icon-button), var(--secondary-light) 80%);
+  --icon-button-hover-foreground: #FFFFFF;
+
+  --decal: color-mix(in oklab, var(--decal-foreground), #FFFFFF 60%);
+  --decal-foreground: var(--icon-button);
+  --decal-background: color-mix(in oklab, var(--decal-foreground), #FFFFFF 80%);
+
+  --delete: #FF0000;
+  --delete-foreground: #FFFFFF;
+  --delete-hover: color-mix(in oklab, var(--delete), #FFFFFF 40%);
+  --delete-hover-foreground: #021327;
+
+  --announcement-background: color-mix(in oklab, var(--delete), #000000 60%);
+  --announcement-stripe: #FF0000;
+  --announcement-foreground: #FFFF00;
+  
+  --background-overlay-opacity: 40%;
+  --hero-opacity: 40%;
+  --hero-paragraph-opacity: 60%;
+  --sidebar-opacity: 40%;
+  --sidebar-unit-opacity: 100%;
+  --sidebar-tab-open-opacity: 60%;
+  --modal-backdrop-opacity: 60%;
+  --text-field-placeholder-opacity: 60%;
+  --delete-selected-opacity: 40%;
+  --scrapbook-selected-opacity: 60%;
+  --user-button-hover-brightness: 100%;
+
+  --sync-status-background: var(--navbar);
+  --sync-status-foreground: var(--foreground);
+  --sync-status-icon: var(--icon-button);
+  --sync-status-error: var(--delete);
+  --sync-status-link: var(--sync-status-foreground);
+  --sync-status-link-hover: var(--sync-status-foreground);
+
+  --sidebar: var(--background);
+  --sidebar-foreground: color-mix(in oklab, var(--foreground), var(--primary) 40%);
+  --sidebar-tab-open: color-mix(in oklab, var(--primary), var(--sidebar) 20%);
+  --sidebar-option-hover: color-mix(in oklab, var(--primary), var(--sidebar) 80%);
+  --sidebar-option-pressed: var(--sidebar-tab-open);
+  --sidebar-unit: var(--navbar);
+  --sidebar-unit-foreground: var(--foreground);
+  --sidebar-unit-hover: var(--sidebar-option-hover);
+
+  --sheet-header-row-background: var(--accent);
+  --sheet-header-row-foreground: var(--foreground);
+  --unit-row-background: var(--navbar);
+  --unit-row-foreground: var(--sheet-header-row-foreground);
+  --unit-name-foreground: var(--unit-row-foreground);
+  --unit-stat-foreground: var(--unit-row-foreground);
+
+  --details-background: var(--decal-background);
+  --details-foreground: var(--sheet-header-row-foreground);
+  --details-muted-foreground: var(--decal-foreground);
+  --notes-background: var(--unit-row-background);
+  --notes-foreground: var(--unit-row-foreground);
+  --weapon-header-row-background: var(--decal);
+  --weapon-header-row-foreground: var(--decal-foreground);
+  --details-heading-foreground: var(--decal-foreground);
+  --ability-label-foreground: var(--decal-foreground);
+  --hidden-details-heading-foreground: color-mix(in oklab, var(--details-heading-foreground) 40%, var(--primary-light) 60%);
+  --hidden-details-item-foreground: var(--hidden-details-heading-foreground);
+
+  --modal: color-mix(in oklab, var(--primary), var(--background) 60%);
+  --modal-foreground: var(--foreground);
+  --modal-backdrop: color-mix(in oklab, var(--primary), var(--foreground) 80%);
+  --modal-header: var(--navbar);
+  --modal-header-foreground: var(--foreground);
+  
+  --add-unit-form: var(--modal);
+  --search-unit-form: var(--modal);
+  --text-field-background: var(--modal-header);
+  --text-field-foreground: var(--modal-foreground);
+  --text-field-placeholder: var(--text-field-foreground);
+
+  --scrapbook-slot: var(--background);
+}
+
+.dark {
+  --primary: #3D90F5;
+  --primary-light: #8BBCF9;
+  --background: #031C3A;
+  --navbar: #021327;
+  --foreground: #DAEBFF;
+
+  --decal: color-mix(in oklab, var(--decal-foreground), var(--secondary) 40%, #000000 40%);
+  --decal-foreground: color-mix(in oklab, var(--secondary), var(--foreground) 40%);
+  --decal-background: color-mix(in oklab, var(--decal-foreground), var(--secondary) 40%, #000000 60%);
+
+  --sidebar-tab-open: var(--background);
+
+  --modal: var(--background);
+  --modal-backdrop: var(--navbar);
+}
+
+@theme inline {
+  --color-brand-logo: var(--primary);
+  --color-brand-logo-hover: var(--primary-light);
+
+  --color-background: var(--background);
+  --color-background-overlay: var(--background-overlay);
+  --color-hero-background: var(--hero-background);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-paragraph-background: var(--hero-paragraph-background);
+  --color-navbar: var(--navbar);
+  --color-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover-grid-background: var(--popover-grid-background);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--keyb-ring);
+  --color-icon-button: var(--icon-button);
+  --color-icon-button-foreground: var(--icon-button-foreground);
+  --color-icon-button-hover: var(--icon-button-hover);
+  --color-icon-button-hover-foreground: var(--icon-button-hover-foreground);
+  --color-shrimp-count: var(--muted-foreground);
+  --color-sync-status-background: var(--sync-status-background);
+  --color-sync-status-foreground: var(--sync-status-foreground);
+  --color-sync-status-icon: var(--sync-status-icon);
+  --color-sync-status-error: var(--sync-status-error);
+  --color-sync-status-link: var(--sync-status-link);
+  --color-sync-status-link-hover: var(--sync-status-link-hover);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-tab-open: var(--sidebar-tab-open);
+  --color-sidebar-option-hover: var(--sidebar-option-hover);
+  --color-sidebar-option-pressed: var(--sidebar-option-pressed);
+  --color-sidebar-unit: var(--sidebar-unit);
+  --color-sidebar-unit-foreground: var(--sidebar-unit-foreground);
+  --color-sidebar-unit-hover: var(--sidebar-unit-hover);
+  
+  --color-sheet-header-row-background: var(--sheet-header-row-background);
+  --color-sheet-header-row-foreground: var(--sheet-header-row-foreground);
+  --color-unit-row-background: var(--unit-row-background);
+  --color-unit-row-foreground: var(--unit-row-foreground);
+  --color-unit-name-foreground: var(--unit-name-foreground);
+  --color-unit-stat-foreground: var(--unit-stat-foreground);
+
+  --color-details-background: var(--details-background);
+  --color-details-foreground: var(--details-foreground);
+  --color-details-muted-foreground: var(--details-muted-foreground);
+  --color-notes-background: var(--notes-background);
+  --color-notes-foreground: var(--notes-foreground);
+  --color-weapon-header-row-background: var(--weapon-header-row-background);
+  --color-weapon-header-row-foreground: var(--weapon-header-row-foreground);
+  --color-details-heading-foreground: var(--details-heading-foreground);
+  --color-ability-label-foreground: var(--ability-label-foreground);
+  --color-hidden-details-heading-foreground: var(--hidden-details-heading-foreground);
+  --color-hidden-details-item-foreground: var(--hidden-details-item-foreground);
+
+  --color-modal: var(--modal);
+  --color-modal-foreground: var(--modal-foreground);
+  --color-modal-backdrop: var(--modal-backdrop);
+  --color-modal-header: var(--modal-header);
+  --color-modal-header-foreground: var(--modal-header-foreground);
+  --color-add-unit-form: var(--add-unit-form);
+  --color-search-unit-form: var(--search-unit-form);
+  --color-text-field-background: var(--text-field-background);
+  --color-text-field-foreground: var(--text-field-foreground);
+  --color-text-field-placeholder: var(--text-field-placeholder);
+
+  --color-scrapbook-slot: var(--scrapbook-slot);
+
+  --color-delete: var(--delete);
+  --color-delete-foreground: var(--delete-foreground);
+  --color-delete-hover: var(--delete-hover);
+  --color-delete-hover-foreground: var(--delete-hover-foreground);
+
+  --color-announcement-background: var(--announcement-background);
+  --color-announcement-foreground: var(--announcement-foreground);
+
+  --font-noto: var(--font-noto-sans), sans-serif;
+  --font-cormorant: var(--font-cormorant_garamond), serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-noto);
+  font-weight: var(--noto-weight);
+  font-stretch: var(--noto-width);
+}
+
+@utility announcement-stripes {
+  background-color: var(--announcement-background);
+  background-image: linear-gradient(-45deg, var(--announcement-stripe) 25%, transparent 25% 50%, var(--announcement-stripe) 50% 75%, transparent 75%);
+  background-size: var(--spacing-announcement-stripe-size) var(--spacing-announcement-stripe-size);
+}
+
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
+@layer base {
+  button:not(:disabled),
+  input:is([type="checkbox"], [type="radio"]):not(:disabled) {
+    cursor: pointer;
+  }
+}

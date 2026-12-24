@@ -1,0 +1,197 @@
+:root {
+  --default-border: #8BBCF9;
+  --sidebar-inner-border: #0954AE;
+  --login-button-border: #3900BC;
+  --login-button-border-hover: #9B70FF;
+
+  --navbar-border-width: 0.2rem;
+  --navbar-border-color: var(--default-border);
+
+  --footer-border-width: var(--navbar-border-width);
+  --footer-border-color: var(--navbar-border-color);
+
+  --dropdown-border-width: 0.1rem;
+  --dropdown-border-color: var(--default-border);
+
+  --dropdown-grid-border-width: 0.1rem;
+  --dropdown-grid-border-color: var(--default-border);
+
+  --icon-button-border-width: 0rem;
+  --icon-button-border-color: var(--default-border);
+
+  --user-button-border-width: 0.2rem;
+  --user-button-border-color: var(--login-button-border);
+  --user-button-border-hover-color: var(--login-button-border-hover);
+  --user-button-star-border-width: 0.1rem;
+
+  --sync-status-border-width: var(--navbar-border-width);
+  --sync-status-border-color: var(--navbar-border-color);
+
+  --icon-box-border-width: 0rem;
+  --icon-box-border-color: var(--default-border);
+
+  --mobile-menu-border-width: 0.1rem;
+  --mobile-menu-border-color: var(--default-border);
+
+  --sheet-border-width: 0.2rem;
+  --sheet-border-color: var(--default-border);
+
+  --cell-border-width: 0.2rem;
+  --cell-border-color: var(--default-border);
+
+  --sidebar-border-width: 0.2rem;
+  --sidebar-border-color: var(--default-border);
+
+  --sidebar-dropdown-border-width: 0.2rem;
+  --sidebar-dropdown-border-color: var(--sidebar-inner-border);
+
+  --sidebar-unit-border-width: 0rem;
+  --sidebar-unit-border-color: var(--sidebar-inner-border);
+
+  --notes-border-width: 0.1rem;
+  --notes-border-color: var(--default-border);
+
+  --modal-border-width: 0.2rem;
+  --modal-border-color: var(--default-border);
+
+  --modal-header-border-width: 0.2rem;
+  --modal-header-border-color: var(--default-border);
+
+  --modal-footer-border-width: 0.2rem;
+  --modal-footer-border-color: var(--default-border);
+
+  --text-field-border-width: 0.1rem;
+  --text-field-border-color: var(--default-border);
+
+  --scrapbook-slot-border-width: 0.4rem;
+  --scrapbook-slot-border-color: var(--default-border);
+  --scrapbook-slot-border-current-color: var(--login-button-border-hover);
+
+  --modal-close-radius-top-left: 0rem;
+  --modal-close-radius-top-right: calc(var(--radius-modal) - var(--modal-border-width));
+  --modal-close-radius-bottom-right: 0rem;
+  --modal-close-radius-bottom-left: 0rem;
+}
+
+.dark {
+  --default-border: #063A74;
+}
+
+@theme {
+  --radius-nav-button: 0.4rem;
+  --radius-icon-button: 0.4rem;
+  --radius-user-button: 9999px;
+  --radius-google-button: 0.28rem; /* SVG radius */
+  --radius-dropdown: 1rem;
+  --radius-sync-status: var(--radius-dropdown);
+  --radius-menu-item: 0.4rem;
+  --radius-icon-box: 0.4rem;
+  --radius-sidebar-item: 0.4rem;
+  --radius-notes: 0.4rem;
+  --radius-modal: 1rem;
+  --radius-text-field: 0.2rem;
+}
+
+@utility navbar-border {
+  border-bottom: var(--navbar-border-width) solid var(--navbar-border-color);
+}
+@utility footer-border {
+  border-top: var(--footer-border-width) solid var(--footer-border-color);
+}
+@utility border-dropdown {
+  border: var(--dropdown-border-width) solid var(--dropdown-border-color);
+}
+@utility border-dropdown-grid {
+  border: var(--dropdown-grid-border-width) solid var(--dropdown-grid-border-color);
+}
+@utility icon-button-border {
+  border: var(--icon-button-border-width) solid var(--icon-button-border-color);
+}
+@utility user-button-border {
+  border: var(--user-button-border-width) solid var(--user-button-border-color);
+}
+/* The fill covers the inner half of the stroke, so it's drawn at twice the width */
+@utility user-button-star-border {
+  stroke-width: calc(2 * var(--user-button-star-border-width));
+  stroke-linejoin: miter;
+  paint-order: stroke;
+  path {
+    vector-effect: non-scaling-stroke;
+  }
+}
+@utility border-scrapbook-slot {
+  border: var(--scrapbook-slot-border-width) solid var(--scrapbook-slot-border-color);
+}
+@utility border-sync-status {
+  border: var(--sync-status-border-width) solid var(--sync-status-border-color);
+}
+@utility border-icon-box {
+  border: var(--icon-box-border-width) solid var(--icon-box-border-color);
+}
+@utility border-mobile-menu {
+  border-top: var(--mobile-menu-border-width) solid var(--mobile-menu-border-color);
+  border-bottom: var(--mobile-menu-border-width) solid var(--mobile-menu-border-color);
+}
+
+@utility border-sheet {
+  border: var(--sheet-border-width) solid var(--sheet-border-color);
+}
+@utility border-cell-t {
+  border-top: var(--cell-border-width) solid var(--cell-border-color);
+}
+@utility border-cell-l {
+  border-left: var(--cell-border-width) solid var(--cell-border-color);
+}
+
+@utility sidebar-border {
+  border-right: var(--sidebar-border-width) solid var(--sidebar-border-color);
+}
+@utility border-sidebar-dropdown {
+  border-left: var(--sidebar-dropdown-border-width) solid var(--sidebar-dropdown-border-color);
+}
+@utility sidebar-unit-border {
+  border: var(--sidebar-unit-border-width) solid var(--sidebar-unit-border-color);
+}
+
+@utility border-notes {
+  border: var(--notes-border-width) solid var(--notes-border-color);
+}
+
+@utility modal-border {
+  border: var(--modal-border-width) solid var(--modal-border-color);
+}
+@utility rounded-modal-close {
+  border-radius:
+    var(--modal-close-radius-top-left)
+    var(--modal-close-radius-top-right)
+    var(--modal-close-radius-bottom-right)
+    var(--modal-close-radius-bottom-left);
+}
+@utility border-modal-footer {
+  border-top: var(--modal-footer-border-width) solid var(--modal-footer-border-color);
+}
+@utility border-text-field {
+  border: var(--text-field-border-width) solid var(--text-field-border-color);
+}
+@utility modal-header-border {
+  border-bottom: var(--modal-header-border-width) solid var(--modal-header-border-color);
+}
+
+@utility details-panel-open {
+  grid-template-rows: 1fr;
+  border-top: var(--cell-border-width) solid var(--cell-border-color);
+  transition: grid-template-rows var(--sheet-expand-duration) ease-in-out;
+}
+@utility details-panel-closed {
+  grid-template-rows: 0fr;
+  border-top: 0 solid var(--cell-border-color);
+  transition:
+    grid-template-rows var(--sheet-expand-duration) ease-in-out,
+    border-top-width 0s var(--sheet-expand-duration);
+}
+
+@layer base {
+  * {
+    border-color: var(--default-border);
+  }
+}

@@ -1,4 +1,4 @@
-import type { Weapon } from "@/components/crusade/lab-3/data";
+import type { Weapon } from "@/components/labs/lab-3/data";
 import { define_sheet, SheetQueryError } from "@/app/api/csc-436/lab-3/_sheets/google-sheets";
 
 function number_or_text(value: string) {
