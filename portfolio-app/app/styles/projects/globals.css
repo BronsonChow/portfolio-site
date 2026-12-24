@@ -6,6 +6,7 @@
 @import "./borders.css";
 
 @source "../../(projects)";
+@source "../../global-not-found.tsx";
 @source "../../../components/general";
 @source "../../../components/crusade/sheet";
 @source "../../../components/crusade/CrusadeFooter.tsx";

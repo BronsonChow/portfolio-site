@@ -25,7 +25,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lab } = await params;
-  if (!is_lab(lab)) return {};
+  if (!is_lab(lab)) return { title: "Page Not Found" };
   return { title: `Lab ${lab.replace("lab-", "")} | CSC 436` };
 }
 

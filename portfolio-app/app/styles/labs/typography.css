@@ -21,6 +21,7 @@
 
   --text-home-title: var(--text-title);
   --text-vocaloid-title: var(--text-title);
+  --text-not-found-title: var(--text-title);
 
   /* crusade sheet */
   --text-hero-title: var(--text-title);
