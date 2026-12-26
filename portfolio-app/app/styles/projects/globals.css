@@ -89,7 +89,7 @@
   --supply-foreground: var(--accent-foreground);
   --supply-slider: color-mix(in oklab, var(--accent), var(--primary) 60%);
   --supply-slider-foreground: var(--icon-button-foreground);
-  --supply-add-on: color-mix(in oklab, var(--supply-slider), var(--icon-button) 40%, #FFFFFF 20%);
+  --supply-add-on: color-mix(in oklab, color-mix(in oklab, var(--supply-slider), var(--icon-button) 50%), #FFFFFF 20%);
   --supply-add-on-foreground: var(--icon-button-foreground);
 
   --details-background: var(--decal-background);
@@ -126,9 +126,9 @@
   --navbar: #021327;
   --foreground: #DAEBFF;
 
-  --decal: color-mix(in oklab, var(--decal-foreground), var(--secondary) 40%, #000000 40%);
+  --decal: color-mix(in oklab, color-mix(in oklab, var(--decal-foreground), var(--secondary) 66.67%), #000000 40%);
   --decal-foreground: color-mix(in oklab, var(--secondary), var(--foreground) 40%);
-  --decal-background: color-mix(in oklab, var(--decal-foreground), var(--secondary) 40%, #000000 60%);
+  --decal-background: color-mix(in oklab, var(--secondary), #000000 60%);
 
   --sidebar-tab-open: var(--background);
 
