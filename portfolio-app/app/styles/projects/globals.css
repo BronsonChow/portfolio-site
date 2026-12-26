@@ -28,6 +28,7 @@
   --popover: var(--navbar);
   --popover-foreground: var(--foreground);
   --popover-grid-background: var(--background);
+  --menu-item-icon: var(--primary);
   --accent: color-mix(in oklab, var(--primary), var(--background) 80%);
   --accent-foreground: var(--foreground);
   --muted-foreground: var(--primary);
@@ -52,6 +53,7 @@
   --announcement-foreground: #FFFF00;
   
   --background-overlay-opacity: 40%;
+  --menu-item-icon-opacity: 40%;
   --hero-opacity: 40%;
   --hero-paragraph-opacity: 60%;
   --sidebar-opacity: 40%;
@@ -150,6 +152,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover-grid-background: var(--popover-grid-background);
+  --color-menu-item-icon: var(--menu-item-icon);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted-foreground: var(--muted-foreground);

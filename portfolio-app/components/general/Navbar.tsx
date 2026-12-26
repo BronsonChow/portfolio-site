@@ -8,7 +8,7 @@ import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import { useTheme } from "next-themes";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSun, faMoon, faCaretDown } from "@fortawesome/free-solid-svg-icons";
+import { faSun, faMoon, faCaretDown, faUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import {
   site_projects,
   ext_projects,
@@ -48,10 +48,13 @@ const styles = {
 
   // menu items (global)
   menu_item:
-    "flex w-full flex-row gap-x-menu-item-gap rounded-menu-item p-menu-item-padding hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none",
+    "relative isolate flex h-full w-full flex-row gap-x-menu-item-gap overflow-hidden rounded-menu-item p-menu-item-padding hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none",
   menu_item_disabled:
-    "flex w-full flex-row gap-x-menu-item-gap rounded-menu-item p-menu-item-padding cursor-not-allowed opacity-50",
+    "relative isolate flex h-full w-full flex-row gap-x-menu-item-gap overflow-hidden rounded-menu-item p-menu-item-padding cursor-not-allowed opacity-50",
+  menu_item_icon:
+    "pointer-events-none absolute top-1/2 right-menu-item-icon-right mt-menu-item-icon-y -z-10 size-menu-item-icon -translate-y-1/2 text-menu-item-icon/(--menu-item-icon-opacity)",
   menu_item_title: "text-menu-title noto-menu-title",
+  menu_item_external: "ml-menu-item-external-gap size-menu-item-external text-muted-foreground",
   menu_item_description: "text-menu-description text-muted-foreground",
 
   // dark-mode & mobile dropdown button
@@ -248,11 +251,15 @@ function MobileMenu({
   );
 }
 
-function ListItem({ title, description, href, disabled }: NavItem) {
+function ListItem({ title, description, href, icon, external, disabled }: NavItem) {
   const content = (
     <>
+      {icon && <FontAwesomeIcon icon={icon} className={styles.menu_item_icon} />}
       <div className="flex flex-col items-start justify-center">
-        <span className={styles.menu_item_title}>{title}</span>
+        <span className={styles.menu_item_title}>
+          {title}
+          {external && <FontAwesomeIcon icon={faUpRightFromSquare} className={styles.menu_item_external} />}
+        </span>
         {description && (
           <span className={styles.menu_item_description}>{description}</span>
         )}
@@ -269,14 +276,14 @@ function ListItem({ title, description, href, disabled }: NavItem) {
     );
   }
 
-  const external = href.startsWith("http");
+  const new_tab = href.startsWith("http");
 
   return (
     <NavigationMenu.Link asChild>
       <Link
         href={href}
         className={styles.menu_item}
-        {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+        {...(new_tab && { target: "_blank", rel: "noopener noreferrer" })}
       >
         {content}
       </Link>

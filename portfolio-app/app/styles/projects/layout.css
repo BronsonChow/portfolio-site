@@ -41,7 +41,12 @@
   /* menu items (dropdowns and mobile menu) */
   --spacing-menu-item-padding: 0.4rem;
   --spacing-menu-item-gap: 0.4rem;
-  --spacing-mobile-menu-gap: var(--spacing-mobile-menu-gap);
+  --spacing-menu-item-icon: 4rem;
+  --spacing-menu-item-icon-right: 0.2rem;
+  --spacing-menu-item-icon-y: 0rem;
+  --spacing-menu-item-external: var(--text-menu-title);
+  --spacing-menu-item-external-gap: 0.4rem;
+  --spacing-mobile-menu-gap: var(--spacing-menu-item-gap);
 
   /* crusade sheet */
   --spacing-sheet-width: 39rem;
