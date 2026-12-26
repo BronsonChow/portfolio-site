@@ -3,7 +3,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import type { Unit } from "@/components/crusade/sheet/lib/data";
 import { create_local_store } from "@/lib/local-store";
-import { read_hide_scope } from "@/components/crusade/sheet/hooks/use-hide-scope";
+import { hide_scope } from "@/components/crusade/sheet/hooks/use-toggle-options";
 import { delete_unit_notes } from "@/components/crusade/sheet/hooks/use-unit-notes";
 import { mark_dirty } from "@/components/crusade/sheet/lib/sync-state";
 
@@ -97,7 +97,7 @@ export function useCustomUnits() {
   const add_units = useCallback((new_units: Omit<Unit, "id">[]) => {
     const units = store.read();
     const first_id = next_id(units);
-    const hidden_sections = read_hide_scope() === "army" ? army_hidden_store.read() : [];
+    const hidden_sections = hide_scope.read() === "army" ? army_hidden_store.read() : [];
     const created: Unit[] = new_units.map((unit, i) => ({ ...unit, id: first_id + i, hidden_sections }));
     store.write([...units, ...created]);
     mark_dirty();

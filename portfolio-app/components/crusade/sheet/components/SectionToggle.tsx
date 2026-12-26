@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { set_section_hidden } from "@/components/crusade/sheet/hooks/use-custom-units";
-import { useHideScope } from "@/components/crusade/sheet/hooks/use-hide-scope";
+import { hide_scope, useToggleOption } from "@/components/crusade/sheet/hooks/use-toggle-options";
 
 type SectionToggleProps = {
   unit_id: number;
@@ -15,8 +15,8 @@ type SectionToggleProps = {
 };
 
 export default function SectionToggle({ unit_id, section, title, hide, unit_only, className, children }: SectionToggleProps) {
-  const [hide_scope] = useHideScope();
-  const for_army = hide_scope === "army" && !unit_only;
+  const scope = useToggleOption(hide_scope);
+  const for_army = scope === "army" && !unit_only;
   const label = `${hide ? "Hide" : "Show"} ${title}${for_army ? " on all units" : ""}`;
 
   return (
