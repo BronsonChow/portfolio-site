@@ -67,6 +67,17 @@ export function set_chosen_size(unit_id: number, index: number) {
   mark_dirty();
 }
 
+export function set_add_on(unit_id: number, index: number, on: boolean) {
+  store.write(
+    store.read().map((unit) => {
+      if (unit.id !== unit_id) return unit;
+      const others = (unit.chosen_add_ons ?? []).filter((key) => key !== index);
+      return { ...unit, chosen_add_ons: on ? [...others, index] : others };
+    }),
+  );
+  mark_dirty();
+}
+
 export function apply_army_hidden() {
   const army_hidden = army_hidden_store.read();
   const units = store.read();

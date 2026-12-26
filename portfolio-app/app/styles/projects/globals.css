@@ -87,8 +87,10 @@
   --unit-stat-foreground: var(--unit-row-foreground);
   --supply-background: var(--accent);
   --supply-foreground: var(--accent-foreground);
-  --supply-slider: var(--icon-button);
+  --supply-slider: color-mix(in oklab, var(--accent), var(--primary) 60%);
   --supply-slider-foreground: var(--icon-button-foreground);
+  --supply-add-on: color-mix(in oklab, var(--supply-slider), var(--icon-button) 40%, #FFFFFF 20%);
+  --supply-add-on-foreground: var(--icon-button-foreground);
 
   --details-background: var(--decal-background);
   --details-foreground: var(--sheet-header-row-foreground);
@@ -182,6 +184,8 @@
   --color-supply-foreground: var(--supply-foreground);
   --color-supply-slider: var(--supply-slider);
   --color-supply-slider-foreground: var(--supply-slider-foreground);
+  --color-supply-add-on: var(--supply-add-on);
+  --color-supply-add-on-foreground: var(--supply-add-on-foreground);
 
   --color-details-background: var(--details-background);
   --color-details-foreground: var(--details-foreground);
