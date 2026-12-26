@@ -30,6 +30,7 @@
   --text-unit-name: 1.2rem;
   --text-stat: 1.2rem;
   --text-name-title: var(--text-unit-name);
+  --text-supply: var(--text-stat);
 
   --font-hero-title: var(--font-cormorant);
   --font-hero-subtitle: var(--font-noto);
@@ -38,6 +39,7 @@
   --font-unit-name: var(--font-noto);
   --font-stat: var(--font-noto);
   --font-name-title: var(--font-unit-name);
+  --font-supply: var(--font-stat);
 
   /* footer */
   --text-footer: 1rem;
@@ -197,6 +199,8 @@
   --noto-width-stat: var(--noto-width-sheet);
   --noto-weight-name-title: 600;
   --noto-width-name-title: var(--noto-width-table-header);
+  --noto-weight-supply: var(--noto-weight-stat);
+  --noto-width-supply: var(--noto-width-stat);
 
   /* unit details panel */
   --noto-weight-details-heading: 600;
@@ -306,6 +310,10 @@
 @utility noto-stat {
   font-weight: var(--noto-weight-stat);
   font-stretch: var(--noto-width-stat);
+}
+@utility noto-supply {
+  font-weight: var(--noto-weight-supply);
+  font-stretch: var(--noto-width-supply);
 }
 @utility noto-details-heading {
   font-weight: var(--noto-weight-details-heading);

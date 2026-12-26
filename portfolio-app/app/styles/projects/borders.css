@@ -78,6 +78,7 @@
 @theme {
   --radius-nav-button: var(--L-border);
   --radius-icon-button: var(--L-border);
+  --radius-supply: var(--radius-icon-button);
   --radius-user-button: 9999px;
   --radius-google-button: var(--L-border);
   --radius-popover: var(--XL-border);

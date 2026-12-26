@@ -62,6 +62,11 @@ export function set_section_hidden(section: string, hidden: boolean, unit_id?: n
   mark_dirty();
 }
 
+export function set_chosen_size(unit_id: number, index: number) {
+  store.write(store.read().map((unit) => (unit.id === unit_id ? { ...unit, chosen_size: index } : unit)));
+  mark_dirty();
+}
+
 export function apply_army_hidden() {
   const army_hidden = army_hidden_store.read();
   const units = store.read();

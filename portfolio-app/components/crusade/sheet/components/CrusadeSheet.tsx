@@ -25,7 +25,7 @@ export default function CrusadeSheet({ units, hidden_ids, delete_mode = false, s
         </p>
       </section>
 
-      <section className={styles.sheet} aria-labelledby="army-heading">
+      <section className={styles.army_sheet} aria-labelledby="army-heading">
         <h2 id="army-heading" className={styles.sheet_heading}>Local Army Datasheet</h2>
 
         <div className={styles.header_row}>

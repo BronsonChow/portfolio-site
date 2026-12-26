@@ -67,6 +67,10 @@
   --spacing-stat-column: 2.8rem;
   --spacing-delete-column: 2rem;
   --spacing-delete-icon: 1.4rem;
+  --spacing-supply-option: 3rem;
+  --spacing-supply-gap: 0.2rem;
+  --spacing-supply-strip: calc(var(--spacing-supply-gap) + var(--spacing-supply-option));
+  --container-supply-wide: 60rem;
 
   /* crusade sheet weapons table (details panel) */
   --spacing-weapon-name-shift: calc(var(--spacing-section-indent) - var(--spacing-cell-padding-x));
@@ -189,4 +193,5 @@
   --sidebar-duration: 200ms;
   --announcement-duration: 1s;
   --toggle-duration: 200ms;
+  --supply-duration: var(--toggle-duration);
 }

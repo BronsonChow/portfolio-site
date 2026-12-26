@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBook, faSquareMinus } from "@fortawesome/free-solid-svg-icons";
 import type { Unit } from "@/components/crusade/sheet/lib/data";
 import UnitDetails from "@/components/crusade/sheet/components/UnitDetails";
+import SupplyPicker from "@/components/crusade/sheet/components/SupplyPicker";
 import { stat_columns, styles } from "@/components/crusade/sheet/lib/styles";
 
 function format_stats(unit: Unit) {
@@ -30,6 +31,7 @@ export default function UnitRow({ unit, delete_mode = false, selected = false, o
 
   const row_class = [
     styles.row,
+    styles.unit_row,
     delete_mode ? styles.row_selectable : "",
     delete_mode && selected ? styles.row_selected : "",
   ].join(" ");
@@ -70,6 +72,7 @@ export default function UnitRow({ unit, delete_mode = false, selected = false, o
             <FontAwesomeIcon icon={faSquareMinus} className={styles.delete_icon} />
           </button>
         )}
+        <SupplyPicker unit={unit} />
       </div>
 
       <div

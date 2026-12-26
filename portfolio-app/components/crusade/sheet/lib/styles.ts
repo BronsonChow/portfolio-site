@@ -1,7 +1,7 @@
 import { delete_button, delete_button_icon, text_field, text_field_box } from "@/components/general/styles";
 
 export const styles = {
-  workspace_main: "flex min-w-0 flex-1 flex-col",
+  workspace_main: "@container flex min-w-0 flex-1 flex-col",
   confirm_list: "list-disc pl-8",
 
   abbr: "no-underline",
@@ -13,10 +13,12 @@ export const styles = {
   hero_paragraph: "mt-hero-paragraph-gap w-full bg-hero-paragraph-background/(--hero-paragraph-opacity) px-content-inset font-hero-paragraph text-hero-paragraph noto-hero-paragraph",
 
   sheet: "noto-sheet mx-auto mb-sheet-gutter w-sheet-width-mobile max-w-sheet-width border-sheet bg-navbar",
+  army_sheet: "noto-sheet relative right-[calc(var(--spacing-supply-strip)/2)] mx-auto mb-sheet-gutter w-[calc(var(--spacing-sheet-width-mobile)-var(--spacing-supply-strip))] max-w-sheet-width border-sheet bg-navbar @supply-wide:right-0 @supply-wide:w-sheet-width-mobile",
   sheet_heading: "px-cell-padding-x py-cell-padding-y font-sheet-heading text-sheet-heading noto-sheet-heading",
   empty: "border-cell-t px-cell-padding-x py-cell-padding-y text-muted-foreground",
 
   row: "flex border-cell-t",
+  unit_row: "relative",
   header_row: "flex bg-sheet-header-row-background text-sheet-header-row-foreground noto-table-header",
   name_title: "font-name-title text-name-title text-sheet-header-row-foreground noto-name-title",
   unit_item: "bg-unit-row-background text-unit-row-foreground",
@@ -122,6 +124,15 @@ export const search_unit_modal_styles = {
   faction_name: "border-cell-l text-muted-foreground",
   result: "cursor-pointer transition-colors hover:bg-accent has-checked:bg-accent has-checked:text-accent-foreground has-[[type=radio]:focus-visible]:outline-2 has-[[type=radio]:focus-visible]:-outline-offset-2 has-[[type=radio]:focus-visible]:outline-ring",
   result_label: "cursor-pointer",
+};
+
+export const supply_styles = {
+  slot: "absolute inset-y-0 left-[calc(100%+var(--sheet-border-width)+var(--spacing-supply-gap))] w-supply-option",
+  value: "absolute top-1/2 right-0 w-supply-option -translate-y-1/2 rounded-supply bg-supply-background py-cell-padding-y text-center font-supply text-supply text-supply-foreground noto-supply",
+  picker: "group/supply absolute top-1/2 right-0 z-10 w-supply-option -translate-y-1/2 overflow-hidden rounded-supply bg-supply-background transition-[width] duration-(--supply-duration) ease-in-out hover:w-[calc(var(--supply-count)*var(--spacing-supply-option))] has-focus-visible:w-[calc(var(--supply-count)*var(--spacing-supply-option))] data-open:w-[calc(var(--supply-count)*var(--spacing-supply-option))] motion-reduce:transition-none @supply-wide:right-auto @supply-wide:left-0",
+  strip: "relative flex -translate-x-[calc(var(--supply-picked)*var(--spacing-supply-option))] transition-transform duration-(--supply-duration) ease-in-out group-hover/supply:translate-x-0 group-has-focus-visible/supply:translate-x-0 group-data-open/supply:translate-x-0 motion-reduce:transition-none",
+  slider: "absolute inset-y-0 left-0 w-supply-option translate-x-[calc(var(--supply-picked)*100%)] rounded-supply bg-supply-slider transition-transform duration-(--supply-duration) ease-in-out motion-reduce:transition-none",
+  option: "relative w-supply-option shrink-0 cursor-pointer rounded-supply py-cell-padding-y text-center font-supply text-supply text-supply-foreground noto-supply transition-colors duration-(--supply-duration) aria-pressed:text-supply-slider-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
 };
 
 export const quantity_styles = {

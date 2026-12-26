@@ -85,6 +85,10 @@
   --unit-row-foreground: var(--sheet-header-row-foreground);
   --unit-name-foreground: var(--unit-row-foreground);
   --unit-stat-foreground: var(--unit-row-foreground);
+  --supply-background: var(--accent);
+  --supply-foreground: var(--accent-foreground);
+  --supply-slider: var(--icon-button);
+  --supply-slider-foreground: var(--icon-button-foreground);
 
   --details-background: var(--decal-background);
   --details-foreground: var(--sheet-header-row-foreground);
@@ -174,6 +178,10 @@
   --color-unit-row-foreground: var(--unit-row-foreground);
   --color-unit-name-foreground: var(--unit-name-foreground);
   --color-unit-stat-foreground: var(--unit-stat-foreground);
+  --color-supply-background: var(--supply-background);
+  --color-supply-foreground: var(--supply-foreground);
+  --color-supply-slider: var(--supply-slider);
+  --color-supply-slider-foreground: var(--supply-slider-foreground);
 
   --color-details-background: var(--details-background);
   --color-details-foreground: var(--details-foreground);

@@ -33,6 +33,7 @@ export type Unit = {
   save_invul: number | null;
   wounds: number;
   composition: Composition[];
+  chosen_size?: number;
   composition_desc?: string[];
   leader: string[] | null;
   orders?: number;
@@ -48,6 +49,11 @@ export type Unit = {
 
 export function is_weapon(entry: Weapon | Note): entry is Weapon {
   return "name" in entry;
+}
+
+// Unit sizes a unit can be fielded at, with their index in composition (add-ons aren't sizes)
+export function unit_sizes(unit: Unit) {
+  return unit.composition.flatMap((size, index) => (size.add_on ? [] : [{ ...size, index }]));
 }
 
 export type SheetAbilities = {
