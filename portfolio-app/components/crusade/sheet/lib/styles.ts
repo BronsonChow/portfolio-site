@@ -15,7 +15,6 @@ export const styles = {
   hero_paragraph: "mt-hero-paragraph-gap w-full bg-hero-paragraph-background/(--hero-paragraph-opacity) px-content-inset font-hero-paragraph text-hero-paragraph noto-hero-paragraph",
 
   sheet: "noto-sheet mx-auto mb-sheet-gutter w-sheet-width-mobile max-w-sheet-width border-sheet bg-navbar",
-  army_overview: `${army_width} mb-sheet-gutter min-h-army-overview border-sheet bg-navbar`,
   army_sheet: `noto-sheet ${army_width} mb-sheet-gutter border-sheet bg-navbar`,
   sheet_heading: "px-cell-padding-x py-cell-padding-y font-sheet-heading text-sheet-heading noto-sheet-heading",
   empty: "border-cell-t px-cell-padding-x py-cell-padding-y text-muted-foreground",
@@ -127,6 +126,21 @@ export const search_unit_modal_styles = {
   faction_name: "border-cell-l text-muted-foreground",
   result: "cursor-pointer transition-colors hover:bg-accent has-checked:bg-accent has-checked:text-accent-foreground has-[[type=radio]:focus-visible]:outline-2 has-[[type=radio]:focus-visible]:-outline-offset-2 has-[[type=radio]:focus-visible]:outline-ring",
   result_label: "cursor-pointer",
+};
+
+export const overview_styles = {
+  overview: "noto-sheet mx-auto mb-sheet-gutter w-sheet-width-mobile max-w-sheet-width border-sheet bg-navbar",
+  heading: "font-sheet-heading text-sheet-heading noto-sheet-heading",
+  toggle: "flex w-full cursor-pointer items-center gap-overview-caret-gap px-cell-padding-x py-cell-padding-y text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+  caret: "size-overview-caret shrink-0",
+  caret_motion: "transition-transform duration-(--overview-duration) motion-reduce:transition-none",
+  caret_open: "rotate-180",
+  fold: "grid",
+  fold_motion: "transition-[grid-template-rows] duration-(--overview-duration) ease-in-out motion-reduce:transition-none",
+  fold_open: "grid-rows-[1fr]",
+  fold_closed: "grid-rows-[0fr]",
+  fold_inner: "min-h-0 overflow-hidden",
+  body: "border-cell-t px-cell-padding-x py-cell-padding-y",
 };
 
 export const supply_styles = {
