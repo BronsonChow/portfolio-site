@@ -1,5 +1,7 @@
 import { delete_button, delete_button_icon, text_field, text_field_box } from "@/components/general/styles";
 
+const army_width = "relative right-[calc(var(--spacing-supply-strip)/2)] mx-auto w-[calc(var(--spacing-sheet-width-mobile)-var(--spacing-supply-strip))] max-w-sheet-width @supply-wide:right-0 @supply-wide:w-sheet-width-mobile";
+
 export const styles = {
   workspace_main: "@container flex min-w-0 flex-1 flex-col",
   confirm_list: "list-disc pl-8",
@@ -13,7 +15,8 @@ export const styles = {
   hero_paragraph: "mt-hero-paragraph-gap w-full bg-hero-paragraph-background/(--hero-paragraph-opacity) px-content-inset font-hero-paragraph text-hero-paragraph noto-hero-paragraph",
 
   sheet: "noto-sheet mx-auto mb-sheet-gutter w-sheet-width-mobile max-w-sheet-width border-sheet bg-navbar",
-  army_sheet: "noto-sheet relative right-[calc(var(--spacing-supply-strip)/2)] mx-auto mb-sheet-gutter w-[calc(var(--spacing-sheet-width-mobile)-var(--spacing-supply-strip))] max-w-sheet-width border-sheet bg-navbar @supply-wide:right-0 @supply-wide:w-sheet-width-mobile",
+  army_overview: `${army_width} mb-sheet-gutter min-h-army-overview border-sheet bg-navbar`,
+  army_sheet: `noto-sheet ${army_width} mb-sheet-gutter border-sheet bg-navbar`,
   sheet_heading: "px-cell-padding-x py-cell-padding-y font-sheet-heading text-sheet-heading noto-sheet-heading",
   empty: "border-cell-t px-cell-padding-x py-cell-padding-y text-muted-foreground",
 

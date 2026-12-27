@@ -52,6 +52,7 @@
   --spacing-sheet-width: 39rem;
   --spacing-sheet-width-mobile: 95%;
   --spacing-sheet-gutter: 1rem;
+  --spacing-army-overview: 8rem;
   --spacing-hero-paragraph-gap: 1rem;
   --spacing-details-padding-x: var(--spacing-cell-padding-x);
   --spacing-details-padding-y: var(--spacing-cell-padding-y);
