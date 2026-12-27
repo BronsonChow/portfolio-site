@@ -129,12 +129,9 @@ export const search_unit_modal_styles = {
 };
 
 export const overview_styles = {
-  overview: "noto-sheet mx-auto mb-sheet-gutter w-sheet-width-mobile max-w-sheet-width border-sheet bg-navbar",
+  overview: `noto-sheet ${army_width} mb-sheet-gutter border-sheet bg-navbar`,
   heading: "font-sheet-heading text-sheet-heading noto-sheet-heading",
   toggle: "flex w-full cursor-pointer items-center gap-overview-caret-gap px-cell-padding-x py-cell-padding-y text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
-  caret: "size-overview-caret shrink-0",
-  caret_motion: "transition-transform duration-(--overview-duration) motion-reduce:transition-none",
-  caret_open: "rotate-180",
   fold: "grid",
   fold_motion: "transition-[grid-template-rows] duration-(--overview-duration) ease-in-out motion-reduce:transition-none",
   fold_open: "grid-rows-[1fr]",

@@ -2,7 +2,8 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCaretDown, faCaretUp, faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
+import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
+import Caret from "@/components/general/Caret";
 import { is_weapon, type Note, type Unit } from "@/components/crusade/sheet/lib/data";
 import PersonalNotes from "@/components/crusade/sheet/components/PersonalNotes";
 import SectionToggle from "@/components/crusade/sheet/components/SectionToggle";
@@ -240,7 +241,7 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
               aria-controls={hidden_id}
             >
               Hidden Details
-              <FontAwesomeIcon icon={hidden_open ? faCaretUp : faCaretDown} />
+              <Caret size="size-details-caret" />
             </button>
           </h4>
           <div id={hidden_id} hidden={!hidden_open}>

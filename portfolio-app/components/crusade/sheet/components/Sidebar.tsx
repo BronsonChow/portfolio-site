@@ -6,7 +6,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faAnglesLeft,
   faArrowUpFromBracket,
-  faCaretDown,
   faClipboardUser,
   faDumpsterFire,
   faMagnifyingGlassPlus,
@@ -21,6 +20,7 @@ import {
   faUsersGear,
 } from "@fortawesome/free-solid-svg-icons";
 import type { Unit } from "@/components/crusade/sheet/lib/data";
+import Caret from "@/components/general/Caret";
 import SidebarTabContent, { type Tab } from "@/components/crusade/sheet/components/SidebarTabContent";
 
 const styles = {
@@ -35,8 +35,7 @@ const styles = {
 
   list: "flex flex-col gap-sidebar-gap overflow-y-auto overflow-x-hidden px-sidebar-padding pb-sidebar-padding",
   tab: "flex w-full items-center gap-sidebar-gap rounded-sidebar-item text-left font-sidebar text-sidebar-tab whitespace-nowrap transition-colors enabled:hover:bg-sidebar-option-hover focus-visible:outline-2 focus-visible:outline-ring aria-expanded:bg-sidebar-tab-open/(--sidebar-tab-open-opacity) disabled:cursor-not-allowed disabled:opacity-40",
-  caret: "mr-sidebar-padding size-sidebar-caret shrink-0 transition-transform duration-(--sidebar-duration)",
-  caret_open: "rotate-180",
+  caret: "mr-sidebar-padding",
   caret_hidden: "opacity-0",
 
   dropdown: "grid transition-[grid-template-rows] duration-(--sidebar-duration) ease-in-out",
@@ -165,10 +164,7 @@ export default function Sidebar({
           title={expanded ? undefined : tab.title}
         >
           <SidebarTabContent {...tab} expanded={expanded} />
-          <FontAwesomeIcon
-            icon={faCaretDown}
-            className={`${styles.caret} ${visible ? styles.caret_open : ""} ${expanded ? "" : styles.caret_hidden}`}
-          />
+          <Caret size="size-sidebar-caret" className={`${styles.caret} ${expanded ? "" : styles.caret_hidden}`} />
         </button>
 
         <div

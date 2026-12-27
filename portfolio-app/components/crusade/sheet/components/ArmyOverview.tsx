@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCaretDown } from "@fortawesome/free-solid-svg-icons";
+import Caret from "@/components/general/Caret";
 import { create_local_store } from "@/lib/local-store";
 import { overview_styles as styles } from "@/components/crusade/sheet/lib/styles";
 
@@ -29,7 +28,7 @@ export default function ArmyOverview() {
           aria-controls="overview-body"
         >
           Army Overview
-          <FontAwesomeIcon icon={faCaretDown} className={`${styles.caret} ${motion(styles.caret_motion)} ${open ? styles.caret_open : ""}`} />
+          <Caret size="size-overview-caret" animate={ready} />
         </button>
       </h2>
       <div id="overview-body" className={`${styles.fold} ${motion(styles.fold_motion)} ${open ? styles.fold_open : styles.fold_closed}`} inert={!open}>

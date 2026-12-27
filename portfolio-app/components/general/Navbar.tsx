@@ -8,13 +8,14 @@ import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import { useTheme } from "next-themes";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSun, faMoon, faCaretDown, faUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
+import { faSun, faMoon, faUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import {
   site_projects,
   ext_projects,
   csc_436,
   type NavItem,
 } from "@/data/navigation";
+import Caret from "@/components/general/Caret";
 import LoginModal from "@/components/general/LoginModal";
 import UserMenu from "@/components/general/UserMenu";
 
@@ -35,8 +36,7 @@ const styles = {
   menu_list: "group flex flex-1 list-none items-center justify-center gap-nav-button-gap",
   trigger:
     "group inline-flex min-h-nav-button w-max items-center justify-center rounded-nav-button bg-transparent px-nav-button-padding-x py-nav-button-padding-y text-nav noto-nav-button transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none data-[state=open]:bg-accent/50",
-  caret:
-    "relative top-px ml-1 size-caret transition duration-300 group-data-[state=open]:rotate-180",
+  caret: "relative top-px ml-1",
   content:
     "left-0 top-0 w-full bg-popover p-1 data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 md:absolute md:w-auto",
   popover_grid: "grid w-popover-width grid-cols-2 gap-popover-gap rounded-popover popover-grid-border bg-popover-grid-background p-popover-padding shadow",
@@ -112,7 +112,7 @@ export default function Navbar() {
             <NavigationMenu.List className={styles.menu_list}>
               <NavigationMenu.Item>
                 <NavigationMenu.Trigger className={styles.trigger} {...click_only_trigger}>
-                  Site Projects <FontAwesomeIcon icon={faCaretDown} className={styles.caret} />
+                  Site Projects <Caret size="size-caret" className={styles.caret} />
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content className={styles.content} {...click_only_panel}>
                   <ul className={styles.popover_grid}>
@@ -135,7 +135,7 @@ export default function Navbar() {
 
               <NavigationMenu.Item>
                 <NavigationMenu.Trigger className={styles.trigger} {...click_only_trigger}>
-                  External Projects <FontAwesomeIcon icon={faCaretDown} className={styles.caret} />
+                  External Projects <Caret size="size-caret" className={styles.caret} />
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content className={styles.content} {...click_only_panel}>
                   <ul className={styles.popover_grid}>
@@ -155,7 +155,7 @@ export default function Navbar() {
 
               <NavigationMenu.Item>
                 <NavigationMenu.Trigger className={styles.trigger} {...click_only_trigger}>
-                  CSC 436 <FontAwesomeIcon icon={faCaretDown} className={styles.caret} />
+                  CSC 436 <Caret size="size-caret" className={styles.caret} />
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content className={styles.content} {...click_only_panel}>
                   <ul className={styles.popover_grid}>

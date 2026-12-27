@@ -57,6 +57,7 @@
   --spacing-hero-paragraph-gap: 1rem;
   --spacing-details-padding-x: var(--spacing-cell-padding-x);
   --spacing-details-padding-y: var(--spacing-cell-padding-y);
+  --spacing-details-caret: 1rem;
   --spacing-section-hide-icon: 1.2rem;
   --spacing-section-indent: calc(var(--spacing-section-hide-icon) + 2 * var(--spacing-details-padding-x));
   --spacing-notes-box: 3rem;
@@ -198,6 +199,7 @@
 :root {
   --sheet-expand-duration: 100ms;
   --sidebar-duration: 200ms;
+  --caret-duration: 200ms;
   --announcement-duration: 1s;
   --toggle-duration: 200ms;
   --supply-duration: var(--toggle-duration);
