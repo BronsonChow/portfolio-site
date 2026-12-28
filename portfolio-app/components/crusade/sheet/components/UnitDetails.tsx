@@ -244,18 +244,20 @@ export default function UnitDetails({ unit }: { unit: Unit }) {
               <Caret size="size-details-caret" />
             </button>
           </h4>
-          <div id={hidden_id} hidden={!hidden_open}>
-            {hidden.length > 0 && <UnhideList unit_id={unit.id} items={hidden} />}
-            {hidden_weapons.length > 0 && (
-              <div className={`${styles.hidden_weapons} ${hidden_weapons.length > 1 ? styles.split : ""}`}>
-                {hidden_weapons.map(({ heading, items }, i) => (
-                  <div key={heading} className={i > 0 ? styles.split_right : undefined}>
-                    <h5 className={styles.hidden_subheading}>{heading}</h5>
-                    <UnhideList unit_id={unit.id} items={items} />
-                  </div>
-                ))}
-              </div>
-            )}
+          <div id={hidden_id} className={`${styles.hidden_fold} ${hidden_open ? styles.hidden_fold_open : styles.hidden_fold_closed}`} inert={!hidden_open}>
+            <div className={styles.hidden_fold_inner}>
+              {hidden.length > 0 && <UnhideList unit_id={unit.id} items={hidden} />}
+              {hidden_weapons.length > 0 && (
+                <div className={`${styles.hidden_weapons} ${hidden_weapons.length > 1 ? styles.split : ""}`}>
+                  {hidden_weapons.map(({ heading, items }, i) => (
+                    <div key={heading} className={i > 0 ? styles.split_right : undefined}>
+                      <h5 className={styles.hidden_subheading}>{heading}</h5>
+                      <UnhideList unit_id={unit.id} items={items} />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}

@@ -38,13 +38,13 @@ const styles = {
     "group inline-flex min-h-nav-button w-max items-center justify-center rounded-nav-button bg-transparent px-nav-button-padding-x py-nav-button-padding-y text-nav noto-nav-button transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none data-[state=open]:bg-accent/50",
   caret: "relative top-px ml-1",
   content:
-    "left-0 top-0 w-full bg-popover p-1 data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 md:absolute md:w-auto",
+    "left-0 top-0 w-full bg-popover p-1 data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 duration-(--collapse-duration) md:absolute md:w-auto",
   popover_grid: "grid w-popover-width grid-cols-2 gap-popover-gap rounded-popover popover-grid-border bg-popover-grid-background p-popover-padding shadow",
   dropdown_note: "text-menu-note text-muted-foreground",
   dropdown_note_link: "noto-menu-link text-foreground hover:underline",
   viewport_wrapper: "absolute top-full left-0 flex justify-center",
   viewport:
-    "relative box-content mt-popover-offset h-[var(--radix-navigation-menu-viewport-height)] w-full origin-top overflow-hidden rounded-popover popover-border bg-popover text-popover-foreground shadow data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:slide-in-from-top-4 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:slide-out-to-top-4 md:w-[var(--radix-navigation-menu-viewport-width)]",
+    "relative box-content mt-popover-offset h-[var(--radix-navigation-menu-viewport-height)] w-full origin-top overflow-hidden rounded-popover popover-border bg-popover text-popover-foreground shadow data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:slide-in-from-top-4 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:slide-out-to-top-4 duration-(--collapse-duration) md:w-[var(--radix-navigation-menu-viewport-width)]",
 
   // menu items (global)
   menu_item:
@@ -61,12 +61,12 @@ const styles = {
   icon_button:
     "inline-flex size-nav-button shrink-0 items-center justify-center rounded-icon-button icon-button-border bg-icon-button text-icon-button-foreground transition-colors hover:bg-icon-button-hover hover:text-icon-button-hover-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
   hamburger_line:
-    "absolute left-0 h-0.5 w-full rounded-full bg-current transition-all duration-300",
+    "absolute left-0 h-0.5 w-full rounded-full bg-current transition-all duration-(--collapse-duration)",
 
   // mobile menu
   mobile_menu:
     "fixed top-navbar-height right-0 bottom-0 left-0 z-40 flex flex-col overflow-hidden noto-navbar border-mobile-menu bg-navbar/95 backdrop-blur-lg supports-[backdrop-filter]:bg-navbar/80 md:hidden",
-  mobile_menu_inner: "size-full overflow-y-auto p-navbar-padding ease-out animate-in zoom-in-[0.97]",
+  mobile_menu_inner: "size-full overflow-y-auto p-navbar-padding ease-out animate-in zoom-in-[0.97] duration-(--collapse-duration)",
   mobile_menu_label: "text-menu-label",
 };
 

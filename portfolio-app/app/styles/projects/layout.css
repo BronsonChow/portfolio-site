@@ -197,11 +197,14 @@
 }
 
 :root {
-  --sheet-expand-duration: 100ms;
-  --sidebar-duration: 200ms;
-  --caret-duration: 200ms;
+  --collapse-duration: 100ms;
   --announcement-duration: 1s;
   --toggle-duration: 200ms;
   --supply-duration: var(--toggle-duration);
-  --overview-duration: var(--sidebar-duration);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --collapse-duration: 0s;
+  }
 }

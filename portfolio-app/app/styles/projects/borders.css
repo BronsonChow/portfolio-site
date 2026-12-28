@@ -169,14 +169,14 @@
 @utility details-panel-open {
   grid-template-rows: 1fr;
   border-top: var(--cell-border-width) solid var(--cell-border-color);
-  transition: grid-template-rows var(--sheet-expand-duration) ease-in-out;
+  transition: grid-template-rows var(--collapse-duration) ease-in-out;
 }
 @utility details-panel-closed {
   grid-template-rows: 0fr;
   border-top: 0 solid var(--cell-border-color);
   transition:
-    grid-template-rows var(--sheet-expand-duration) ease-in-out,
-    border-top-width 0s var(--sheet-expand-duration);
+    grid-template-rows var(--collapse-duration) ease-in-out,
+    border-top-width 0s var(--collapse-duration);
 }
 
 @layer base {

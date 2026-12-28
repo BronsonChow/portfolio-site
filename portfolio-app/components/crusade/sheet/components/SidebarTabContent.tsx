@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 const styles = {
   tab_icon_box: "flex size-sidebar-icon-box shrink-0 items-center justify-center",
   tab_icon: "size-sidebar-icon",
-  tab_label: "min-w-0 flex-1 truncate transition-opacity duration-(--sidebar-duration)",
+  tab_label: "min-w-0 flex-1 truncate transition-opacity duration-(--collapse-duration)",
   tab_label_shown: "opacity-100",
   tab_label_hidden: "opacity-0",
 };

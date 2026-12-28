@@ -24,13 +24,13 @@ import Caret from "@/components/general/Caret";
 import SidebarTabContent, { type Tab } from "@/components/crusade/sheet/components/SidebarTabContent";
 
 const styles = {
-  aside: "noto-sidebar sticky top-sidebar-top flex h-sidebar-height shrink-0 flex-col overflow-hidden sidebar-border bg-sidebar/(--sidebar-opacity) text-sidebar-foreground transition-[width] duration-(--sidebar-duration) ease-in-out",
+  aside: "noto-sidebar sticky top-sidebar-top flex h-sidebar-height shrink-0 flex-col overflow-hidden sidebar-border bg-sidebar/(--sidebar-opacity) text-sidebar-foreground transition-[width] duration-(--collapse-duration) ease-in-out",
   aside_open: "w-sidebar-width",
   aside_closed: "w-sidebar-collapsed",
 
   header: "flex justify-end p-sidebar-padding",
   collapse_button: "inline-flex size-sidebar-icon-box shrink-0 items-center justify-center rounded-sidebar-item transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring",
-  collapse_icon: "size-sidebar-icon transition-transform duration-(--sidebar-duration)",
+  collapse_icon: "size-sidebar-icon transition-transform duration-(--collapse-duration)",
   collapse_icon_closed: "rotate-180",
 
   list: "flex flex-col gap-sidebar-gap overflow-y-auto overflow-x-hidden px-sidebar-padding pb-sidebar-padding",
@@ -38,7 +38,7 @@ const styles = {
   caret: "mr-sidebar-padding",
   caret_hidden: "opacity-0",
 
-  dropdown: "grid transition-[grid-template-rows] duration-(--sidebar-duration) ease-in-out",
+  dropdown: "grid transition-[grid-template-rows] duration-(--collapse-duration) ease-in-out",
   dropdown_open: "grid-rows-[1fr]",
   dropdown_closed: "grid-rows-[0fr]",
   dropdown_inner: "min-h-0 overflow-hidden",

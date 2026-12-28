@@ -5,4 +5,4 @@ export const delete_button = "pointer-events-auto inline-flex items-center gap-d
 export const delete_button_icon = "size-delete-button-icon";
 
 export const caret = "shrink-0 in-aria-expanded:rotate-180";
-export const caret_motion = "transition-transform duration-(--caret-duration) motion-reduce:transition-none";
+export const caret_motion = "transition-transform duration-(--collapse-duration)";
