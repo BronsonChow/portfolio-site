@@ -97,6 +97,7 @@
   --spacing-sidebar-padding: 0.4rem;
   --spacing-sidebar-icon-box: 2.4rem;
   --spacing-sidebar-collapsed: calc(var(--spacing-sidebar-icon-box) + 2 * var(--spacing-sidebar-padding) + var(--sidebar-border-width));
+  --spacing-sidebar-overlap: calc(var(--spacing-sidebar-width) - var(--spacing-sidebar-collapsed));
   --spacing-sidebar-icon: 1.6rem;
   --spacing-sidebar-gap: 0rem;
   --spacing-sidebar-caret: var(--spacing-caret);
@@ -107,6 +108,7 @@
   --spacing-sidebar-unit-x: 0.4rem;
   --spacing-sidebar-unit-y: 0rem;
   --spacing-sidebar-units-gap: 0.4rem;
+  --blur-sidebar: 3.9px;
 
   /* modals */
   --spacing-modal-width: 39rem;

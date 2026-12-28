@@ -24,8 +24,8 @@ import Caret from "@/components/general/Caret";
 import SidebarTabContent, { type Tab } from "@/components/crusade/sheet/components/SidebarTabContent";
 
 const styles = {
-  aside: "noto-sidebar sticky top-sidebar-top flex h-sidebar-height shrink-0 flex-col overflow-hidden sidebar-border bg-sidebar/(--sidebar-opacity) text-sidebar-foreground transition-[width] duration-(--collapse-duration) ease-in-out",
-  aside_open: "w-sidebar-width",
+  aside: "noto-sidebar sticky top-sidebar-top z-20 flex h-sidebar-height shrink-0 flex-col overflow-hidden sidebar-border bg-sidebar/(--sidebar-opacity) text-sidebar-foreground backdrop-blur-sidebar transition-[width,margin-right] duration-(--collapse-duration) ease-in-out",
+  aside_open: "-mr-sidebar-overlap w-sidebar-width",
   aside_closed: "w-sidebar-collapsed",
 
   header: "flex justify-end p-sidebar-padding",
