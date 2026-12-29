@@ -142,6 +142,8 @@ export const overview_styles = {
   fold_closed: "grid-rows-[0fr]",
   fold_inner: "min-h-0 overflow-hidden",
   body: "border-cell-t px-cell-padding-x py-cell-padding-y",
+  label: "text-overview-label text-overview-label-foreground noto-overview-label",
+  value: "text-overview-value text-overview-value-foreground noto-overview-value",
 };
 
 export const supply_styles = {

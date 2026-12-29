@@ -67,6 +67,10 @@
   --font-weapon-abilities: var(--font-noto);
   --font-weapon-title: var(--font-weapon-header);
 
+  /* army overview */
+  --text-overview-label: 1.2rem;
+  --text-overview-value: var(--text-overview-label);
+
   /* personal notes box */
   --text-notes: 1rem;
   --font-notes: var(--font-noto);
@@ -223,6 +227,12 @@
   --noto-weight-weapon-title: var(--noto-weight-weapon-header);
   --noto-width-weapon-title: var(--noto-width-weapon-header);
   --noto-width-weapon-abilities: var(--noto-width-details);
+
+  /* army overview */
+  --noto-weight-overview-label: var(--noto-weight-sheet);
+  --noto-width-overview-label: var(--noto-width-sheet);
+  --noto-weight-overview-value: 800;
+  --noto-width-overview-value: var(--noto-width-overview-label);
 }
 
 @utility noto-navbar {
@@ -338,6 +348,14 @@
 @utility noto-weapon-title {
   font-weight: var(--noto-weight-weapon-title);
   font-stretch: var(--noto-width-weapon-title);
+}
+@utility noto-overview-label {
+  font-weight: var(--noto-weight-overview-label);
+  font-stretch: var(--noto-width-overview-label);
+}
+@utility noto-overview-value {
+  font-weight: var(--noto-weight-overview-value);
+  font-stretch: var(--noto-width-overview-value);
 }
 @utility noto-weapon-name {
   font-weight: var(--noto-weight-weapon-name);

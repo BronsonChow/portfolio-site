@@ -62,6 +62,13 @@ export function unit_add_ons(unit: Unit) {
   );
 }
 
+export function unit_supply(unit: Unit) {
+  const sizes = unit_sizes(unit);
+  const picked = sizes.find((size) => size.index === unit.chosen_size) ?? sizes[0];
+  const added = unit_add_ons(unit).reduce((sum, add_on) => sum + (add_on.on ? add_on.supply_limit : 0), 0);
+  return (picked?.supply_limit ?? 0) + added;
+}
+
 export type SheetAbilities = {
   abilities: Abilities | null;
   orders: string | null;

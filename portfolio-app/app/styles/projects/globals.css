@@ -65,6 +65,9 @@
   --scrapbook-selected-opacity: 60%;
   --user-button-hover-brightness: 100%;
 
+  --SBTO-adjust: 40%;
+  --SBOH-adjust: 40%;
+
   --sync-status-background: var(--navbar);
   --sync-status-foreground: var(--foreground);
   --sync-status-icon: var(--icon-button);
@@ -74,8 +77,8 @@
 
   --sidebar: var(--background);
   --sidebar-foreground: color-mix(in oklab, var(--foreground), var(--primary) 40%);
-  --sidebar-tab-open: color-mix(in oklab, var(--primary), var(--sidebar) 20%);
-  --sidebar-option-hover: color-mix(in oklab, var(--primary), var(--sidebar) 80%);
+  --sidebar-tab-open: color-mix(in oklab, var(--secondary), #FFFFFF var(--SBTO-adjust));
+  --sidebar-option-hover: color-mix(in oklab, var(--sidebar-tab-open), #FFFFFF var(--SBOH-adjust));
   --sidebar-option-pressed: var(--sidebar-tab-open);
   --sidebar-unit: var(--navbar);
   --sidebar-unit-foreground: var(--foreground);
@@ -106,6 +109,9 @@
   --hidden-details-heading-foreground: color-mix(in oklab, var(--details-heading-foreground) 40%, var(--primary-light) 60%);
   --hidden-details-item-foreground: var(--hidden-details-heading-foreground);
 
+  --overview-label-foreground: var(--foreground);
+  --overview-value-foreground: var(--sidebar-foreground);
+
   --modal: color-mix(in oklab, var(--primary), var(--background) 60%);
   --modal-foreground: var(--foreground);
   --modal-backdrop: color-mix(in oklab, var(--primary), var(--foreground) 80%);
@@ -128,11 +134,12 @@
   --navbar: #021327;
   --foreground: #DAEBFF;
 
+  --SBTO-adjust: 10%;
+  --SBOH-adjust: 10%;
+
   --decal: color-mix(in oklab, color-mix(in oklab, var(--decal-foreground), var(--secondary) 66.67%), #000000 40%);
   --decal-foreground: color-mix(in oklab, var(--secondary), var(--foreground) 40%);
   --decal-background: color-mix(in oklab, var(--secondary), #000000 60%);
-
-  --sidebar-tab-open: var(--background);
 
   --modal: var(--background);
   --modal-backdrop: var(--navbar);
@@ -201,6 +208,9 @@
   --color-ability-label-foreground: var(--ability-label-foreground);
   --color-hidden-details-heading-foreground: var(--hidden-details-heading-foreground);
   --color-hidden-details-item-foreground: var(--hidden-details-item-foreground);
+
+  --color-overview-label-foreground: var(--overview-label-foreground);
+  --color-overview-value-foreground: var(--overview-value-foreground);
 
   --color-modal: var(--modal);
   --color-modal-foreground: var(--modal-foreground);

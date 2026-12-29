@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { unit_add_ons, unit_sizes, type Composition, type Unit } from "@/components/crusade/sheet/lib/data";
+import { unit_add_ons, unit_sizes, unit_supply, type Composition, type Unit } from "@/components/crusade/sheet/lib/data";
 import { set_add_on, set_chosen_size } from "@/components/crusade/sheet/hooks/use-custom-units";
 import { supply_styles as styles } from "@/components/crusade/sheet/lib/styles";
 
@@ -37,7 +37,7 @@ export default function SupplyPicker({ unit }: { unit: Unit }) {
 
   const picked = Math.max(0, sizes.findIndex((size) => size.index === unit.chosen_size));
   const added = add_ons.reduce((sum, add_on) => sum + (add_on.on ? add_on.supply_limit : 0), 0);
-  const total = sizes[picked].supply_limit + added;
+  const total = unit_supply(unit);
 
   const choose = (e: MouseEvent, i: number) => {
     if (i !== picked) set_chosen_size(unit.id, sizes[i].index);
