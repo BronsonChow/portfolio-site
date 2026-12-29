@@ -8,7 +8,7 @@ import { overview_styles as styles } from "@/components/crusade/sheet/lib/styles
 
 const open_store = create_local_store("crusade-overview-open", true, (data) => data !== false);
 
-export default function ArmyOverview({ units }: { units: Unit[] }) {
+export default function ArmyOverview({ units, shown }: { units: Unit[]; shown: Unit[] }) {
   const open = useSyncExternalStore(open_store.subscribe, open_store.read, () => true);
   const [ready, set_ready] = useState(false);
   const motion = (classes: string) => (ready ? classes : "");
@@ -18,7 +18,7 @@ export default function ArmyOverview({ units }: { units: Unit[] }) {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  const supply = units.reduce((sum, unit) => sum + unit_supply(unit), 0);
+  const total = (list: Unit[]) => list.reduce((sum, unit) => sum + unit_supply(unit), 0);
 
   return (
     <section className={styles.overview} aria-labelledby="overview-heading">
@@ -38,7 +38,10 @@ export default function ArmyOverview({ units }: { units: Unit[] }) {
         <div className={styles.fold_inner}>
           <div className={styles.body}>
             <p className={styles.label}>
-              Current Army Supply Point Total : <span className={styles.value}>{supply}</span>
+              Current Army Supply Point Total : <span className={styles.value}>{total(shown)}</span>
+            </p>
+            <p className={styles.label}>
+              Whole Army Supply Point Total : <span className={styles.value}>{total(units)}</span>
             </p>
           </div>
         </div>
