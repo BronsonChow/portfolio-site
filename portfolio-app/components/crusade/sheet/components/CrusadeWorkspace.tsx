@@ -13,13 +13,9 @@ import SyncStatus from "@/components/crusade/sheet/components/SyncStatus";
 import ConfirmDialog from "@/components/general/ConfirmDialog";
 import { sheet_unit_to_unit } from "@/components/crusade/sheet/lib/data";
 import { styles } from "@/components/crusade/sheet/lib/styles";
-import { useCustomUnits } from "@/components/crusade/sheet/hooks/use-custom-units";
+import { set_units_hidden, useCustomUnits } from "@/components/crusade/sheet/hooks/use-custom-units";
 
 const EMPTY_IDS: ReadonlySet<number> = new Set();
-
-function without(ids: ReadonlySet<number>, removed: ReadonlySet<number>) {
-  return new Set([...ids].filter((id) => !removed.has(id)));
-}
 
 function toggled(ids: ReadonlySet<number>, id: number) {
   const next = new Set(ids);
@@ -34,7 +30,7 @@ export default function CrusadeWorkspace() {
     () => custom_units.toSorted((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })),
     [custom_units],
   );
-  const [hidden_ids, set_hidden_ids] = useState<ReadonlySet<number>>(EMPTY_IDS);
+  const hidden_ids = useMemo(() => new Set(units.filter((unit) => unit.hidden).map((unit) => unit.id)), [units]);
   const [toggle_options_open, set_toggle_options_open] = useState(false);
   const [adding_unit, set_adding_unit] = useState(false);
   const [searching_unit, set_searching_unit] = useState(false);
@@ -62,25 +58,19 @@ export default function CrusadeWorkspace() {
   const delete_selected = () => {
     const ids = new Set(selected_units.map((unit) => unit.id));
     remove_units(ids);
-    set_hidden_ids((current) => without(current, ids));
     set_confirming_delete_selected(false);
     exit_delete_mode();
   };
 
   const delete_all = () => {
     remove_all();
-    set_hidden_ids(EMPTY_IDS);
     set_confirming_delete_all(false);
     exit_delete_mode();
   };
 
-  const toggle_unit = (id: number) => set_hidden_ids((current) => toggled(current, id));
+  const toggle_unit = (id: number) => set_units_hidden([id], !hidden_ids.has(id));
 
-  const toggle_all = () => {
-    set_hidden_ids((current) =>
-      current.size > 0 ? new Set() : new Set(units.map((unit) => unit.id)),
-    );
-  };
+  const toggle_all = () => set_units_hidden(units.map((unit) => unit.id), hidden_ids.size === 0);
 
   return (
     <>

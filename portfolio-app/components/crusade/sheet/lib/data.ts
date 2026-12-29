@@ -46,6 +46,7 @@ export type Unit = {
   abilities?: Abilities;
   det_abilities?: string[] | null;
   hidden_sections?: string[];
+  hidden?: boolean;
 };
 
 export function is_weapon(entry: Weapon | Note): entry is Weapon {

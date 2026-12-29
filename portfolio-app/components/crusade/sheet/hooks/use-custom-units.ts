@@ -78,6 +78,12 @@ export function set_add_on(unit_id: number, index: number, on: boolean) {
   mark_dirty();
 }
 
+export function set_units_hidden(ids: Iterable<number>, hidden: boolean) {
+  const changed = new Set(ids);
+  store.write(store.read().map((unit) => (changed.has(unit.id) ? { ...unit, hidden: hidden || undefined } : unit)));
+  mark_dirty();
+}
+
 export function apply_army_hidden() {
   const army_hidden = army_hidden_store.read();
   const units = store.read();
