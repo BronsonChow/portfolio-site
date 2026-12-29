@@ -143,6 +143,8 @@
   --decal-foreground: color-mix(in oklab, var(--secondary), var(--foreground) 40%);
   --decal-background: color-mix(in oklab, var(--secondary), #000000 60%);
 
+  --notes-background: var(--accent);
+
   --modal: var(--background);
   --modal-backdrop: var(--navbar);
 }

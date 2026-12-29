@@ -76,7 +76,7 @@ export const styles = {
   ability_label: "noto-details-label text-ability-label-foreground",
   split: "grid grid-cols-2",
   split_right: "border-cell-l",
-  notes_wrap: "px-details-padding-x pt-notes-top pb-details-padding-y",
+  notes_wrap: "px-details-padding-x pt-notes-top pb-notes-bottom",
   notes_box: "block min-h-notes-box w-full resize-y rounded-notes border-notes bg-notes-background px-cell-padding-x py-cell-padding-y font-notes text-notes text-notes-foreground noto-notes focus-visible:outline-2 focus-visible:outline-ring",
 
   table_wrap: "overflow-x-auto",
@@ -141,9 +141,10 @@ export const overview_styles = {
   fold_open: "grid-rows-[1fr]",
   fold_closed: "grid-rows-[0fr]",
   fold_inner: "min-h-0 overflow-hidden",
-  body: "border-cell-t bg-overview-body-background px-cell-padding-x py-cell-padding-y",
+  body: "border-cell-t bg-overview-body-background px-cell-padding-x pt-cell-padding-y pb-notes-bottom",
   label: "text-overview-label text-overview-label-foreground noto-overview-label",
   value: "text-overview-value text-overview-value-foreground noto-overview-value",
+  notes_box: `mt-overview-notes-gap ${styles.notes_box}`,
 };
 
 export const supply_styles = {

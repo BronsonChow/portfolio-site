@@ -54,6 +54,7 @@
   --spacing-sheet-gutter: 1rem;
   --spacing-overview-caret: var(--spacing-caret);
   --spacing-overview-caret-gap: 0.4rem;
+  --spacing-overview-notes-gap: var(--spacing-cell-padding-y);
   --spacing-hero-paragraph-gap: 1rem;
   --spacing-details-padding-x: var(--spacing-cell-padding-x);
   --spacing-details-padding-y: var(--spacing-cell-padding-y);
@@ -62,6 +63,7 @@
   --spacing-section-indent: calc(var(--spacing-section-hide-icon) + 2 * var(--spacing-details-padding-x));
   --spacing-notes-box: 3rem;
   --spacing-notes-top: var(--spacing-cell-padding-y);
+  --spacing-notes-bottom: var(--spacing-cell-padding-x);
   --spacing-cell-padding-x: 0.4rem;
   --spacing-cell-padding-y: 0.2rem;
   --spacing-name-column: 10rem;

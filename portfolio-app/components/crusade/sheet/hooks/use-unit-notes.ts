@@ -3,6 +3,8 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { mark_dirty } from "@/components/crusade/sheet/lib/sync-state";
 
+export const ARMY_NOTES_ID = 0;
+
 const KEY_PREFIX = "crusade-notes:";
 const listeners = new Set<() => void>();
 const memory = new Map<string, string>();
