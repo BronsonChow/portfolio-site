@@ -15,13 +15,13 @@ export const styles = {
   hero_paragraph: "mt-hero-paragraph-gap w-full bg-hero-paragraph-background/(--hero-paragraph-opacity) px-content-inset font-hero-paragraph text-hero-paragraph noto-hero-paragraph",
 
   sheet: "noto-sheet mx-auto mb-sheet-gutter w-sheet-width-mobile max-w-sheet-width border-sheet bg-navbar",
-  army_sheet: `noto-sheet ${army_width} mb-sheet-gutter border-sheet bg-navbar`,
+  army_sheet: `noto-sheet ${army_width} mb-sheet-gutter border-sheet bg-army-sheet-background`,
   sheet_heading: "px-cell-padding-x py-cell-padding-y font-sheet-heading text-sheet-heading noto-sheet-heading",
   empty: "border-cell-t px-cell-padding-x py-cell-padding-y text-muted-foreground",
 
   row: "flex border-cell-t",
   unit_row: "relative",
-  header_row: "flex bg-sheet-header-row-background text-sheet-header-row-foreground noto-table-header",
+  header_row: "flex bg-sheet-header-row-background text-sheet-header-row-foreground noto-table-header [h2+&]:border-cell-t",
   name_title: "font-name-title text-name-title text-sheet-header-row-foreground noto-name-title",
   unit_item: "bg-unit-row-background text-unit-row-foreground",
   unit_name_color: "text-unit-name-foreground",
@@ -133,7 +133,7 @@ export const search_unit_modal_styles = {
 };
 
 export const overview_styles = {
-  overview: `noto-sheet ${army_width} mb-sheet-gutter border-sheet bg-navbar`,
+  overview: `noto-sheet ${army_width} mb-sheet-gutter border-sheet bg-army-sheet-background`,
   heading: "font-sheet-heading text-sheet-heading noto-sheet-heading",
   toggle: "flex w-full cursor-pointer items-center gap-overview-caret-gap px-cell-padding-x py-cell-padding-y text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
   fold: "grid",
@@ -141,7 +141,7 @@ export const overview_styles = {
   fold_open: "grid-rows-[1fr]",
   fold_closed: "grid-rows-[0fr]",
   fold_inner: "min-h-0 overflow-hidden",
-  body: "border-cell-t px-cell-padding-x py-cell-padding-y",
+  body: "border-cell-t bg-overview-body-background px-cell-padding-x py-cell-padding-y",
   label: "text-overview-label text-overview-label-foreground noto-overview-label",
   value: "text-overview-value text-overview-value-foreground noto-overview-value",
 };

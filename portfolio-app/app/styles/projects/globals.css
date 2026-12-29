@@ -109,6 +109,8 @@
   --hidden-details-heading-foreground: color-mix(in oklab, var(--details-heading-foreground) 40%, var(--primary-light) 60%);
   --hidden-details-item-foreground: var(--hidden-details-heading-foreground);
 
+  --army-sheet-background: var(--accent);
+  --overview-body-background: var(--navbar);
   --overview-label-foreground: var(--foreground);
   --overview-value-foreground: var(--sidebar-foreground);
 
@@ -186,6 +188,7 @@
   
   --color-sheet-header-row-background: var(--sheet-header-row-background);
   --color-sheet-header-row-foreground: var(--sheet-header-row-foreground);
+  --color-army-sheet-background: var(--army-sheet-background);
   --color-unit-row-background: var(--unit-row-background);
   --color-unit-row-foreground: var(--unit-row-foreground);
   --color-unit-name-foreground: var(--unit-name-foreground);
@@ -209,6 +212,7 @@
   --color-hidden-details-heading-foreground: var(--hidden-details-heading-foreground);
   --color-hidden-details-item-foreground: var(--hidden-details-item-foreground);
 
+  --color-overview-body-background: var(--overview-body-background);
   --color-overview-label-foreground: var(--overview-label-foreground);
   --color-overview-value-foreground: var(--overview-value-foreground);
 
