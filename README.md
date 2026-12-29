@@ -10,12 +10,18 @@ These are a list of projects I have on the site :
 ## CSC 436 - Labs (WH40k Crusade Sheets)
 
 ### Warhammer 40k Crusade Sheet
-All live URLs to the labs can be found at the navbar of the base site [here](https://bchow.vercel.app/)\
-[Lab 1 Static Foundations Docs](docs/csc-436/lab-1.md)\
-[Lab 2 React Fundamentals Docs](docs/csc-436/lab-2.md)\
-[Lab 3 Async React Docs](docs/csc-436/lab-3.md)\
-[Lab 4 Express + Supabase API Docs](crusheet-api/api-info.md)\
-[Lab 5 Full-Stack Integration Docs](docs/csc-436/lab-5.md)
+Docs : [Crusade Sheet Docs](docs/projects/crusade.md)
+
+Earlier versions of this project are archived as labs for CSC 436.
+<details>
+  <summary>Lab Docs</summary>
+
+  [Lab 1 Static Foundations Docs](docs/csc-436/lab-1.md)\
+  [Lab 2 React Fundamentals Docs](docs/csc-436/lab-2.md)\
+  [Lab 3 Async React Docs](docs/csc-436/lab-3.md)\
+  [Lab 4 Express + Supabase API Docs](crusheet-api/api-info.md)\
+  [Lab 5 Full-Stack Integration Docs](docs/csc-436/lab-5.md)
+</details>
 
 ### Crusheet API
 Link : [crusheet-api.vercel.app](https://crusheet-api.vercel.app)\
