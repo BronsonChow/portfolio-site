@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBook, faSquareMinus } from "@fortawesome/free-solid-svg-icons";
-import type { Unit } from "@/components/crusade/sheet/lib/data";
+import { renamed_from, type Unit } from "@/components/crusade/sheet/lib/data";
 import UnitDetails from "@/components/crusade/sheet/components/UnitDetails";
 import SupplyPicker from "@/components/crusade/sheet/components/SupplyPicker";
 import { stat_columns, styles } from "@/components/crusade/sheet/lib/styles";
@@ -39,7 +39,9 @@ export default function UnitRow({ unit, delete_mode = false, selected = false, o
   return (
     <li className={styles.unit_item}>
       <div className={row_class} onClick={delete_mode ? on_toggle_select : undefined}>
-        <h3 className={`${styles.name} ${styles.unit_name} ${styles.unit_name_color}`}>{unit.name}</h3>
+        <h3 className={`${styles.name} ${styles.unit_name} ${styles.unit_name_color}`} title={renamed_from(unit)}>
+          {unit.name}
+        </h3>
         <button
           type="button"
           className={styles.toggle}

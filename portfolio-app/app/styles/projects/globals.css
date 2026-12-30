@@ -119,6 +119,7 @@
   --modal-backdrop: color-mix(in oklab, var(--primary), var(--foreground) 80%);
   --modal-header: var(--navbar);
   --modal-header-foreground: var(--foreground);
+  --edit-unit-original-name: var(--muted-foreground);
   
   --add-unit-form: var(--modal);
   --search-unit-form: var(--modal);
@@ -223,6 +224,7 @@
   --color-modal-backdrop: var(--modal-backdrop);
   --color-modal-header: var(--modal-header);
   --color-modal-header-foreground: var(--modal-header-foreground);
+  --color-edit-unit-original-name: var(--edit-unit-original-name);
   --color-add-unit-form: var(--add-unit-form);
   --color-search-unit-form: var(--search-unit-form);
   --color-text-field-background: var(--text-field-background);

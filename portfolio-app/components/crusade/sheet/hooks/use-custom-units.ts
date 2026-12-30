@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import type { Unit } from "@/components/crusade/sheet/lib/data";
+import { base_name, type Unit } from "@/components/crusade/sheet/lib/data";
 import { create_local_store } from "@/lib/local-store";
 import { hide_scope } from "@/components/crusade/sheet/hooks/use-toggle-options";
 import { delete_unit_notes } from "@/components/crusade/sheet/hooks/use-unit-notes";
@@ -9,7 +9,6 @@ import { mark_dirty } from "@/components/crusade/sheet/lib/sync-state";
 
 const EMPTY: Unit[] = [];
 
-// Copies of a unit get the next free number: "Boyz", "Boyz (2)", "Boyz (3)"
 function number_duplicates(units: Unit[]): Unit[] {
   const taken = new Set(units.map((unit) => unit.name));
   const seen = new Set<string>();
@@ -18,7 +17,7 @@ function number_duplicates(units: Unit[]): Unit[] {
       seen.add(unit.name);
       return unit;
     }
-    const base = unit.name.replace(/ \(\d+\)$/, "");
+    const base = base_name(unit.name);
     let number = 2;
     while (taken.has(`${base} (${number})`)) number++;
     const name = `${base} (${number})`;
@@ -75,6 +74,14 @@ export function set_add_on(unit_id: number, index: number, on: boolean) {
       return { ...unit, chosen_add_ons: on ? [...others, index] : others };
     }),
   );
+  mark_dirty();
+}
+
+export function update_unit(unit_id: number, changes: Partial<Omit<Unit, "id">>) {
+  const units = store.read();
+  const unit = units.find((item) => item.id === unit_id);
+  if (!unit) return;
+  store.write(number_duplicates([...units.filter((item) => item.id !== unit_id), { ...unit, ...changes }]));
   mark_dirty();
 }
 

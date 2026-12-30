@@ -101,7 +101,7 @@ export const modal_styles = {
 export const adv_toggle_opt_modal_styles = {
   list: "flex flex-col gap-modal-padding",
   option: "flex flex-wrap items-center justify-between gap-modal-padding",
-  title: "font-modal text-modal-submit noto-modal-submit",
+  title: "font-modal text-modal-label noto-modal-label",
   switch: "relative grid auto-cols-fr grid-flow-col overflow-hidden rounded-icon-button bg-accent",
   slider: "absolute inset-y-0 left-0 rounded-icon-button bg-icon-button transition-transform duration-(--toggle-duration) ease-in-out motion-reduce:transition-none",
   choice: "relative rounded-icon-button px-modal-submit-x py-modal-submit-y font-modal text-modal-submit text-accent-foreground noto-modal-submit transition-colors duration-(--toggle-duration) aria-pressed:text-icon-button-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
@@ -109,6 +109,16 @@ export const adv_toggle_opt_modal_styles = {
 
 export const add_unit_modal_styles = {
   form: `${modal_form} bg-add-unit-form`,
+};
+
+export const edit_unit_modal_styles = {
+  original_name: "text-edit-unit-original-name",
+  form: modal_form,
+  list: "flex flex-col gap-modal-padding",
+  row: "flex items-center gap-form-gap",
+  label: "shrink-0 font-modal text-modal-label noto-modal-label",
+  input: `w-full ${text_field}`,
+  reset: `inline-flex shrink-0 items-center gap-icon-button-gap self-stretch ${modal_styles.submit} disabled:cursor-not-allowed disabled:opacity-60`,
 };
 
 export const search_unit_modal_styles = {

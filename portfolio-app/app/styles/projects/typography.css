@@ -84,6 +84,7 @@
   /* modals */
   --text-modal-title: 1.2rem;
   --text-modal-submit: 1rem;
+  --text-modal-label: 1.2rem;
 
   --font-modal: var(--font-noto);
 
@@ -149,6 +150,8 @@
   --noto-width-modal-title: var(--noto-width-modal);
   --noto-weight-modal-submit: 600;
   --noto-width-modal-submit: var(--noto-width-modal);
+  --noto-weight-modal-label: var(--noto-weight-modal-submit);
+  --noto-width-modal-label: var(--noto-width-modal-submit);
 
   /* text fields (login and search modals) */
   --noto-weight-text-field: var(--noto-weight-modal);
@@ -380,6 +383,10 @@
 @utility noto-modal-submit {
   font-weight: var(--noto-weight-modal-submit);
   font-stretch: var(--noto-width-modal-submit);
+}
+@utility noto-modal-label {
+  font-weight: var(--noto-weight-modal-label);
+  font-stretch: var(--noto-width-modal-label);
 }
 @utility noto-confirm-text {
   font-weight: var(--noto-weight-confirm-text);

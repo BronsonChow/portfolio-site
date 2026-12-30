@@ -23,7 +23,7 @@ const styles = {
 
 type ModalProps = {
   open: boolean;
-  title: string;
+  title: ReactNode;
   size: ModalSize;
 
   on_request_close: () => void;

@@ -27,6 +27,7 @@ export type Abilities = {
 export type Unit = {
   id: number;
   name: string;
+  original_name?: string;
   movement: number;
   toughness: number;
   save: number;
@@ -48,6 +49,15 @@ export type Unit = {
   hidden_sections?: string[];
   hidden?: boolean;
 };
+
+export function base_name(name: string) {
+  return name.replace(/ \(\d+\)$/, "");
+}
+
+export function renamed_from(unit: Unit | undefined) {
+  const original = unit?.original_name;
+  return original && original !== base_name(unit.name) ? original : undefined;
+}
 
 export function is_weapon(entry: Weapon | Note): entry is Weapon {
   return "name" in entry;
