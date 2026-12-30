@@ -70,7 +70,7 @@
 
   --sync-status-background: var(--navbar);
   --sync-status-foreground: var(--foreground);
-  --sync-status-icon: var(--icon-button);
+  --sync-status-icon: var(--primary);
   --sync-status-error: var(--delete);
   --sync-status-link: var(--sync-status-foreground);
   --sync-status-link-hover: var(--sync-status-foreground);

@@ -8,6 +8,7 @@ import Sidebar from "@/components/crusade/sheet/components/Sidebar";
 import AddUnitModal from "@/components/crusade/sheet/components/AddUnitModal";
 import SearchUnitModal from "@/components/crusade/sheet/components/SearchUnitModal";
 import AddFromListModal from "@/components/crusade/sheet/components/AddFromListModal";
+import EditUnitModal from "@/components/crusade/sheet/components/EditUnitModal";
 import AdvToggleOptModal from "@/components/crusade/sheet/components/AdvToggleOptModal";
 import SyncStatus from "@/components/crusade/sheet/components/SyncStatus";
 import ConfirmDialog from "@/components/general/ConfirmDialog";
@@ -36,6 +37,9 @@ export default function CrusadeWorkspace() {
   const [searching_unit, set_searching_unit] = useState(false);
   const [adding_from_list, set_adding_from_list] = useState(false);
   const [confirming_delete_all, set_confirming_delete_all] = useState(false);
+  const [editing_id, set_editing_id] = useState<number>();
+  const [editing, set_editing] = useState(false);
+  const editing_unit = units.find((unit) => unit.id === editing_id);
 
   const [delete_mode, set_delete_mode] = useState(false);
   const [selected_ids, set_selected_ids] = useState<ReadonlySet<number>>(EMPTY_IDS);
@@ -83,6 +87,10 @@ export default function CrusadeWorkspace() {
         on_add_unit={() => set_adding_unit(true)}
         on_add_from_list={() => set_adding_from_list(true)}
         on_search_unit={() => set_searching_unit(true)}
+        on_edit_unit={(id) => {
+          set_editing_id(id);
+          set_editing(true);
+        }}
         on_delete_all={() => set_confirming_delete_all(true)}
         delete_mode={delete_mode}
         on_toggle_delete_mode={toggle_delete_mode}
@@ -136,6 +144,7 @@ export default function CrusadeWorkspace() {
           set_adding_from_list(false);
         }}
       />
+      <EditUnitModal open={editing} unit={editing_unit} on_close={() => set_editing(false)} />
       <ConfirmDialog
         open={confirming_delete_all}
         message="Are you sure you want to delete all units? This can't be undone."

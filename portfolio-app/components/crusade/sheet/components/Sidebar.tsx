@@ -64,13 +64,11 @@ const add_one = { title: "Add One Manually", icon: faUserPlus, enabled: true };
 const add_many = { title: "Add From List", icon: faClipboardUser, enabled: true };
 const add_search = { title: "Search And Add", icon: faMagnifyingGlassPlus, enabled: true };
 
+const edit_tab = { title: "Edit Units", icon: faPenToSquare };
+
 const delete_tab = { title: "Delete Units", icon: faMinus, enabled: true };
 const delete_select = { title: "Select Units to Delete", icon: faTrash, enabled: true };
 const delete_all = { title: "Delete All Units", icon: faDumpsterFire };
-
-const tabs_after_add: (Tab & { enabled: boolean })[] = [
-  { title: "Edit Units", icon: faPenToSquare, enabled: false },
-];
 
 const tabs_after_delete: (Tab & { enabled: boolean })[] = [
   { title: "Edit Layout", icon: faTableColumns, enabled: false },
@@ -95,6 +93,7 @@ type SidebarProps = {
   on_add_unit: () => void;
   on_add_from_list: () => void;
   on_search_unit: () => void;
+  on_edit_unit: (id: number) => void;
   on_delete_all: () => void;
   delete_mode: boolean;
   on_toggle_delete_mode: () => void;
@@ -109,6 +108,7 @@ export default function Sidebar({
   on_add_unit,
   on_add_from_list,
   on_search_unit,
+  on_edit_unit,
   on_delete_all,
   delete_mode,
   on_toggle_delete_mode,
@@ -116,9 +116,11 @@ export default function Sidebar({
   const [expanded, set_expanded] = useState(false);
   const [units_open, set_units_open] = useState(false);
   const [add_open, set_add_open] = useState(false);
+  const [edit_open, set_edit_open] = useState(false);
   const [delete_open, set_delete_open] = useState(false);
   const units_id = useId();
   const add_id = useId();
+  const edit_id = useId();
   const delete_id = useId();
 
   const toggle_dropdown = (open: boolean, set_open: (open: boolean) => void) => {
@@ -257,7 +259,25 @@ export default function Sidebar({
           { ...add_search, on_click: on_search_unit },
         ])}
 
-        {tabs_after_add.map(render_tab)}
+        {render_dropdown_tab(
+          { ...edit_tab, enabled: units.length > 0 },
+          edit_id,
+          edit_open,
+          set_edit_open,
+          [],
+          units.map((unit) => (
+            <li key={unit.id}>
+              <button
+                type="button"
+                className={`${styles.dropdown_item} ${styles.dropdown_unit} ${styles.dropdown_unit_shown}`}
+                onClick={() => on_edit_unit(unit.id)}
+                title={`Edit ${unit.name}`}
+              >
+                {unit.name}
+              </button>
+            </li>
+          )),
+        )}
 
         {render_dropdown_tab(delete_tab, delete_id, delete_open, set_delete_open, [
           { ...delete_select, active: delete_mode, on_click: on_toggle_delete_mode },
